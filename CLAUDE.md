@@ -18,9 +18,13 @@ Do these before writing any code:
 
 1. If the user has not said who they are (Alex, Selim or Charbel) and what today's task is, ask.
 2. Run `git pull`.
-3. Read `OWNERS.md` and `docs/PLAN.md`.
-4. Only edit files this person owns in `OWNERS.md`. If the task needs a change in someone else's file, stop and tell the user what to ask the owner.
-5. Show a short plan and wait for a yes before writing code.
+3. Make sure both programs can run on this laptop. Do this yourself, the user may forget:
+   - Run `npm install` in `server/` and in `client/` if `node_modules/` is missing there, or if the pull changed that folder's `package.json` or `package-lock.json`. This only installs what is already listed, so it is allowed. Adding a new package is still not.
+   - If `client/.env.development` is missing, copy it from `client/.env.example`. It holds no secret.
+   - If `server/.env` is missing, or a value in it is empty, do not invent values. Tell the user to copy `server/.env.example` to `server/.env` and ask Alex for the MongoDB and Cloudinary values. Never print, commit or send these values anywhere.
+4. Read `OWNERS.md` and `docs/PLAN.md`.
+5. Only edit files this person owns in `OWNERS.md`. If the task needs a change in someone else's file, stop and tell the user what to ask the owner.
+6. Show a short plan and wait for a yes before writing code.
 
 Before every push:
 

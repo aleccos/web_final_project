@@ -6,7 +6,7 @@ Server paths are inside `server/`, client paths are inside `client/src/`.
 
 | Area | Owner | Files |
 |---|---|---|
-| 0 Scaffold | Alex | `server/server.js`, `server/app.js`, `server/config.js`, `server/middleware/validate.js`, `client/src/main.jsx`, `client/src/App.jsx`, `client/src/api/client.js`, `client/src/hooks/useApi.js`, both `package.json` files, `vite.config.js` |
+| 0 Scaffold | Alex | `server/server.js`, `server/app.js`, `server/config.js`, `server/middleware/validate.js`, `client/src/main.jsx`, `client/src/App.jsx`, `client/src/api/client.js`, `client/src/hooks/useApi.js`, `client/src/pages/NotFoundPage.jsx`, `client/src/setupTests.js`, both `package.json` files, `vite.config.js`, `server/vitest.config.js` |
 | 1 Auth | Alex | `models/User.js`, `auth/token.js`, `routes/auth.js`, `middleware/requireAuth.js`, `auth/AuthContext.jsx`, `pages/LoginPage.jsx`, `pages/SignupPage.jsx` |
 | 7 Admin panel | Alex | `middleware/requireAdmin.js`, `routes/admin.js`, `pages/AdminPage.jsx` |
 | 9 Hardening | Alex | helmet and rate limits in `server/app.js`, `SECURITY.md` |
