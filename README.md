@@ -1,4 +1,4 @@
-# FindIt USJ — Campus Lost & Found
+# FindIt USJ: Campus Lost & Found
 
 A website where USJ students and staff post items they lost or found on campus. The app suggests possible matches between "lost" and "found" posts, and a claim step makes sure an item goes back to its real owner.
 
@@ -7,6 +7,13 @@ Capstone project for the Web Programming course.
 **Team:** Alex Semaan, Selim El Fata, Charbel Fannoun
 
 > **Status:** setup only. The `client/` and `server/` code is not written yet, so the run steps below start working once the scaffold is added (feature 0 in `docs/PLAN.md`).
+
+## Live app
+
+| Part | Address |
+|---|---|
+| Website (front end) | not deployed yet |
+| API (back end) | not deployed yet |
 
 ## Features
 
@@ -30,12 +37,36 @@ Must-haves:
 | Database | MongoDB Atlas + Mongoose |
 | Auth | bcrypt + JSON Web Tokens, written on Express |
 | Validation and security | zod, helmet, express-rate-limit |
+| Photo upload | multer, Cloudinary |
 | Tests | Vitest, supertest, React Testing Library |
+
+## Architecture
+
+The project is two separate programs that talk over HTTP.
+
+```
+Browser
+   |
+React app (client/)   pages, components, forms
+   |   JSON requests, with the login token in the Authorization header
+Express API (server/)   routes, validation, auth checks
+   |                 \
+MongoDB Atlas         Cloudinary
+(users, items,        (item photos)
+ claims, messages)
+```
+
+- **React app.** Shows the pages and sends every request through one function, `apiFetch`. It never talks to the database directly.
+- **Express API.** The only part that reads and writes data. Each resource (auth, items, claims, messages, admin) has its own router. Every request is validated with zod before it reaches the database.
+- **Auth.** At login the API checks the password against its bcrypt hash and returns a JSON Web Token valid for one hour. The React app sends that token with each request, and the `requireAuth` middleware rejects requests without a valid one.
+- **Data.** Four MongoDB collections: User, Item, Claim, Message. Users can only change their own posts and claims.
+- **Photos.** The API receives the photo, checks its type and size, and stores it on Cloudinary. The database keeps only the photo's address.
 
 ## Requirements
 
 - Node.js 20 or later (check with `node -v`)
 - A free MongoDB Atlas database
+- A free Cloudinary account (for item photos)
 
 ## Install and run
 
@@ -63,6 +94,7 @@ Copy `server/.env.example` to `server/.env` and fill in:
 | `MONGODB_URI` | Your MongoDB Atlas connection string |
 | `JWT_SECRET` | A long random text. Make one with `node -p "crypto.randomBytes(32).toString('hex')"` |
 | `CLIENT_ORIGIN` | Address of the React app (`http://localhost:5173`, no slash at the end) |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | From the Cloudinary dashboard, under API Keys |
 
 ```
 npm run dev
@@ -107,6 +139,8 @@ docs/       proposal and project plan
 
 ## More
 
-- `docs/PLAN.md`: the features, who can work on what, and the open questions
+- `docs/Capstone_Final_Project.pdf`: the teacher's official brief
+- `docs/proposal.pdf`: our approved proposal
+- `docs/PLAN.md`: the features, who works on what, and the open questions
 - `OWNERS.md`: who owns which files
 - `CLAUDE.md`: the coding rules the team (and Claude) follow

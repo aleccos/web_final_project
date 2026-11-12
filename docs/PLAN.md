@@ -1,34 +1,80 @@
-# Project plan — FindIt USJ
+# Project plan: FindIt USJ
 
-The project cut into small features that 3–4 people can build at the same time without editing the same files. Each feature lists the course chapter that teaches it.
+The project cut into small features that 3 people can build at the same time without editing the same files. Each feature lists the course chapter that teaches it.
 
-Rules and coding style are in `CLAUDE.md`. The exact files each person owns are in `OWNERS.md`.
+Rules and coding style are in `CLAUDE.md`. The exact files each person owns are in `OWNERS.md`. The teacher's official brief is `docs/Capstone_Final_Project.pdf`; this file follows it.
 
-## What the teacher requires (ch17, capstone slide)
+## What the teacher requires
 
-1. React front end with several components and client-side routing
-2. RESTful Express API
-3. A database
-4. Auth: signup, login, at least one protected route
-5. Something beyond CRUD (ours: match suggestions and the claim check)
-6. Responsive on phone and desktop
-7. Front end and API both deployed with public URLs
-8. At least one automated test on each side
-9. A README with setup, features, stack and architecture
+1. A React front end with multiple components and client-side routing
+2. An Express/Node.js back end exposing a RESTful API
+3. A persistent database (MongoDB, PostgreSQL or SQLite). Ours: MongoDB
+4. User authentication: signup, login, and at least one protected route or feature
+5. At least one third-party API integration, or one non-trivial custom feature beyond basic CRUD. Ours: match suggestions and the claim check (and the Cloudinary photo upload is a third-party integration too)
+6. Responsive design that works on both mobile and desktop
+7. Deployment to a live, public URL, front end and back end both reachable
+8. At least one automated front-end test and one automated back-end test
+9. A README covering setup instructions, a feature list, the tech stack and a brief architecture overview
 
-Grading: functionality 30, code quality and organization 20, design and UX 15, security and testing 15, documentation 10, presentation 10.
+### Grading
+
+| Criterion | Points | What is checked |
+|---|---|---|
+| Functionality | 30 | Core features work end to end as described in the proposal; the app is usable without crashing |
+| Code quality and organization | 20 | Clear project structure, sensible naming, separation of concerns between front and back end |
+| Design and UX | 15 | Interface is coherent, responsive and reasonably polished |
+| Security and testing | 15 | Passwords hashed, inputs validated and sanitized, secrets not committed, at least one automated test per side |
+| Documentation | 10 | README clearly explains setup, features, tech stack and architecture |
+| Presentation | 10 | Clear, well-paced live demo that explains the project and handles questions confidently |
+
+The teacher's note: a submission that does not run, fails to load, or throws uncaught errors when opened may lose points on every criterion. So `main` must always start and load cleanly.
+
+### The proposal's must-haves
+
+Functionality is graded against the feature list in our proposal. Every must-have has to work in the final demo.
+
+| # | Must-have from the proposal | Our feature | Owner |
+|---|---|---|---|
+| 1 | Sign up and log in with a university email | 1 Auth | Alex |
+| 2 | Post a lost or found item: title, category, photo, campus location, date | 2 Items (with photo upload) | Selim |
+| 3 | Browse and search items, with filters by category, campus and date | 2 Items | Selim |
+| 4 | Match suggestions: a lost post shows found items with the same category, place and date range | 3 Matches | Selim |
+| 5 | Claim system: the owner answers the finder's question, the finder approves or rejects | 4 Claims | Charbel |
+| 6 | In-app messages between finder and owner once a claim is approved | 5 Messages | Charbel |
+| 7 | Mark an item as returned; dashboard with my posts and my claims | 2 Items, 6 Dashboard | Selim |
+| 8 | Admin panel for security staff to manage posts and remove spam | 7 Admin | Alex |
 
 ## Milestones
 
-| Milestone | What must be done | Features |
-|---|---|---|
-| M1 | Scaffold runs with `npm run dev` on both sides, wireframes, schema, README, `.env.example` | 0 |
-| M2 | Back end works: auth and CRUD, testable with curl | server side of 1, 2, 4 |
-| M3 | Front end connected to the real API, main flow works end to end | client side of 1–8 |
-| M4 | Both sides deployed | 9, 10, 11 |
-| Final | Polished, 5–8 minute live demo and questions | — |
+| Milestone | Due | Teacher's deliverable | For us | Features |
+|---|---|---|---|---|
+| Proposal | Session 19 | 1-page proposal | Done | none |
+| M1 | Session 20 | Project scaffold created; wireframes and database schema finalized | Scaffold runs with `npm run dev` on both sides, wireframes drawn, schema below agreed | 0 |
+| M2 | Session 21 | Core back-end functionality working: authentication plus CRUD routes | Auth, items and claims routes work and can be tested with curl | server side of 1, 2, 4 |
+| M3 | Session 22 | Front end integrated with the back end; core user-facing features functional | The main flow works end to end in the browser | client side of 1-8, server side of 3, 5, 7 |
+| M4 | Session 23 | Application deployed to a live, publicly accessible URL | Both sides deployed | 9, 10, 11 |
+| Final | Session 24 | Completed, polished project plus a live 5-8 minute presentation and Q&A | Polish, rehearse the demo | all |
 
-Still to draw for M1: a simple wireframe of every main screen, with arrows showing how the user moves between them.
+Still owed for M1 (Session 20): a simple wireframe of every main screen, with arrows showing how the user moves between them (Selim and Charbel, in `docs/wireframes/`).
+
+## Submission and presentation
+
+What we hand in:
+
+- The link to the GitHub repository with the full project (front end and back end)
+- The live URLs of both the front end and the API. They go in the "Live app" section of `README.md`
+- **A visible commit for each milestone, pushed by its due date.** The commit message starts with `Milestone 1:`, `Milestone 2:` and so on. Alex makes this commit once everyone's part is pushed.
+
+The 5-8 minute presentation in Session 24 must cover four things:
+
+1. The problem our app solves
+2. A live walkthrough of the key features (the main flow: post a found item with a photo, see it as a match, claim it, approve, message, mark returned)
+3. One technical challenge we overcame
+4. What we would build next with more time (the nice-to-haves from the proposal: email on a match, AI photo tagging, campus map, security desk status, stats page)
+
+**Technical challenges met so far.** Add one line here each time something hard gets solved, so point 3 is easy to prepare:
+
+- (none yet)
 
 ## Data model
 
@@ -52,7 +98,7 @@ Four MongoDB collections. Every one also gets `createdAt` and `updatedAt` from `
 | title | String | required |
 | category | String | from a fixed list |
 | description | String | |
-| photoUrl | String | see open question 1 |
+| photoUrl | String | address of the photo on Cloudinary, returned by `POST /api/uploads` |
 | campus | String | `CST`, `CSH` or `CSM` |
 | location | String | free text: faculty, building, room. For example "ESIB library, 2nd floor" |
 | date | Date | when it was lost or found |
@@ -84,7 +130,7 @@ Each feature owns its files. Nobody edits another feature's files.
 |---|---|---|---|---|
 | 0 | Scaffold | `server.js`, `app.js`, `config.js`, `middleware/validate.js`, empty router files | `main.jsx`, `App.jsx`, `api/client.js`, `hooks/useApi.js`, placeholder pages, an empty `index.css` for the layout owner | 12, 13, 16, 17, 18, 20 |
 | 1 | Auth: signup, login, logout | `models/User.js`, `auth/token.js`, `routes/auth.js`, `middleware/requireAuth.js` | `auth/AuthContext.jsx`, `pages/LoginPage.jsx`, `pages/SignupPage.jsx` | 19, 20 |
-| 2 | Items: post, browse, search, filter, edit, mark returned | `models/Item.js`, `routes/items.js` | `pages/ItemsPage.jsx`, `pages/ItemDetailPage.jsx`, `pages/NewItemPage.jsx`, `components/ItemCard.jsx`, `components/ItemForm.jsx`, `components/ItemFilters.jsx` | 14, 15, 17, 18 |
+| 2 | Items: post with a photo, browse, search, filter, edit, mark returned | `models/Item.js`, `routes/items.js`, `routes/uploads.js` | `pages/ItemsPage.jsx`, `pages/ItemDetailPage.jsx`, `pages/NewItemPage.jsx`, `components/ItemCard.jsx`, `components/ItemForm.jsx`, `components/ItemFilters.jsx` | 14, 15, 17, 18 |
 | 3 | Match suggestions | `routes/matches.js` | `components/MatchList.jsx` | 17, 18 |
 | 4 | Claims: answer the question, approve, reject | `models/Claim.js`, `routes/claims.js` | `components/ClaimForm.jsx`, `components/ClaimList.jsx` | 17, 18, 19, 21 |
 | 5 | Messages after a claim is approved | `models/Message.js`, `routes/messages.js` | `pages/ClaimPage.jsx`, `components/MessageList.jsx`, `components/MessageForm.jsx` | 15, 17, 18 |
@@ -121,7 +167,7 @@ Some features need another one to exist first, so the order matters.
 | Step | Alex | Selim | Charbel |
 |---|---|---|---|
 | 1 (M1) | Scaffold: both sides start with `npm run dev`, all routers and page routes connected to placeholder files | Wireframes of the item screens | Wireframes of the claim and message screens |
-| 2 (M2) | `requireAuth` and `auth/token.js` first (the others need them), then signup and login routes | `Item` model, then the item routes | Layout, navbar and `index.css` first (needs no back end), then `Claim` model and claim routes once `Item` is pushed |
+| 2 (M2) | `requireAuth` and `auth/token.js` first (the others need them), then signup and login routes | `Item` model, then the item routes, then the photo upload route | Layout, navbar and `index.css` first (needs no back end), then `Claim` model and claim routes once `Item` is pushed |
 | 3 (M3) | Login and signup pages, `AuthContext`, then the admin panel | Item pages, then matches, then dashboard | Claim form and list, then messages |
 | 4 (M4) | helmet, rate limits, `SECURITY.md`, final README | Tests for items | Tests for claims, Lighthouse audit, `PERFORMANCE.md` |
 
@@ -154,7 +200,7 @@ A first sketch so the front end and back end can be built at the same time. Deta
 |---|---|
 | 0 | `GET /api/health` |
 | 1 | `POST /api/auth/signup`, `POST /api/auth/login` |
-| 2 | `GET /api/items` (with `?type`, `?category`, `?campus`, `?search`, date filters), `GET /api/items/:id`, `POST /api/items`, `PATCH /api/items/:id`, `DELETE /api/items/:id` |
+| 2 | `GET /api/items` (with `?type`, `?category`, `?campus`, `?search`, date filters), `GET /api/items/:id`, `POST /api/items`, `PATCH /api/items/:id`, `DELETE /api/items/:id`, `POST /api/uploads` (one photo, answers `{ url }`) |
 | 3 | `GET /api/matches/:itemId` |
 | 4 | `GET /api/claims`, `POST /api/claims`, `PATCH /api/claims/:id` |
 | 5 | `GET /api/messages/:claimId`, `POST /api/messages/:claimId` |
@@ -168,8 +214,8 @@ A first sketch so the front end and back end can be built at the same time. Deta
 | Supabase Auth | Our own auth on Express with bcrypt and JWT | Teacher's rule |
 | Row-level security | `requireAuth` plus an owner filter in every query | Same goal, done the way ch19 and ch21 teach |
 | PostgreSQL on Supabase | MongoDB Atlas + Mongoose | The database the course teaches (ch18) |
-| Tailwind CSS | Plain CSS | What the course teaches (ch3–6) |
-| Supabase Storage | Not decided | See open question 1 |
+| Tailwind CSS | Plain CSS | What the course teaches (ch3-6) |
+| Supabase Storage | Cloudinary, through our own Express route | Supabase is out; see "Decisions made" |
 | Vercel | Not decided | Deployment is not taught yet |
 
 ## Decisions made
@@ -177,11 +223,20 @@ A first sketch so the front end and back end can be built at the same time. Deta
 - **University email:** signup only accepts addresses ending with `@net.usj.edu.lb`. Checked on the server in the signup route, and in the signup form for a friendly message.
 - **Campus and faculty:** `campus` is one of three fixed values, `CST`, `CSH` or `CSM`, chosen from a dropdown. The faculty, building and room are typed by the user in the free-text `location` field. We do not keep a list of faculties: it would mean a second dropdown that depends on the first, and a long list to maintain, for little gain. Filtering and matching use `campus`; the search box also looks inside `location`.
 
+- **Item photos (decided 2026-11-12):** a real upload, because the photo is a must-have in the proposal. No chapter teaches uploads, and the teacher allows a small step outside the course, so we chose the option that is free, fast, safe and short to read:
+  - The form sends the photo to our API at `POST /api/uploads` (`server/routes/uploads.js`, Selim). Alex connects the router in `app.js` during the scaffold.
+  - The route runs `requireAuth`, then `multer` (file kept in memory, images only, 2 MB at most), then sends the file to Cloudinary and answers `201` with `{ url }`.
+  - The item form then sends the item with `photoUrl` set to that URL. The item zod schema refuses any `photoUrl` that is not on our Cloudinary account.
+  - Two packages, `multer` and `cloudinary`, installed in `server/` during the scaffold. Three values in `server/.env`: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
+  - Alex creates one free Cloudinary account for the team and shares the three values privately. They never go in git.
+  - Why through our API and not straight from the browser: only logged-in users can upload, the size and type limits are in our own code, and the Cloudinary secret never reaches the browser.
+  - Cloudinary can also resize a photo from its URL, which helps the image part of `PERFORMANCE.md` (ch22).
+
 ## Open questions
 
-1. **Where do item photos go?** The teacher only said no to Supabase Auth, and no chapter teaches file uploads. Until this is decided, `photoUrl` is a plain text field and no upload library is installed.
+1. **Session dates:** the brief gives session numbers (20 to 24) but no dates. Add the real dates to the milestones table once known.
 2. **Admin role:** not taught as such. The plan is a `role` field on User and a small `requireAdmin` middleware written like `requireAuth`, answering 403. How does someone become admin: set by hand in the database?
 3. **Messages** are plain requests (send, then reload the list), not live chat, because WebSockets are not taught. Is that enough for the demo?
 4. **React Router:** the slides only show `Routes` and `Route`. We also need `BrowserRouter`, `Link`, `useParams` and `Navigate`. Worth checking with the teacher.
 5. **Deployment host** for the front end and the API: wait for the deployment session.
-6. **Nice-to-haves** (email when a match is posted, AI photo tagging, campus map, "dropped at security desk" status, stats page): none is planned. The first three need tools the course does not teach, so each needs a decision before anyone starts.
+6. **Nice-to-haves** (email when a match is posted, AI photo tagging, campus map, "dropped at security desk" status, stats page): none is planned. The first three need tools the course does not teach, so each needs a decision before anyone starts. They are our answer to "what would you build next" in the presentation.

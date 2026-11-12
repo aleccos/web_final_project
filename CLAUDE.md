@@ -1,4 +1,4 @@
-# CLAUDE.md — FindIt USJ
+# CLAUDE.md: FindIt USJ
 
 Rules for every Claude session in this repo. The whole team shares this file, so everyone's Claude works the same way.
 
@@ -9,7 +9,7 @@ FindIt USJ is a campus lost-and-found website: our capstone for the Web Programm
 1. **Course materials come first.** Use the same frameworks, libraries, folder structure, coding style and patterns as the teacher's slides (summarised in this file). If the proposal and the course disagree, stop, say so, and ask before choosing.
 2. **Keep it simple.** No over-engineering, no extra libraries, no advanced patterns, no clever tricks the course did not teach. If there is a simple way and a "better" way, use the simple way.
 3. **Write beginner-friendly code** with short comments that explain what each part does.
-4. **Do not add any dependency or tool** that is not in the stack table below without asking first.
+4. **Do not add any dependency or tool** that is not in the stack table below without asking first. The teacher allows a small step outside the course when a feature from the proposal needs it. When that happens, still ask first, and choose the option that is best on cost, performance, security and readability.
 5. **Only change the files the task needs.** Never refactor or reformat unrelated files. Check `OWNERS.md` to see who owns a file before editing it.
 
 ## Start of every session
@@ -22,7 +22,14 @@ Do these before writing any code:
 4. Only edit files this person owns in `OWNERS.md`. If the task needs a change in someone else's file, stop and tell the user what to ask the owner.
 5. Show a short plan and wait for a yes before writing code.
 
-Before every push: show `git status`, check that every changed file belongs to this person, run the tests, `git pull`, then commit and push.
+Before every push:
+
+1. Show `git status` and check that every changed file belongs to this person.
+2. Run the tests.
+3. Start both programs and open the page you worked on. Nothing is pushed while there is a red error in a terminal or in the browser console. `main` must always run (see "What the teacher grades").
+4. `git pull`, then commit and push.
+
+The commit that completes a milestone has a message that starts with `Milestone 1:`, `Milestone 2:` and so on, so the teacher can find it.
 
 Never, unless the user asks for it by name: `git push --force`, `git reset --hard`, deleting files or branches, or installing a package. When git reports a conflict or an error, explain it in simple words and give the options before fixing anything.
 
@@ -33,24 +40,44 @@ Never, unless the user asks for it by name: `git push --force`, `git reset --har
 
 So: no Next.js, no Supabase Auth. The proposal (`docs/proposal.pdf`) is out of date on the tech stack. This file wins.
 
+## What the teacher grades
+
+The official brief is `docs/Capstone_Final_Project.pdf`. `docs/PLAN.md` has the full list of requirements, milestones and submission rules. The points:
+
+| Criterion | Points | What is checked |
+|---|---|---|
+| Functionality | 30 | Core features work end to end as described in the proposal; the app is usable without crashing |
+| Code quality and organization | 20 | Clear project structure, sensible naming, front end and back end kept separate |
+| Design and UX | 15 | Interface is coherent, responsive and reasonably polished |
+| Security and testing | 15 | Passwords hashed, inputs validated, secrets not committed, at least one automated test per side |
+| Documentation | 10 | README explains setup, features, tech stack and architecture |
+| Presentation | 10 | Clear live demo, confident answers to questions |
+
+What this means for every session:
+
+- **The proposal's must-have features are the yardstick** for the 30 points. They are listed in `docs/PLAN.md`. Do not drop or shrink one without asking.
+- **The app must always run.** A submission that does not start, does not load, or throws an uncaught error when opened loses points on every criterion. Never push code that breaks `npm run dev` on either side.
+- **We present and answer questions live.** Every line must be simple enough for its owner to explain.
+
 ## Stack
 
 | Part | We use | Taught in |
 |---|---|---|
-| Front end | React + Vite, plain JavaScript (`.jsx`), npm | ch12–15 |
+| Front end | React + Vite, plain JavaScript (`.jsx`), npm | ch12-15 |
 | Page routing | `react-router-dom` | ch22 (p8) |
-| Styling | Plain CSS files | ch3–6 |
-| API | Express 5 on Node 20+, ES modules (`import`) | ch16–17 |
+| Styling | Plain CSS files | ch3-6 |
+| API | Express 5 on Node 20+, ES modules (`import`) | ch16-17 |
 | Database | MongoDB Atlas + Mongoose | ch18 |
 | Auth | `bcrypt` + `jsonwebtoken`, written by us on Express | ch19 |
 | Config | `dotenv`, `cors` | ch17, ch18, ch20 |
 | Validation | `zod` | ch21 |
 | Security | `helmet`, `express-rate-limit` | ch21 |
+| Photo upload | `multer` + `cloudinary` (free Cloudinary account) | Not in the course. Approved by Alex on 2026-11-12 |
 | Tests | `vitest`, `supertest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom` | ch22 |
 
 **Not allowed without asking:** TypeScript, Next.js, Supabase Auth, Tailwind, Bootstrap, Sass, axios, Redux, React Query, any form library, nodemon, WebSockets, and anything else not in the table.
 
-**Not decided yet (ask before choosing):** where item photos are stored, where we deploy, and the nice-to-haves from the proposal (email, AI photo tagging, map). See `docs/PLAN.md`.
+**Not decided yet (ask before choosing):** where we deploy, and the nice-to-haves from the proposal (email, AI photo tagging, map). See `docs/PLAN.md`.
 
 ## Folder structure
 
@@ -76,10 +103,10 @@ web_final_project/
 │   ├── config.js           # stops at startup if an env var is missing
 │   ├── auth/token.js       # signToken, verifyToken
 │   ├── models/             # one Mongoose model per file
-│   ├── routes/             # one express.Router per resource
+│   ├── routes/             # one express.Router per resource (uploads.js receives item photos)
 │   ├── middleware/         # requireAuth, requireAdmin, validate
 │   └── tests/
-└── docs/                   # proposal.pdf, PLAN.md, course-materials/
+└── docs/                   # Capstone_Final_Project.pdf, proposal.pdf, PLAN.md, course-materials/
 ```
 
 `docs/course-materials/` is git-ignored (the slides are large and belong to the teacher). Put the PDFs there yourself. They are image-only slides, so text search finds nothing in them.
@@ -104,7 +131,7 @@ First time only: copy `server/.env.example` to `server/.env` and `client/.env.ex
 
 ## Coding style (from the slides)
 
-### JavaScript (ch7–12)
+### JavaScript (ch7-12)
 - `const` by default, `let` only when the value changes. Never `var`.
 - Semicolons always. Single quotes in JS, double quotes in JSX and HTML attributes. 2 spaces.
 - Always `===` and `!==`. Template literals for text with values in it.
@@ -114,7 +141,7 @@ First time only: copy `server/.env.example` to `server/.env` and `client/.env.ex
 - Imports of our own files start with `./` or `../` and keep the file extension.
 - Constants at the top in capitals (`API_URL`). One job per file.
 
-### React (ch13–15, ch20)
+### React (ch13-15, ch20)
 - Components are `function` declarations, one per file, PascalCase file name. Pages and components use `export default function`. Hooks, helpers and context use named exports.
 - Props are destructured in the parameter list. Data goes down as props, events come up as `onSomething` callbacks. Handlers are named `handleSomething`.
 - Only `useState`, `useEffect`, `useCallback` and Context. Hooks go at the top of the component.
@@ -130,7 +157,7 @@ First time only: copy `server/.env.example` to `server/.env` and `client/.env.ex
 - Pages read data with `const { data, loading, error, reload } = useApi('/api/...');` and call `reload()` after a create, update or delete.
 - `AuthContext` keeps the token in both `localStorage` and state, and gives `{ token, login, logout }` through `useAuth()`.
 
-### Express (ch16–17, ch19)
+### Express (ch16-17, ch19)
 - One `express.Router()` per resource in `server/routes/`, mounted in `app.js` under `/api/...`. URLs are plural nouns; the HTTP method is the verb.
 - Order in `app.js`: `helmet`, `cors`, `express.json`, rate limits, routers, then the 404 catch-all last.
 - Handlers look like this:
@@ -164,12 +191,30 @@ router.get('/:id', async (req, res) => {
 - Input is checked on the server with a zod schema through `validate(schema)` before it reaches the database. The React form's checks are only for the user's comfort.
 - Secrets live in `server/.env` only. Anything starting with `VITE_` is sent to the browser, so never put a secret there.
 
-### HTML and CSS (ch1–6)
+### Photo upload (not in the course, keep it small)
+- The photo goes through our API, never straight from the browser to Cloudinary. The Cloudinary secret stays in `server/.env`.
+- `POST /api/uploads` in `server/routes/uploads.js`: `requireAuth` first, then `multer` keeps the file in memory and refuses anything that is not an image or is larger than 2 MB, then the file is sent to Cloudinary and the route answers `201` with `{ url }`.
+- The item form uploads the photo first, then sends the item with `photoUrl` set to that URL. The item zod schema only accepts a `photoUrl` that starts with our own Cloudinary address.
+- Check the current `multer` and `cloudinary` documentation before writing this code, and comment each step, because the slides do not cover it.
+
+### HTML and CSS (ch1-6)
 - Plain CSS. Colors, spacing and radius are variables on `:root` in `index.css`; no raw hex codes anywhere else.
 - Class names in kebab-case, `--modifier` for variants. Prefer classes over ids. No `!important`.
 - Mobile-first: base styles for phones, then `@media (min-width: ...)` for bigger screens. Never `max-width` queries.
 - Grid for the page skeleton, Flexbox inside each region, `gap` instead of margins.
 - Semantic tags (`header`, `nav`, `main`, `footer`). Every `img` has `alt`. Every input has a `<label>`.
+
+## Writing and look
+
+Nothing in the app may look or read as if a machine made it. This covers the text on screen, the README, code comments and commit messages.
+
+- No em dashes. Use a full stop, a comma or a colon.
+- Plain, natural, professional wording, the way a university service would write. Short sentences. No slogans, no hype, no filler such as "Welcome to your all-in-one solution".
+- No emoji in the interface, in the docs or in commit messages.
+- Buttons and labels say exactly what they do: "Post a found item", not "Get started".
+- Error and empty-state messages are specific and useful: "No items match these filters", not "Oops! Something went wrong".
+- No generic template look: no decorative gradients, no oversized hero banner, no rows of identical icon cards. A calm layout, a small set of colors, and real content first.
+- Sample data in screenshots and the demo is realistic for USJ (a student card found at the CST library), never "Lorem ipsum" or "Test item 1".
 
 ## Team workflow
 

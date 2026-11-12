@@ -17,6 +17,7 @@ coverage/
 # Operating system files
 .DS_Store
 Thumbs.db
+*.lnk
 
 # Personal Claude Code settings
 .claude/settings.local.json

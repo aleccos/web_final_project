@@ -10,7 +10,7 @@ Server paths are inside `server/`, client paths are inside `client/src/`.
 | 1 Auth | Alex | `models/User.js`, `auth/token.js`, `routes/auth.js`, `middleware/requireAuth.js`, `auth/AuthContext.jsx`, `pages/LoginPage.jsx`, `pages/SignupPage.jsx` |
 | 7 Admin panel | Alex | `middleware/requireAdmin.js`, `routes/admin.js`, `pages/AdminPage.jsx` |
 | 9 Hardening | Alex | helmet and rate limits in `server/app.js`, `SECURITY.md` |
-| 2 Items | Selim | `models/Item.js`, `routes/items.js`, `pages/ItemsPage.jsx`, `pages/ItemDetailPage.jsx`, `pages/NewItemPage.jsx`, `components/ItemCard.jsx`, `components/ItemForm.jsx`, `components/ItemFilters.jsx` |
+| 2 Items | Selim | `models/Item.js`, `routes/items.js`, `routes/uploads.js` (photo upload), `pages/ItemsPage.jsx`, `pages/ItemDetailPage.jsx`, `pages/NewItemPage.jsx`, `components/ItemCard.jsx`, `components/ItemForm.jsx`, `components/ItemFilters.jsx` |
 | 3 Match suggestions | Selim | `routes/matches.js`, `components/MatchList.jsx` |
 | 6 Dashboard | Selim | `pages/DashboardPage.jsx` |
 | 8 Layout and design | Charbel | `client/src/index.css`, `components/Navbar.jsx`, `components/Layout.jsx` |
