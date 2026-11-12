@@ -1,0 +1,25 @@
+# Installed packages (npm install rebuilds them)
+node_modules/
+
+# Build output from Vite
+dist/
+
+# Secrets: real .env files stay on your laptop
+.env
+.env.*
+# ...but the example files with fake values are committed
+!.env.example
+
+# Logs and test coverage
+*.log
+coverage/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Course slides: large files that belong to the teacher, keep them locally
+docs/course-materials/
