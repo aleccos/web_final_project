@@ -12,6 +12,20 @@ FindIt USJ is a campus lost-and-found website: our capstone for the Web Programm
 4. **Do not add any dependency or tool** that is not in the stack table below without asking first.
 5. **Only change the files the task needs.** Never refactor or reformat unrelated files. Check `OWNERS.md` to see who owns a file before editing it.
 
+## Start of every session
+
+Do these before writing any code:
+
+1. If the user has not said who they are (Alex, Selim or Charbel) and what today's task is, ask.
+2. Run `git pull`.
+3. Read `OWNERS.md` and `docs/PLAN.md`.
+4. Only edit files this person owns in `OWNERS.md`. If the task needs a change in someone else's file, stop and tell the user what to ask the owner.
+5. Show a short plan and wait for a yes before writing code.
+
+Before every push: show `git status`, check that every changed file belongs to this person, run the tests, `git pull`, then commit and push.
+
+Never, unless the user asks for it by name: `git push --force`, `git reset --hard`, deleting files or branches, or installing a package. When git reports a conflict or an error, explain it in simple words and give the options before fixing anything.
+
 ## The teacher's rules (given after the proposal)
 
 - "You need to use Express for the APIs and not Next.js with API routes."
