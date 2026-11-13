@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="720" viewBox="0 0 400 720" font-family="Arial, sans-serif">
+  <!-- Wireframe: item detail page seen by the finder. Shows ClaimList (Charbel). Phone width. -->
+  <rect x="0" y="0" width="400" height="720" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+
+  <!-- Navbar (Layout, Charbel) -->
+  <rect x="0" y="0" width="400" height="80" fill="#eeeeee" stroke="#333333"/>
+  <text x="16" y="30" font-size="18" font-weight="bold" fill="#333333">FindIt USJ</text>
+  <text x="16" y="62" font-size="14" fill="#333333">Post an item    My dashboard    Log out</text>
+
+  <!-- Item part, shortened (ItemDetailPage, Selim) -->
+  <text x="16" y="112" font-size="12" fill="#888888">ItemDetailPage (Selim), item shown above as in claim-1</text>
+  <text x="16" y="142" font-size="20" font-weight="bold" fill="#333333">Keys with a blue keychain</text>
+  <text x="16" y="166" font-size="14" fill="#555555">FOUND  ·  Keys  ·  CST  ·  Status: open</text>
+  <text x="16" y="190" font-size="14" fill="#555555">Your question: What is written on the keychain?</text>
+
+  <!-- Claim list (ClaimList, Charbel) -->
+  <rect x="8" y="210" width="384" height="420" fill="none" stroke="#1f4e79" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="16" y="228" font-size="12" fill="#1f4e79">ClaimList (Charbel)</text>
+  <text x="16" y="256" font-size="17" font-weight="bold" fill="#333333">Claims on this item (2)</text>
+
+  <!-- Claim 1: pending -->
+  <rect x="16" y="272" width="368" height="150" fill="#f9f9f9" stroke="#999999"/>
+  <text x="28" y="298" font-size="15" font-weight="bold" fill="#333333">Karim Nassar</text>
+  <text x="372" y="298" font-size="13" fill="#555555" text-anchor="end">Pending</text>
+  <text x="28" y="320" font-size="12" fill="#888888">Sent on 11 November 2026</text>
+  <text x="28" y="348" font-size="14" fill="#333333">Answer: "USJ Ingénieurs, with a small</text>
+  <text x="28" y="368" font-size="14" fill="#333333">bottle opener"</text>
+  <rect x="28" y="382" width="100" height="30" fill="#1f4e79"/>
+  <text x="78" y="402" font-size="14" fill="#ffffff" text-anchor="middle">Approve</text>
+  <rect x="140" y="382" width="100" height="30" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="190" y="402" font-size="14" fill="#1f4e79" text-anchor="middle">Reject</text>
+
+  <!-- Claim 2: rejected -->
+  <rect x="16" y="434" width="368" height="110" fill="#f9f9f9" stroke="#999999"/>
+  <text x="28" y="460" font-size="15" font-weight="bold" fill="#333333">Joe Khoury</text>
+  <text x="372" y="460" font-size="13" fill="#555555" text-anchor="end">Rejected</text>
+  <text x="28" y="482" font-size="12" fill="#888888">Sent on 11 November 2026</text>
+  <text x="28" y="510" font-size="14" fill="#333333">Answer: "My name"</text>
+  <text x="28" y="532" font-size="12" fill="#888888">No buttons once a claim is decided.</text>
+
+  <!-- Notes -->
+  <text x="16" y="570" font-size="13" fill="#555555">Approve: the claim becomes approved, the item</text>
+  <text x="16" y="588" font-size="13" fill="#555555">becomes claimed, and an "Open messages" link</text>
+  <text x="16" y="606" font-size="13" fill="#555555">appears, going to /claims/:id.</text>
+  <text x="16" y="660" font-size="13" fill="#555555">Empty state: "Nobody has claimed this item yet."</text>
+  <text x="16" y="690" font-size="12" fill="#888888">Only shown to the person who posted the item.</text>
+</svg>

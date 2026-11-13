@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="720" viewBox="0 0 400 720" font-family="Arial, sans-serif">
+  <!-- Wireframe: item detail page seen by someone who lost this item. Shows ClaimForm (Charbel). Phone width. -->
+  <rect x="0" y="0" width="400" height="720" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+
+  <!-- Navbar (Layout, Charbel) -->
+  <rect x="0" y="0" width="400" height="80" fill="#eeeeee" stroke="#333333"/>
+  <text x="16" y="30" font-size="18" font-weight="bold" fill="#333333">FindIt USJ</text>
+  <text x="16" y="62" font-size="14" fill="#333333">Post an item    My dashboard    Log out</text>
+
+  <!-- Item part (ItemDetailPage, Selim) -->
+  <text x="16" y="112" font-size="12" fill="#888888">ItemDetailPage (Selim)</text>
+  <rect x="16" y="122" width="368" height="150" fill="#f5f5f5" stroke="#999999"/>
+  <line x1="16" y1="122" x2="384" y2="272" stroke="#bbbbbb"/>
+  <line x1="384" y1="122" x2="16" y2="272" stroke="#bbbbbb"/>
+  <text x="200" y="202" font-size="14" fill="#666666" text-anchor="middle">Photo</text>
+  <text x="16" y="300" font-size="20" font-weight="bold" fill="#333333">Keys with a blue keychain</text>
+  <text x="16" y="324" font-size="14" fill="#555555">FOUND  ·  Keys  ·  CST</text>
+  <text x="16" y="346" font-size="14" fill="#555555">ESIB, building B, room 204</text>
+  <text x="16" y="368" font-size="14" fill="#555555">Found on 10 November 2026 by Rita Haddad</text>
+
+  <!-- Claim part (ClaimForm, Charbel) -->
+  <rect x="8" y="388" width="384" height="250" fill="none" stroke="#1f4e79" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="16" y="406" font-size="12" fill="#1f4e79">ClaimForm (Charbel)</text>
+  <text x="16" y="434" font-size="17" font-weight="bold" fill="#333333">Is this yours?</text>
+  <text x="16" y="458" font-size="14" fill="#555555">Answer the finder's question to send a claim.</text>
+  <text x="16" y="490" font-size="14" font-weight="bold" fill="#333333">What is written on the keychain?</text>
+  <rect x="16" y="502" width="368" height="70" fill="#ffffff" stroke="#999999"/>
+  <text x="24" y="524" font-size="13" fill="#aaaaaa">Your answer</text>
+  <text x="16" y="590" font-size="12" fill="#b3261e">Error message shows here, for example "Please write an answer"</text>
+  <rect x="16" y="600" width="160" height="32" fill="#1f4e79"/>
+  <text x="96" y="621" font-size="14" fill="#ffffff" text-anchor="middle">Send my claim</text>
+
+  <!-- After sending -->
+  <text x="16" y="664" font-size="13" fill="#555555">After sending: "Your claim was sent. The finder will</text>
+  <text x="16" y="682" font-size="13" fill="#555555">approve or reject it." Shown instead of the form.</text>
+  <text x="16" y="708" font-size="12" fill="#888888">Not shown to the finder, or when not logged in.</text>
+</svg>

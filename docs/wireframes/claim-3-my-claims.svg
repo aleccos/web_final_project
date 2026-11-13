@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="720" viewBox="0 0 400 720" font-family="Arial, sans-serif">
+  <!-- Wireframe: the "My claims" part of the dashboard. Data from GET /api/claims (Charbel), page by Selim. Phone width. -->
+  <rect x="0" y="0" width="400" height="720" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+
+  <!-- Navbar (Layout, Charbel) -->
+  <rect x="0" y="0" width="400" height="80" fill="#eeeeee" stroke="#333333"/>
+  <text x="16" y="30" font-size="18" font-weight="bold" fill="#333333">FindIt USJ</text>
+  <text x="16" y="62" font-size="14" fill="#333333">Post an item    My dashboard    Log out</text>
+
+  <!-- Dashboard page (Selim) -->
+  <text x="16" y="112" font-size="12" fill="#888888">DashboardPage (Selim). "My posts" part is in Selim's wireframes.</text>
+  <text x="16" y="146" font-size="22" font-weight="bold" fill="#333333">My dashboard</text>
+
+  <!-- My claims part, data from GET /api/claims (Charbel) -->
+  <rect x="8" y="166" width="384" height="460" fill="none" stroke="#1f4e79" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="16" y="184" font-size="12" fill="#1f4e79">My claims: data from GET /api/claims (Charbel)</text>
+  <text x="16" y="212" font-size="17" font-weight="bold" fill="#333333">My claims</text>
+
+  <!-- Claim: approved -->
+  <rect x="16" y="228" width="368" height="110" fill="#f9f9f9" stroke="#999999"/>
+  <text x="28" y="254" font-size="15" font-weight="bold" fill="#333333">Keys with a blue keychain</text>
+  <text x="372" y="254" font-size="13" fill="#2e7d32" text-anchor="end">Approved</text>
+  <text x="28" y="276" font-size="13" fill="#555555">CST  ·  found by Rita Haddad</text>
+  <text x="28" y="298" font-size="12" fill="#888888">Claimed on 11 November 2026</text>
+  <text x="28" y="324" font-size="14" fill="#1f4e79" text-decoration="underline">Open messages</text>
+
+  <!-- Claim: pending -->
+  <rect x="16" y="350" width="368" height="100" fill="#f9f9f9" stroke="#999999"/>
+  <text x="28" y="376" font-size="15" font-weight="bold" fill="#333333">USJ student card, Sara Abi Nader</text>
+  <text x="372" y="376" font-size="13" fill="#555555" text-anchor="end">Pending</text>
+  <text x="28" y="398" font-size="13" fill="#555555">CSH  ·  found by Maya Saliba</text>
+  <text x="28" y="420" font-size="12" fill="#888888">Waiting for the finder to answer.</text>
+
+  <!-- Claim: rejected -->
+  <rect x="16" y="462" width="368" height="100" fill="#f9f9f9" stroke="#999999"/>
+  <text x="28" y="488" font-size="15" font-weight="bold" fill="#333333">Black umbrella</text>
+  <text x="372" y="488" font-size="13" fill="#b3261e" text-anchor="end">Rejected</text>
+  <text x="28" y="510" font-size="13" fill="#555555">CSM  ·  found by Elie Daher</text>
+  <text x="28" y="532" font-size="12" fill="#888888">The finder did not accept your answer.</text>
+
+  <text x="16" y="600" font-size="13" fill="#555555">Each title links to the item page.</text>
+
+  <!-- Notes -->
+  <text x="16" y="660" font-size="13" fill="#555555">Empty state: "You have not claimed any item yet."</text>
+  <text x="16" y="690" font-size="12" fill="#888888">To agree with Selim: the JSON shape of GET /api/claims.</text>
+</svg>
