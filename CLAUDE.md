@@ -195,6 +195,27 @@ router.get('/:id', async (req, res) => {
 - Input is checked on the server with a zod schema through `validate(schema)` before it reaches the database. The React form's checks are only for the user's comfort.
 - Secrets live in `server/.env` only. Anything starting with `VITE_` is sent to the browser, so never put a secret there.
 
+### Protecting a route with requireAuth (ready to use)
+
+Alex's auth is pushed: `server/middleware/requireAuth.js`, `server/auth/token.js`, `server/models/User.js` and `POST /api/auth/signup` and `/login`. When Selim or Charbel writes a route that needs a logged-in user, use it like this, and explain it to them in simple words the first time:
+
+```js
+import { requireAuth } from '../middleware/requireAuth.js';
+
+// requireAuth runs first. With no token or a bad one it answers 401 and the handler never runs.
+// With a good token it sets req.userId to the logged-in user's id.
+router.post('/', requireAuth, validate(itemSchema), async (req, res) => {
+  const item = await Item.create({ ...req.body, userId: req.userId });
+  res.status(201).json(item);
+});
+```
+
+- The owner is always `req.userId`, never a `userId` sent in the request body. The zod schema should not even accept one.
+- Reading or changing private data filters by owner, for example `Item.findOne({ _id: id, userId: req.userId })`. If nothing is found, answer 404.
+- Do not edit `requireAuth.js` or `token.js` (Alex's files). Ask Alex if something is missing.
+- To try a private route with curl, sign up or log in first and copy the `token` from the answer, then send `-H "Authorization: Bearer <token>"`.
+- Login and signup answer `{ token, user }`, where `user` is `{ id, name, email, role }`. The React login and signup pages and `AuthContext` are not built yet (Alex, M3).
+
 ### Photo upload (not in the course, keep it small)
 - The photo goes through our API, never straight from the browser to Cloudinary. The Cloudinary secret stays in `server/.env`.
 - `POST /api/uploads` in `server/routes/uploads.js`: `requireAuth` first, then `multer` keeps the file in memory and refuses anything that is not an image or is larger than 2 MB, then the file is sent to Cloudinary and the route answers `201` with `{ url }`.
