@@ -1,0 +1,291 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="770" viewBox="0 0 1200 770" font-family="Arial, sans-serif">
+  <!-- Selim's wireframes, overview: how a user moves between the item screens.
+       Told as two short stories, one for a person who found something and one
+       for a person who lost something. Each small phone is one screen. -->
+  <defs>
+    <symbol id="photo" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <rect x="0" y="0" width="100" height="100" fill="#e9e9e6"/>
+      <circle cx="30" cy="32" r="9" fill="#c9c9c4"/>
+      <polygon points="12,82 40,46 58,68 70,56 88,82" fill="#c9c9c4"/>
+    </symbol>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d1d1f"/>
+    </marker>
+    <!-- Empty phone: frame, screen and navbar -->
+    <symbol id="phone" viewBox="0 0 110 190">
+      <rect x="0" y="0" width="110" height="190" rx="14" fill="#2b2b2b"/>
+      <rect x="6" y="18" width="98" height="154" rx="3" fill="#ffffff"/>
+      <rect x="6" y="18" width="98" height="12" fill="#1f4e79"/>
+    </symbol>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="770" fill="#f6f6f4"/>
+
+  <!-- Title band -->
+  <rect x="0" y="0" width="1200" height="64" fill="#1d1d1f"/>
+  <text x="32" y="40" font-size="22" font-weight="bold" fill="#ffffff">0. How the item screens connect</text>
+  <text x="1168" y="40" font-size="13" fill="#d6d6d2" text-anchor="end">Overview of screens 1 to 4   ·   Selim</text>
+
+  <!-- ===================== STORY 1: RITA ===================== -->
+  <rect x="30" y="84" width="1140" height="300" rx="10" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="50" y="112" font-size="15" font-weight="bold" fill="#1d1d1f">Rita finds a USJ student card at the CST library</text>
+
+  <!-- 1. Items list -->
+  <g transform="translate(50,126)">
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <rect x="12" y="38" width="86" height="8" rx="2" fill="#ebebe8"/>
+    <rect x="12" y="50" width="16" height="6" rx="3" fill="#1f4e79"/>
+    <rect x="31" y="50" width="16" height="6" rx="3" fill="#d6d6d2"/>
+    <rect x="50" y="50" width="16" height="6" rx="3" fill="#d6d6d2"/>
+    <rect x="12" y="62" width="86" height="30" rx="3" fill="#ffffff" stroke="#d6d6d2"/>
+    <use href="#photo" x="15" y="65" width="24" height="24"/>
+    <rect x="43" y="69" width="44" height="4" fill="#9a9a9a"/>
+    <rect x="43" y="78" width="30" height="3" fill="#d6d6d2"/>
+    <rect x="12" y="96" width="86" height="30" rx="3" fill="#ffffff" stroke="#d6d6d2"/>
+    <use href="#photo" x="15" y="99" width="24" height="24"/>
+    <rect x="43" y="103" width="44" height="4" fill="#9a9a9a"/>
+    <rect x="43" y="112" width="30" height="3" fill="#d6d6d2"/>
+    <rect x="12" y="130" width="86" height="30" rx="3" fill="#ffffff" stroke="#d6d6d2"/>
+    <use href="#photo" x="15" y="133" width="24" height="24"/>
+    <rect x="43" y="137" width="44" height="4" fill="#9a9a9a"/>
+    <rect x="43" y="146" width="30" height="3" fill="#d6d6d2"/>
+  </g>
+  <text x="105" y="336" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">Items list</text>
+  <text x="105" y="352" font-size="10" fill="#5f6368" text-anchor="middle">/</text>
+  <text x="105" y="366" font-size="9" fill="#9a9a9a" text-anchor="middle">items-1-list.svg</text>
+
+  <line x1="166" y1="221" x2="236" y2="221" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="200" y="200" font-size="10" fill="#1d1d1f" text-anchor="middle">clicks</text>
+  <text x="200" y="212" font-size="10" fill="#1d1d1f" text-anchor="middle">Post an item</text>
+
+  <!-- 2. Log in (Alex) -->
+  <g transform="translate(240,126)">
+    <rect x="-5" y="-5" width="120" height="200" rx="17" fill="none" stroke="#9a9a9a" stroke-dasharray="5 4"/>
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <rect x="12" y="42" width="40" height="6" fill="#9a9a9a"/>
+    <rect x="12" y="60" width="86" height="12" rx="2" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="12" y="84" width="86" height="12" rx="2" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="12" y="108" width="86" height="14" rx="2" fill="#1f4e79"/>
+  </g>
+  <text x="295" y="336" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">Log in</text>
+  <text x="295" y="352" font-size="10" fill="#5f6368" text-anchor="middle">/login, only if logged out</text>
+  <text x="295" y="366" font-size="9" fill="#9a9a9a" text-anchor="middle">Alex</text>
+
+  <line x1="356" y1="221" x2="426" y2="221" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="390" y="212" font-size="10" fill="#1d1d1f" text-anchor="middle">logs in</text>
+
+  <!-- 3. Post an item -->
+  <g transform="translate(430,126)">
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <rect x="12" y="38" width="44" height="6" fill="#9a9a9a"/>
+    <rect x="12" y="50" width="86" height="10" rx="2" fill="#ffffff" stroke="#1f4e79"/>
+    <rect x="55" y="50" width="43" height="10" rx="2" fill="#1f4e79"/>
+    <rect x="12" y="66" width="86" height="10" rx="2" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="12" y="80" width="86" height="10" rx="2" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="12" y="94" width="86" height="22" rx="2" fill="#f6f6f4" stroke="#9a9a9a" stroke-dasharray="3 2"/>
+    <rect x="12" y="120" width="86" height="10" rx="2" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="12" y="134" width="86" height="10" rx="2" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="12" y="150" width="86" height="12" rx="2" fill="#1f4e79"/>
+  </g>
+  <text x="485" y="336" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">Post an item</text>
+  <text x="485" y="352" font-size="10" fill="#5f6368" text-anchor="middle">/items/new, "I found something"</text>
+  <text x="485" y="366" font-size="9" fill="#9a9a9a" text-anchor="middle">items-3-new-item.svg</text>
+
+  <line x1="546" y1="221" x2="616" y2="221" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="580" y="200" font-size="10" fill="#1d1d1f" text-anchor="middle">Post this</text>
+  <text x="580" y="212" font-size="10" fill="#1d1d1f" text-anchor="middle">found item</text>
+
+  <!-- 4. Her item page, with Charbel's claim list -->
+  <g transform="translate(620,126)">
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <use href="#photo" x="12" y="36" width="86" height="44"/>
+    <rect x="12" y="86" width="60" height="6" fill="#9a9a9a"/>
+    <rect x="12" y="96" width="44" height="4" fill="#d6d6d2"/>
+    <rect x="12" y="104" width="52" height="4" fill="#d6d6d2"/>
+    <rect x="12" y="116" width="86" height="48" rx="3" fill="#e3ecf5" stroke="#1f4e79" stroke-dasharray="3 2"/>
+    <rect x="18" y="124" width="50" height="4" fill="#1f4e79"/>
+    <rect x="18" y="134" width="70" height="3" fill="#9a9a9a"/>
+    <rect x="18" y="146" width="24" height="9" rx="2" fill="#1f4e79"/>
+    <rect x="46" y="146" width="24" height="9" rx="2" fill="#ffffff" stroke="#1f4e79"/>
+  </g>
+  <text x="675" y="336" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">Her item page</text>
+  <text x="675" y="352" font-size="10" fill="#5f6368" text-anchor="middle">/items/:id</text>
+  <text x="675" y="366" font-size="9" fill="#9a9a9a" text-anchor="middle">items-2-item-detail.svg</text>
+
+  <line x1="736" y1="221" x2="806" y2="221" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="770" y="200" font-size="10" fill="#1d1d1f" text-anchor="middle">a claim</text>
+  <text x="770" y="212" font-size="10" fill="#1d1d1f" text-anchor="middle">comes in</text>
+
+  <!-- 5. Approve or reject (Charbel) -->
+  <g transform="translate(810,126)">
+    <rect x="-5" y="-5" width="120" height="200" rx="17" fill="none" stroke="#1f4e79" stroke-dasharray="5 4"/>
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <rect x="12" y="38" width="56" height="6" fill="#9a9a9a"/>
+    <rect x="12" y="52" width="86" height="46" rx="3" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="18" y="60" width="40" height="4" fill="#9a9a9a"/>
+    <rect x="18" y="70" width="70" height="3" fill="#d6d6d2"/>
+    <rect x="18" y="82" width="28" height="10" rx="2" fill="#1f4e79"/>
+    <rect x="50" y="82" width="28" height="10" rx="2" fill="#ffffff" stroke="#1f4e79"/>
+    <rect x="12" y="104" width="86" height="34" rx="3" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="18" y="112" width="40" height="4" fill="#9a9a9a"/>
+    <rect x="18" y="122" width="60" height="3" fill="#d6d6d2"/>
+  </g>
+  <text x="865" y="336" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">Approve or reject</text>
+  <text x="865" y="352" font-size="10" fill="#5f6368" text-anchor="middle">claims on her item</text>
+  <text x="865" y="366" font-size="9" fill="#1f4e79" text-anchor="middle">Charbel: claim-2-review-claims.svg</text>
+
+  <line x1="926" y1="221" x2="996" y2="221" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="960" y="200" font-size="10" fill="#1d1d1f" text-anchor="middle">card handed</text>
+  <text x="960" y="212" font-size="10" fill="#1d1d1f" text-anchor="middle">back</text>
+
+  <!-- 6. Dashboard -->
+  <g transform="translate(1000,126)">
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <rect x="12" y="38" width="50" height="6" fill="#9a9a9a"/>
+    <rect x="12" y="52" width="40" height="2" fill="#1f4e79"/>
+    <rect x="12" y="62" width="86" height="22" rx="3" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="16" y="68" width="40" height="4" fill="#9a9a9a"/>
+    <rect x="16" y="76" width="30" height="5" rx="1" fill="#ffffff" stroke="#1f4e79"/>
+    <rect x="80" y="67" width="14" height="5" rx="2" fill="#e3ecf5"/>
+    <rect x="12" y="88" width="86" height="22" rx="3" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="16" y="94" width="40" height="4" fill="#9a9a9a"/>
+    <rect x="16" y="102" width="30" height="5" rx="1" fill="#ffffff" stroke="#1f4e79"/>
+    <rect x="80" y="93" width="14" height="5" rx="2" fill="#e8f3e9"/>
+    <rect x="12" y="114" width="86" height="16" rx="3" fill="#f6f6f4" stroke="#d6d6d2"/>
+    <rect x="16" y="120" width="40" height="4" fill="#d6d6d2"/>
+  </g>
+  <text x="1055" y="336" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">My dashboard</text>
+  <text x="1055" y="352" font-size="10" fill="#5f6368" text-anchor="middle">/dashboard, "Mark as returned"</text>
+  <text x="1055" y="366" font-size="9" fill="#9a9a9a" text-anchor="middle">items-4-dashboard.svg</text>
+
+  <!-- ===================== STORY 2: KARIM ===================== -->
+  <rect x="30" y="404" width="1140" height="300" rx="10" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="50" y="432" font-size="15" font-weight="bold" fill="#1d1d1f">Karim loses his Casio calculator at ESIB</text>
+
+  <!-- 1. Post an item (lost) -->
+  <g transform="translate(50,446)">
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <rect x="12" y="38" width="44" height="6" fill="#9a9a9a"/>
+    <rect x="12" y="50" width="86" height="10" rx="2" fill="#ffffff" stroke="#1f4e79"/>
+    <rect x="12" y="50" width="43" height="10" rx="2" fill="#1f4e79"/>
+    <rect x="12" y="66" width="86" height="10" rx="2" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="12" y="80" width="86" height="10" rx="2" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="12" y="94" width="86" height="22" rx="2" fill="#f6f6f4" stroke="#9a9a9a" stroke-dasharray="3 2"/>
+    <rect x="12" y="120" width="86" height="10" rx="2" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="12" y="134" width="86" height="10" rx="2" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="12" y="150" width="86" height="12" rx="2" fill="#1f4e79"/>
+  </g>
+  <text x="105" y="656" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">Post an item</text>
+  <text x="105" y="672" font-size="10" fill="#5f6368" text-anchor="middle">/items/new, "I lost something"</text>
+  <text x="105" y="686" font-size="9" fill="#9a9a9a" text-anchor="middle">items-3-new-item.svg</text>
+
+  <line x1="166" y1="541" x2="236" y2="541" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="200" y="520" font-size="10" fill="#1d1d1f" text-anchor="middle">Post this</text>
+  <text x="200" y="532" font-size="10" fill="#1d1d1f" text-anchor="middle">lost item</text>
+
+  <!-- 2. His item page, with matches -->
+  <g transform="translate(240,446)">
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <use href="#photo" x="12" y="36" width="86" height="44"/>
+    <rect x="12" y="86" width="60" height="6" fill="#9a9a9a"/>
+    <rect x="12" y="96" width="44" height="4" fill="#d6d6d2"/>
+    <rect x="12" y="104" width="86" height="8" rx="2" fill="#1f4e79"/>
+    <rect x="12" y="118" width="50" height="4" fill="#9a9a9a"/>
+    <rect x="12" y="126" width="86" height="18" rx="3" fill="#ffffff" stroke="#e8833a" stroke-width="1.5"/>
+    <use href="#photo" x="15" y="128" width="14" height="14"/>
+    <rect x="33" y="132" width="40" height="4" fill="#9a9a9a"/>
+    <rect x="12" y="148" width="86" height="18" rx="3" fill="#ffffff" stroke="#d6d6d2"/>
+    <use href="#photo" x="15" y="150" width="14" height="14"/>
+    <rect x="33" y="154" width="40" height="4" fill="#9a9a9a"/>
+  </g>
+  <text x="295" y="656" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">His item page</text>
+  <text x="295" y="672" font-size="10" fill="#5f6368" text-anchor="middle">/items/:id, with possible matches</text>
+  <text x="295" y="686" font-size="9" fill="#9a9a9a" text-anchor="middle">items-2-item-detail.svg</text>
+
+  <line x1="356" y1="541" x2="426" y2="541" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="390" y="520" font-size="10" fill="#1d1d1f" text-anchor="middle">clicks a</text>
+  <text x="390" y="532" font-size="10" fill="#1d1d1f" text-anchor="middle">match</text>
+
+  <!-- 3. The found calculator, with Charbel's claim form -->
+  <g transform="translate(430,446)">
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <use href="#photo" x="12" y="36" width="86" height="44"/>
+    <rect x="12" y="86" width="60" height="6" fill="#9a9a9a"/>
+    <rect x="12" y="96" width="44" height="4" fill="#d6d6d2"/>
+    <rect x="12" y="104" width="52" height="4" fill="#d6d6d2"/>
+    <rect x="12" y="116" width="86" height="48" rx="3" fill="#e3ecf5" stroke="#1f4e79" stroke-dasharray="3 2"/>
+    <rect x="18" y="124" width="44" height="4" fill="#1f4e79"/>
+    <rect x="18" y="133" width="74" height="12" rx="2" fill="#ffffff" stroke="#9a9a9a"/>
+    <rect x="18" y="149" width="36" height="9" rx="2" fill="#1f4e79"/>
+  </g>
+  <text x="485" y="656" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">The found calculator</text>
+  <text x="485" y="672" font-size="10" fill="#5f6368" text-anchor="middle">/items/:id, "Is this yours?"</text>
+  <text x="485" y="686" font-size="9" fill="#1f4e79" text-anchor="middle">Charbel: claim-1-send-claim.svg</text>
+
+  <line x1="546" y1="541" x2="616" y2="541" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="580" y="520" font-size="10" fill="#1d1d1f" text-anchor="middle">answers the</text>
+  <text x="580" y="532" font-size="10" fill="#1d1d1f" text-anchor="middle">question</text>
+
+  <!-- 4. Dashboard, My claims tab -->
+  <g transform="translate(620,446)">
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <rect x="12" y="38" width="50" height="6" fill="#9a9a9a"/>
+    <rect x="58" y="52" width="40" height="2" fill="#1f4e79"/>
+    <rect x="12" y="62" width="86" height="26" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-dasharray="3 2"/>
+    <rect x="16" y="68" width="44" height="4" fill="#9a9a9a"/>
+    <rect x="76" y="67" width="18" height="5" rx="2" fill="#e8f3e9"/>
+    <rect x="16" y="78" width="30" height="3" fill="#1f4e79"/>
+    <rect x="12" y="92" width="86" height="22" rx="3" fill="#ffffff" stroke="#1f4e79" stroke-dasharray="3 2"/>
+    <rect x="16" y="98" width="44" height="4" fill="#9a9a9a"/>
+    <rect x="76" y="97" width="18" height="5" rx="2" fill="#ebebe8"/>
+  </g>
+  <text x="675" y="656" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">My dashboard</text>
+  <text x="675" y="672" font-size="10" fill="#5f6368" text-anchor="middle">/dashboard, "My claims" tab</text>
+  <text x="675" y="686" font-size="9" fill="#9a9a9a" text-anchor="middle">items-4-dashboard.svg</text>
+
+  <line x1="736" y1="541" x2="806" y2="541" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="770" y="520" font-size="10" fill="#1d1d1f" text-anchor="middle">claim</text>
+  <text x="770" y="532" font-size="10" fill="#1d1d1f" text-anchor="middle">approved</text>
+
+  <!-- 5. Messages (Charbel) -->
+  <g transform="translate(810,446)">
+    <rect x="-5" y="-5" width="120" height="200" rx="17" fill="none" stroke="#1f4e79" stroke-dasharray="5 4"/>
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <rect x="12" y="38" width="56" height="6" fill="#9a9a9a"/>
+    <rect x="12" y="54" width="56" height="14" rx="6" fill="#ebebe8"/>
+    <rect x="42" y="74" width="56" height="14" rx="6" fill="#e3ecf5"/>
+    <rect x="12" y="94" width="48" height="14" rx="6" fill="#ebebe8"/>
+    <rect x="50" y="114" width="48" height="14" rx="6" fill="#e3ecf5"/>
+    <rect x="12" y="148" width="62" height="12" rx="2" fill="#ffffff" stroke="#d6d6d2"/>
+    <rect x="78" y="148" width="20" height="12" rx="2" fill="#1f4e79"/>
+  </g>
+  <text x="865" y="656" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">Messages</text>
+  <text x="865" y="672" font-size="10" fill="#5f6368" text-anchor="middle">/claims/:id, agree where to meet</text>
+  <text x="865" y="686" font-size="9" fill="#1f4e79" text-anchor="middle">Charbel: messages-1-claim-page.svg</text>
+
+  <line x1="926" y1="541" x2="996" y2="541" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="960" y="520" font-size="10" fill="#1d1d1f" text-anchor="middle">they meet</text>
+  <text x="960" y="532" font-size="10" fill="#1d1d1f" text-anchor="middle">at ESIB</text>
+
+  <!-- 6. Done -->
+  <g transform="translate(1000,446)">
+    <use href="#phone" x="0" y="0" width="110" height="190"/>
+    <use href="#photo" x="12" y="36" width="86" height="44"/>
+    <rect x="12" y="86" width="30" height="7" rx="3" fill="#ebebe8"/>
+    <rect x="12" y="98" width="60" height="6" fill="#9a9a9a"/>
+    <rect x="12" y="108" width="44" height="4" fill="#d6d6d2"/>
+    <rect x="12" y="116" width="52" height="4" fill="#d6d6d2"/>
+  </g>
+  <text x="1055" y="656" font-size="12" font-weight="bold" fill="#1d1d1f" text-anchor="middle">Item marked returned</text>
+  <text x="1055" y="672" font-size="10" fill="#5f6368" text-anchor="middle">the finder clicks the button,</text>
+  <text x="1055" y="686" font-size="10" fill="#5f6368" text-anchor="middle">it leaves the public list</text>
+
+  <!-- ===================== LEGEND ===================== -->
+  <rect x="50" y="724" width="26" height="30" rx="5" fill="#2b2b2b"/>
+  <text x="86" y="744" font-size="12" fill="#1d1d1f">Selim's screens</text>
+  <rect x="216" y="724" width="26" height="30" rx="5" fill="none" stroke="#1f4e79" stroke-dasharray="4 3"/>
+  <text x="252" y="744" font-size="12" fill="#1d1d1f">Charbel's screens or parts (claims, messages)</text>
+  <rect x="546" y="724" width="26" height="30" rx="5" fill="none" stroke="#9a9a9a" stroke-dasharray="4 3"/>
+  <text x="582" y="744" font-size="12" fill="#1d1d1f">Alex's screens (log in, sign up)</text>
+  <text x="1150" y="744" font-size="11" fill="#5f6368" text-anchor="end">Every page has the navbar: list, Post an item, My dashboard.</text>
+</svg>

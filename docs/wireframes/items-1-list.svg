@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" font-family="Arial, sans-serif">
+  <!-- Selim's wireframes, screen 1 of 4: the list of items (ItemsPage, route /).
+       Phone on the left, laptop in the middle, numbered notes on the right,
+       other states of the screen at the bottom. Orange numbers match the notes. -->
+  <defs>
+    <!-- A small "picture" drawing used wherever a photo goes -->
+    <symbol id="photo" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <rect x="0" y="0" width="100" height="100" fill="#e9e9e6"/>
+      <circle cx="30" cy="32" r="9" fill="#c9c9c4"/>
+      <polygon points="12,82 40,46 58,68 70,56 88,82" fill="#c9c9c4"/>
+    </symbol>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="860" fill="#f6f6f4"/>
+
+  <!-- Title band -->
+  <rect x="0" y="0" width="1200" height="64" fill="#1d1d1f"/>
+  <text x="32" y="40" font-size="22" font-weight="bold" fill="#ffffff">1. Items list</text>
+  <text x="1168" y="40" font-size="13" fill="#d6d6d2" text-anchor="end">route /   ·   ItemsPage, ItemFilters, ItemCard   ·   Selim</text>
+
+  <!-- ================= PHONE ================= -->
+  <text x="40" y="90" font-size="12" fill="#5f6368">Phone, 375 px wide</text>
+  <rect x="40" y="100" width="300" height="700" rx="28" fill="#2b2b2b"/>
+  <rect x="52" y="124" width="276" height="652" rx="6" fill="#ffffff"/>
+
+  <!-- Navbar (Charbel) -->
+  <rect x="52" y="124" width="276" height="44" fill="#1f4e79"/>
+  <text x="64" y="151" font-size="14" font-weight="bold" fill="#ffffff">FindIt USJ</text>
+  <text x="316" y="151" font-size="10" fill="#ffffff" text-anchor="end">Post an item   Dashboard   Log in</text>
+
+  <text x="64" y="196" font-size="17" font-weight="bold" fill="#1d1d1f">Lost and found items</text>
+  <rect x="64" y="208" width="252" height="30" rx="4" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="74" y="227" font-size="11" fill="#9a9a9a">Search a title or a place</text>
+
+  <!-- Type buttons and the "More filters" button -->
+  <rect x="64" y="248" width="44" height="24" rx="12" fill="#1f4e79"/>
+  <text x="86" y="264" font-size="11" fill="#ffffff" text-anchor="middle">All</text>
+  <rect x="114" y="248" width="50" height="24" rx="12" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="139" y="264" font-size="11" fill="#1d1d1f" text-anchor="middle">Lost</text>
+  <rect x="170" y="248" width="56" height="24" rx="12" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="198" y="264" font-size="11" fill="#1d1d1f" text-anchor="middle">Found</text>
+  <rect x="232" y="248" width="84" height="24" rx="12" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="274" y="264" font-size="11" fill="#1f4e79" text-anchor="middle">More filters</text>
+  <circle cx="318" cy="246" r="9" fill="#e8833a"/>
+  <text x="318" y="250" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+
+  <text x="64" y="292" font-size="11" fill="#5f6368">12 items, newest first</text>
+
+  <!-- Phone cards: photo on the left, text on the right -->
+  <rect x="64" y="304" width="252" height="92" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <use href="#photo" x="74" y="314" width="72" height="72"/>
+  <rect x="156" y="316" width="46" height="16" rx="8" fill="#e3ecf5"/>
+  <text x="179" y="328" font-size="9" font-weight="bold" fill="#1f4e79" text-anchor="middle">FOUND</text>
+  <text x="156" y="352" font-size="13" font-weight="bold" fill="#1d1d1f">USJ student card</text>
+  <text x="156" y="370" font-size="11" fill="#5f6368">Cards and IDs  ·  CST</text>
+  <text x="156" y="386" font-size="10" fill="#5f6368">12 Nov  ·  CST library</text>
+
+  <rect x="64" y="404" width="252" height="92" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <use href="#photo" x="74" y="414" width="72" height="72"/>
+  <rect x="156" y="416" width="40" height="16" rx="8" fill="#fbe9e7"/>
+  <text x="176" y="428" font-size="9" font-weight="bold" fill="#b3261e" text-anchor="middle">LOST</text>
+  <text x="156" y="452" font-size="13" font-weight="bold" fill="#1d1d1f">Black Casio calculator</text>
+  <text x="156" y="470" font-size="11" fill="#5f6368">Electronics  ·  CST</text>
+  <text x="156" y="486" font-size="10" fill="#5f6368">11 Nov  ·  ESIB, room 204</text>
+
+  <rect x="64" y="504" width="252" height="92" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <use href="#photo" x="74" y="514" width="72" height="72"/>
+  <rect x="156" y="516" width="46" height="16" rx="8" fill="#e3ecf5"/>
+  <text x="179" y="528" font-size="9" font-weight="bold" fill="#1f4e79" text-anchor="middle">FOUND</text>
+  <text x="306" y="528" font-size="10" fill="#5f6368" text-anchor="end">Claimed</text>
+  <text x="156" y="552" font-size="13" font-weight="bold" fill="#1d1d1f">Keys, blue keychain</text>
+  <text x="156" y="570" font-size="11" fill="#5f6368">Keys  ·  CST</text>
+  <text x="156" y="586" font-size="10" fill="#5f6368">10 Nov  ·  ESIB, building B</text>
+
+  <rect x="64" y="604" width="252" height="92" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <use href="#photo" x="74" y="614" width="72" height="72"/>
+  <rect x="156" y="616" width="40" height="16" rx="8" fill="#fbe9e7"/>
+  <text x="176" y="628" font-size="9" font-weight="bold" fill="#b3261e" text-anchor="middle">LOST</text>
+  <text x="156" y="652" font-size="13" font-weight="bold" fill="#1d1d1f">Grey backpack</text>
+  <text x="156" y="670" font-size="11" fill="#5f6368">Bags  ·  CSM</text>
+  <text x="156" y="686" font-size="10" fill="#5f6368">9 Nov  ·  Pharmacy cafeteria</text>
+
+  <text x="190" y="730" font-size="11" fill="#9a9a9a" text-anchor="middle">the list scrolls</text>
+  <line x1="190" y1="738" x2="190" y2="760" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+
+  <!-- ================= LAPTOP ================= -->
+  <text x="376" y="90" font-size="12" fill="#5f6368">Laptop, 1280 px wide</text>
+  <rect x="376" y="100" width="520" height="560" rx="10" fill="#ffffff" stroke="#d6d6d2"/>
+  <rect x="376" y="100" width="520" height="32" rx="10" fill="#ebebe8"/>
+  <rect x="376" y="120" width="520" height="12" fill="#ebebe8"/>
+  <circle cx="394" cy="116" r="5" fill="#d6d6d2"/>
+  <circle cx="410" cy="116" r="5" fill="#d6d6d2"/>
+  <circle cx="426" cy="116" r="5" fill="#d6d6d2"/>
+  <rect x="446" y="107" width="380" height="18" rx="9" fill="#ffffff"/>
+  <text x="458" y="120" font-size="10" fill="#5f6368">localhost:5173/</text>
+
+  <!-- Navbar (Charbel) -->
+  <rect x="376" y="132" width="520" height="44" fill="#1f4e79"/>
+  <text x="396" y="160" font-size="16" font-weight="bold" fill="#ffffff">FindIt USJ</text>
+  <text x="876" y="160" font-size="12" fill="#ffffff" text-anchor="end">Post an item     My dashboard     Log in</text>
+
+  <text x="396" y="210" font-size="20" font-weight="bold" fill="#1d1d1f">Lost and found items</text>
+
+  <!-- Filter bar in one row -->
+  <rect x="396" y="226" width="170" height="30" rx="4" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="406" y="245" font-size="11" fill="#9a9a9a">Search a title or a place</text>
+  <rect x="574" y="226" width="70" height="30" rx="4" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="582" y="245" font-size="11" fill="#1d1d1f">Type  ▾</text>
+  <rect x="652" y="226" width="86" height="30" rx="4" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="660" y="245" font-size="11" fill="#1d1d1f">Category  ▾</text>
+  <rect x="746" y="226" width="72" height="30" rx="4" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="754" y="245" font-size="11" fill="#1d1d1f">Campus  ▾</text>
+  <rect x="826" y="226" width="50" height="30" rx="4" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="834" y="245" font-size="11" fill="#1d1d1f">Dates</text>
+  <circle cx="388" cy="241" r="9" fill="#e8833a"/>
+  <text x="388" y="245" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+
+  <text x="396" y="282" font-size="12" fill="#5f6368">12 items, newest first</text>
+  <text x="876" y="282" font-size="12" fill="#1f4e79" text-anchor="end" text-decoration="underline">Clear filters</text>
+  <circle cx="796" cy="278" r="9" fill="#e8833a"/>
+  <text x="796" y="282" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+
+  <!-- Grid of cards, 3 per row: photo on top -->
+  <rect x="396" y="296" width="152" height="170" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <use href="#photo" x="397" y="297" width="150" height="90"/>
+  <rect x="404" y="396" width="46" height="16" rx="8" fill="#e3ecf5"/>
+  <text x="427" y="408" font-size="9" font-weight="bold" fill="#1f4e79" text-anchor="middle">FOUND</text>
+  <text x="404" y="430" font-size="12" font-weight="bold" fill="#1d1d1f">USJ student card</text>
+  <text x="404" y="446" font-size="10" fill="#5f6368">Cards and IDs  ·  CST</text>
+  <text x="404" y="460" font-size="10" fill="#9a9a9a">12 November 2026</text>
+  <circle cx="396" cy="296" r="9" fill="#e8833a"/>
+  <text x="396" y="300" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+
+  <rect x="560" y="296" width="152" height="170" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <use href="#photo" x="561" y="297" width="150" height="90"/>
+  <rect x="568" y="396" width="40" height="16" rx="8" fill="#fbe9e7"/>
+  <text x="588" y="408" font-size="9" font-weight="bold" fill="#b3261e" text-anchor="middle">LOST</text>
+  <text x="568" y="430" font-size="12" font-weight="bold" fill="#1d1d1f">Casio calculator</text>
+  <text x="568" y="446" font-size="10" fill="#5f6368">Electronics  ·  CST</text>
+  <text x="568" y="460" font-size="10" fill="#9a9a9a">11 November 2026</text>
+
+  <rect x="724" y="296" width="152" height="170" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <use href="#photo" x="725" y="297" width="150" height="90"/>
+  <rect x="808" y="304" width="60" height="18" rx="9" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="838" y="317" font-size="10" fill="#5f6368" text-anchor="middle">Claimed</text>
+  <circle cx="876" cy="304" r="9" fill="#e8833a"/>
+  <text x="876" y="308" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+  <rect x="732" y="396" width="46" height="16" rx="8" fill="#e3ecf5"/>
+  <text x="755" y="408" font-size="9" font-weight="bold" fill="#1f4e79" text-anchor="middle">FOUND</text>
+  <text x="732" y="430" font-size="12" font-weight="bold" fill="#1d1d1f">Keys, blue keychain</text>
+  <text x="732" y="446" font-size="10" fill="#5f6368">Keys  ·  CST</text>
+  <text x="732" y="460" font-size="10" fill="#9a9a9a">10 November 2026</text>
+
+  <rect x="396" y="478" width="152" height="170" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <use href="#photo" x="397" y="479" width="150" height="90"/>
+  <rect x="404" y="578" width="40" height="16" rx="8" fill="#fbe9e7"/>
+  <text x="424" y="590" font-size="9" font-weight="bold" fill="#b3261e" text-anchor="middle">LOST</text>
+  <text x="404" y="612" font-size="12" font-weight="bold" fill="#1d1d1f">Grey backpack</text>
+  <text x="404" y="628" font-size="10" fill="#5f6368">Bags  ·  CSM</text>
+  <text x="404" y="642" font-size="10" fill="#9a9a9a">9 November 2026</text>
+
+  <rect x="560" y="478" width="152" height="170" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <use href="#photo" x="561" y="479" width="150" height="90"/>
+  <rect x="568" y="578" width="46" height="16" rx="8" fill="#e3ecf5"/>
+  <text x="591" y="590" font-size="9" font-weight="bold" fill="#1f4e79" text-anchor="middle">FOUND</text>
+  <text x="568" y="612" font-size="12" font-weight="bold" fill="#1d1d1f">Silver bracelet</text>
+  <text x="568" y="628" font-size="10" fill="#5f6368">Other  ·  CSH</text>
+  <text x="568" y="642" font-size="10" fill="#9a9a9a">9 November 2026</text>
+
+  <rect x="724" y="478" width="152" height="170" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <use href="#photo" x="725" y="479" width="150" height="90"/>
+  <rect x="732" y="578" width="40" height="16" rx="8" fill="#fbe9e7"/>
+  <text x="752" y="590" font-size="9" font-weight="bold" fill="#b3261e" text-anchor="middle">LOST</text>
+  <text x="732" y="612" font-size="12" font-weight="bold" fill="#1d1d1f">Chemistry notebook</text>
+  <text x="732" y="628" font-size="10" fill="#5f6368">Books and notes  ·  CST</text>
+  <text x="732" y="642" font-size="10" fill="#9a9a9a">8 November 2026</text>
+
+  <!-- ================= OTHER STATES ================= -->
+  <text x="376" y="686" font-size="12" font-weight="bold" fill="#5f6368">Other states of this screen</text>
+
+  <rect x="376" y="696" width="164" height="140" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="388" y="716" font-size="11" font-weight="bold" fill="#5f6368">While loading</text>
+  <text x="458" y="772" font-size="12" fill="#1d1d1f" text-anchor="middle">Loading items...</text>
+
+  <rect x="554" y="696" width="164" height="140" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="566" y="716" font-size="11" font-weight="bold" fill="#5f6368">Nothing found</text>
+  <text x="636" y="764" font-size="12" fill="#1d1d1f" text-anchor="middle">No items match</text>
+  <text x="636" y="780" font-size="12" fill="#1d1d1f" text-anchor="middle">these filters.</text>
+  <text x="636" y="804" font-size="12" fill="#1f4e79" text-anchor="middle" text-decoration="underline">Clear filters</text>
+
+  <rect x="732" y="696" width="164" height="140" rx="8" fill="#ffffff" stroke="#d6d6d2"/>
+  <text x="744" y="716" font-size="11" font-weight="bold" fill="#5f6368">Server problem</text>
+  <rect x="744" y="742" width="140" height="56" rx="4" fill="#fbe9e7"/>
+  <text x="814" y="766" font-size="11" fill="#b3261e" text-anchor="middle">Could not load the</text>
+  <text x="814" y="782" font-size="11" fill="#b3261e" text-anchor="middle">items. Please try again.</text>
+
+  <!-- ================= NOTES ================= -->
+  <text x="920" y="120" font-size="14" font-weight="bold" fill="#1d1d1f">How it works</text>
+
+  <circle cx="930" cy="146" r="9" fill="#e8833a"/>
+  <text x="930" y="150" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="946" y="150" font-size="12" fill="#1d1d1f">Search, type, category, campus</text>
+  <text x="946" y="166" font-size="12" fill="#1d1d1f">and dates. Each change reloads</text>
+  <text x="946" y="182" font-size="12" fill="#1d1d1f">GET /api/items with the filters</text>
+  <text x="946" y="198" font-size="12" fill="#1d1d1f">in the query string.</text>
+
+  <circle cx="930" cy="226" r="9" fill="#e8833a"/>
+  <text x="930" y="230" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="946" y="230" font-size="12" fill="#1d1d1f">Clear filters puts every filter</text>
+  <text x="946" y="246" font-size="12" fill="#1d1d1f">back to "all".</text>
+
+  <circle cx="930" cy="274" r="9" fill="#e8833a"/>
+  <text x="930" y="278" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="946" y="278" font-size="12" fill="#1d1d1f">The whole card is a link to the</text>
+  <text x="946" y="294" font-size="12" fill="#1d1d1f">item page, /items/:id.</text>
+
+  <circle cx="930" cy="322" r="9" fill="#e8833a"/>
+  <text x="930" y="326" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="946" y="326" font-size="12" fill="#1d1d1f">Claimed items stay in the list</text>
+  <text x="946" y="342" font-size="12" fill="#1d1d1f">with a label. Returned items</text>
+  <text x="946" y="358" font-size="12" fill="#1d1d1f">are hidden.</text>
+
+  <circle cx="930" cy="386" r="9" fill="#e8833a"/>
+  <text x="930" y="390" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="946" y="390" font-size="12" fill="#1d1d1f">On a phone, lost or found is a</text>
+  <text x="946" y="406" font-size="12" fill="#1d1d1f">row of buttons. Category, campus</text>
+  <text x="946" y="422" font-size="12" fill="#1d1d1f">and dates open under "More</text>
+  <text x="946" y="438" font-size="12" fill="#1d1d1f">filters".</text>
+
+  <line x1="920" y1="466" x2="1170" y2="466" stroke="#d6d6d2"/>
+  <text x="920" y="490" font-size="13" font-weight="bold" fill="#1d1d1f">Decided on this screen</text>
+  <text x="920" y="512" font-size="12" fill="#1d1d1f">Categories, a fixed list:</text>
+  <text x="920" y="530" font-size="12" fill="#5f6368">Cards and IDs, Keys, Electronics,</text>
+  <text x="920" y="546" font-size="12" fill="#5f6368">Bags, Clothing, Books and notes,</text>
+  <text x="920" y="562" font-size="12" fill="#5f6368">Other.</text>
+  <text x="920" y="588" font-size="12" fill="#1d1d1f">Campus: CST, CSH or CSM.</text>
+  <text x="920" y="612" font-size="12" fill="#1d1d1f">Search looks in the title and</text>
+  <text x="920" y="628" font-size="12" fill="#1d1d1f">the place.</text>
+  <text x="920" y="652" font-size="12" fill="#1d1d1f">Anyone can see the list, even</text>
+  <text x="920" y="668" font-size="12" fill="#1d1d1f">without logging in.</text>
+</svg>
