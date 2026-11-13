@@ -1,0 +1,39 @@
+/* The page skeleton: header, main and footer.
+   Feature 8, Charbel. Colors and spacing come from index.css. */
+
+/* Three rows: navbar (its own height), page (takes the space left), footer (its own height).
+   min-height keeps the footer at the bottom even when the page is short. */
+.layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+/* The page area: centred, never wider than the page width, small padding on phones */
+.layout-main {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+/* The footer: small grey text with a line above it */
+.layout-footer {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Remove the paragraph's space so the footer stays thin */
+.layout-footer p {
+  margin: 0;
+}
+
+/* Tablet and up: more space around the page */
+@media (min-width: 768px) {
+  .layout-main {
+    padding: var(--space-6);
+  }
+}

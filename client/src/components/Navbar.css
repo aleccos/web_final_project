@@ -1,0 +1,53 @@
+/* The top bar. Feature 8, Charbel. Colors and spacing come from index.css. */
+
+/* White bar with a thin line under it */
+.navbar {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* On phones: the brand on the first row, the links on the row below */
+.navbar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+}
+
+/* The site name: bold, bigger, no underline */
+.navbar-brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* The links side by side; they wrap to a new line if the screen is too narrow */
+.navbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* Each link: dark text, no underline */
+.navbar-link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Underline a link when the mouse is over it */
+.navbar-link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* Tablet and up: everything on one row, brand on the left, links on the right */
+@media (min-width: 768px) {
+  .navbar-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4) var(--space-6);
+  }
+}

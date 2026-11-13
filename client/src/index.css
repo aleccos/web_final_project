@@ -1,2 +1,172 @@
 /* Design tokens (colors, spacing, radius) and base styles.
-   Owned by Charbel (feature 8, layout and design). Left empty by the scaffold. */
+   Owned by Charbel (feature 8, layout and design).
+   Every other CSS file uses these variables instead of raw values. */
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Main brand color (calm blue) and a darker shade for hover */
+  --color-primary: #1f4e79;
+  --color-primary-dark: #163a5a;
+
+  /* Page background, and the white background of cards and boxes */
+  --color-bg: #f6f6f4;
+  --color-surface: #ffffff;
+
+  /* Main text, and grey text for less important details */
+  --color-text: #1d1d1f;
+  --color-muted: #5f6368;
+
+  /* Thin lines around boxes and inputs */
+  --color-border: #d6d6d2;
+
+  /* Red for errors, green for success messages */
+  --color-danger: #b3261e;
+  --color-success: #2e7d32;
+
+  /* Spacing steps, from small to large */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Rounded corners for small parts (inputs) and big parts (cards) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* The font used everywhere (the system font of the device) */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  /* The widest the page content can get on a big screen */
+  --page-width: 1100px;
+}
+
+/* ---------- Base styles ---------- */
+
+/* Width and height include padding and border, so sizes are easier to predict */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove the default space around the page */
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* Headings: tighter lines and no big space above them */
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-3);
+  line-height: 1.25;
+}
+
+/* Heading sizes for phones */
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+/* Paragraphs: only a small space below */
+p {
+  margin: 0 0 var(--space-3);
+}
+
+/* Links use the brand color */
+a {
+  color: var(--color-primary);
+}
+
+/* Links get darker when the mouse is over them */
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+/* Pictures never overflow their box */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Labels sit on their own line above the input */
+label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+}
+
+/* Inputs, dropdowns and text areas share one look and fill the width */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* Buttons: filled with the brand color */
+button {
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* Buttons get darker when the mouse is over them */
+button:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* Disabled buttons look faded and do not react */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* A clear outline when moving through the page with the keyboard */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Error message shown under a form field */
+.field-error {
+  margin-top: var(--space-1);
+  color: var(--color-danger);
+  font-size: 0.875rem;
+}
+
+/* ---------- Bigger screens (tablet and up) ---------- */
+@media (min-width: 768px) {
+  /* Bigger headings when there is more room */
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
