@@ -4,11 +4,15 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App.jsx';
+import { AuthProvider } from './auth/AuthContext.jsx';
 
+// Same wrappers as main.jsx, so pages that use useAuth() work here too
 function renderAt(address) {
   render(
     <MemoryRouter initialEntries={[address]}>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </MemoryRouter>
   );
 }

@@ -159,7 +159,7 @@ First time only: copy `server/.env.example` to `server/.env` and `client/.env.ex
 ### Talking to the API (ch20)
 - All requests go through `apiFetch(path, options)` in `client/src/api/client.js`. It adds the base URL from `import.meta.env.VITE_API_URL`, adds the `Authorization: Bearer <token>` header, and throws an `Error` when the response is not ok.
 - Pages read data with `const { data, loading, error, reload } = useApi('/api/...');` and call `reload()` after a create, update or delete.
-- `AuthContext` keeps the token in both `localStorage` and state, and gives `{ token, login, logout }` through `useAuth()`.
+- `AuthContext` keeps the token and the user in both `localStorage` and state, and gives `{ token, user, login, logout }` through `useAuth()`. `user` is `{ id, name, email, role }`, or `null` when nobody is logged in.
 
 ### Express (ch16-17, ch19)
 - One `express.Router()` per resource in `server/routes/`, mounted in `app.js` under `/api/...`. URLs are plural nouns; the HTTP method is the verb.
@@ -214,7 +214,24 @@ router.post('/', requireAuth, validate(itemSchema), async (req, res) => {
 - Reading or changing private data filters by owner, for example `Item.findOne({ _id: id, userId: req.userId })`. If nothing is found, answer 404.
 - Do not edit `requireAuth.js` or `token.js` (Alex's files). Ask Alex if something is missing.
 - To try a private route with curl, sign up or log in first and copy the `token` from the answer, then send `-H "Authorization: Bearer <token>"`.
-- Login and signup answer `{ token, user }`, where `user` is `{ id, name, email, role }`. The React login and signup pages and `AuthContext` are not built yet (Alex, M3).
+- Login and signup answer `{ token, user }`, where `user` is `{ id, name, email, role }`.
+
+### Knowing who is logged in, in React (ready to use)
+
+`client/src/auth/AuthContext.jsx` and the login and signup pages are pushed. `main.jsx` already wraps the app in `<AuthProvider>`, so any component can do this:
+
+```jsx
+import { useAuth } from '../auth/AuthContext.jsx';
+
+const { user, logout } = useAuth();
+// user is null when nobody is logged in
+```
+
+- **Navbar (Charbel):** show "Log in" and "Create an account" links when `user` is `null`. Otherwise show the user's name and a "Log out" button whose handler calls `logout()` and then `navigate('/')`.
+- **Pages that need a logged-in user (Selim: new item, dashboard):** when `user` is `null`, send the person to the login page with `<Navigate to="/login" />` from `react-router-dom`.
+- `apiFetch` already sends the token, so calling a protected route needs nothing extra.
+- A component test that renders something using `useAuth()` must wrap it like the app does: `<MemoryRouter><AuthProvider>...</AuthProvider></MemoryRouter>`. See `client/src/pages/LoginPage.test.jsx`.
+- When the token expires (after 1 hour), the API answers 401 "Your session has expired, please log in again". Show that message like any other error.
 
 ### Photo upload (not in the course, keep it small)
 - The photo goes through our API, never straight from the browser to Cloudinary. The Cloudinary secret stays in `server/.env`.
