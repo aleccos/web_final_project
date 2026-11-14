@@ -20,6 +20,7 @@ How we tested:
 | 5. Brute force | 7 wrong passwords in a row | 6th try: 429 |
 | 6. Headers | `curl -I` on the API | Safe headers present, `X-Powered-By` gone |
 | 7. Secrets | Search the git history | No secret ever committed |
+| Claims and messages | The same attacks on Charbel's routes, added later | All refused, see the last section |
 
 ---
 
@@ -225,6 +226,74 @@ JWT_SECRET lines in history: only the variable name, the empty line in .env.exam
 ```
 
 ---
+
+## Claims and messages: the same attacks again
+
+The claim and message routes (`server/routes/claims.js` and `messages.js`, Charbel) were pushed after the first test run, so we ran the attacks again on them on 2026-11-14.
+
+**Setup.** Three test accounts, deleted afterwards:
+
+- **Finn** posts a found student card with a photo and a question.
+- **Alice** is the real owner and claims it.
+- **Bob** is the attacker: he is not part of Alice's claim.
+
+**Before.** Without the checks, anyone who knows a claim's id could:
+
+- read Alice's answer to the question, which is the proof that the card is hers;
+- approve or reject the claim, or approve their own claim;
+- read and send messages in a conversation that is not theirs.
+
+**Fix.** The same rules as the item routes:
+
+- **`router.use(requireAuth)`** on both routers, so every claim and message route needs a login.
+- **The owner check is in the query.** Only the finder can list or decide the claims on an item: `Item.findOne({ _id, userId: req.userId })`.
+- **Only the two people of a claim can open it.** A claim and its messages can only be read by its claimant or the item's finder. Anyone else gets 404.
+- **zod on every body.** The claimant and the sender come from `req.userId`, so a `claimantId` or `status` sent in the body is dropped.
+- **Rules that stop abuse:**
+  - The finder cannot claim their own item.
+  - A person can claim an item only once.
+  - A decision cannot be changed.
+  - Only one claim can be approved.
+  - Messages are only allowed once the claim is approved.
+
+**After.**
+
+```
+MASS ASSIGNMENT
+Bob POST /api/claims with "status":"approved","claimantId":<alice> -> 201, claimant is Bob (from token), status pending
+Finn claims his own item                     -> 403 {"error":"You cannot claim an item you posted"}
+Bob claims the same item a second time       -> 409 {"error":"You already claimed this item"}
+
+IDOR
+Bob GET   /api/claims/<alice claim>          -> 404 {"error":"This claim does not exist"}
+Bob GET   /api/claims?itemId=<finn item>     -> 404 {"error":"This item does not exist or was removed"}
+Bob PATCH /api/claims/<alice claim>          -> 404 {"error":"This claim does not exist"}
+Alice PATCH her own claim to "approved"      -> 404 {"error":"This claim does not exist"}
+Bob GET   /api/messages/<alice claim>        -> 404 {"error":"This claim does not exist"}
+Bob POST  /api/messages/<alice claim>        -> 404 {"error":"This claim does not exist"}
+Alice sends a message before approval        -> 403 {"error":"You can send messages once the finder approves the claim"}
+
+THE REAL FLOW STILL WORKS
+Finn lists the claims on his item            -> 200, 2 claims (Bob, Alice)
+Finn approves Alice                          -> 200, the item becomes "claimed"
+Finn tries to change his decision            -> 400 {"error":"This claim was already approved or rejected"}
+Bob claims the item after that               -> 400 {"error":"This item is no longer open for claims"}
+Alice and Finn send messages                 -> 201 each; Bob still gets 404 on them
+
+INJECTION
+Bob GET /api/claims?itemId[$ne]=x            -> 200, only Bob's own claims
+Bob POST /api/claims {"itemId":{"$ne":null}} -> 400 {"error":"Choose an item to claim"}
+Bob GET /api/messages/{"$ne":null}           -> 400 {"error":"Invalid id"}
+
+NO TOKEN
+GET /api/claims, GET /api/messages/<claim>   -> 401 {"error":"Please log in first"}
+```
+
+**XSS.** Alice's message was `<img src=x onerror=alert(1)> Thanks, can we meet at ESIB?`. We opened the claim page in Chrome as Alice:
+
+- The message showed as plain text.
+- The page had no `<img onerror>` element.
+- `alert()` was never called.
 
 ## Other protections
 

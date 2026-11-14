@@ -1,0 +1,4 @@
+# Tells search engines (Google, Bing...) they may visit every page of FindIt USJ.
+# Lighthouse checks that this file exists (PERFORMANCE.md, problem 1).
+User-agent: *
+Allow: /
