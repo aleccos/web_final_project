@@ -49,13 +49,13 @@ Functionality is graded against the feature list in our proposal. Every must-hav
 | Milestone | Due | Teacher's deliverable | For us | Features |
 |---|---|---|---|---|
 | Proposal | Session 19 | 1-page proposal | Done | none |
-| M1 | Session 20 | Project scaffold created; wireframes and database schema finalized | Scaffold runs with `npm run dev` on both sides, wireframes drawn, schema below agreed | 0 |
+| M1 | Session 20 | Project scaffold created; wireframes and database schema finalized | Done: scaffold runs with `npm run dev` on both sides, wireframes in `docs/wireframes/`, schema below agreed | 0 |
 | M2 | Session 21 | Core back-end functionality working: authentication plus CRUD routes | Auth, items and claims routes work and can be tested with curl | server side of 1, 2, 4 |
 | M3 | Session 22 | Front end integrated with the back end; core user-facing features functional | The main flow works end to end in the browser | client side of 1-8, server side of 3, 5, 7 |
 | M4 | Session 23 | Application deployed to a live, publicly accessible URL | Both sides deployed | 9, 10, 11 |
 | Final | Session 24 | Completed, polished project plus a live 5-8 minute presentation and Q&A | Polish, rehearse the demo | all |
 
-Still owed for M1 (Session 20): a simple wireframe of every main screen, with arrows showing how the user moves between them (Selim and Charbel, in `docs/wireframes/`).
+M1 is complete: Selim drew the item screens and Charbel the claim and message screens, each with a flow diagram, in `docs/wireframes/`.
 
 ## Submission and presentation
 
@@ -231,12 +231,22 @@ A first sketch so the front end and back end can be built at the same time. Deta
   - Alex creates one free Cloudinary account for the team and shares the three values privately. They never go in git.
   - Why through our API and not straight from the browser: only logged-in users can upload, the size and type limits are in our own code, and the Cloudinary secret never reaches the browser.
   - Cloudinary can also resize a photo from its URL, which helps the image part of `PERFORMANCE.md` (ch22).
+- **Admin role (decided 2026-11-14):** a `role` field on User, `user` by default. Nobody can make themselves admin from the website: the signup zod schema does not accept a `role`. A security staff account is made admin by hand, by changing `role` to `admin` in the Atlas Data Explorer. `requireAdmin` (written like `requireAuth`, ch19) answers 403 to anyone else.
+- **Rate limits (ch21):** 300 requests per 15 minutes per IP on the whole API, and 5 failed tries per 15 minutes on `/api/auth` (login and signup). Correct logins do not count, because many students share the campus Wi-Fi and so the same IP address.
+- **Item screens (Selim, 2026-11-13):** the full list is in [`docs/wireframes/items-notes.md`](wireframes/items-notes.md). In short:
+  - Categories are a fixed list: Cards and IDs, Keys, Electronics, Bags, Clothing, Books and notes, Other.
+  - The photo is required for a found item and optional for a lost one.
+  - The verification question is only for found items.
+  - Match suggestions are only for a lost item, shown to its poster: open found items with the same category and campus, dated up to 7 days before or after.
+  - Anyone can see the list without logging in. Newest first, claimed items keep a "Claimed" label, returned items are hidden.
+  - Item statuses are `open`, `claimed` and `returned`. Approving a claim sets `claimed`; only the poster sets `returned`.
+  - Editing happens on the item page itself, so there is no `/items/:id/edit` route. `GET /api/items/mine` lists the user's own posts.
+  - Posting and the dashboard need a login. Mark as returned and Delete ask for confirmation first.
 
 ## Open questions
 
 1. **Session dates:** the brief gives session numbers (20 to 24) but no dates. Add the real dates to the milestones table once known.
-2. **Admin role:** not taught as such. The plan is a `role` field on User and a small `requireAdmin` middleware written like `requireAuth`, answering 403. How does someone become admin: set by hand in the database?
-3. **Messages** are plain requests (send, then reload the list), not live chat, because WebSockets are not taught. Is that enough for the demo?
-4. **React Router:** the slides only show `Routes` and `Route`. We also need `BrowserRouter`, `Link`, `useParams` and `Navigate`. Worth checking with the teacher.
-5. **Deployment host** for the front end and the API: wait for the deployment session.
-6. **Nice-to-haves** (email when a match is posted, AI photo tagging, campus map, "dropped at security desk" status, stats page): none is planned. The first three need tools the course does not teach, so each needs a decision before anyone starts. They are our answer to "what would you build next" in the presentation.
+2. **Messages** are plain requests (send, then reload the list), not live chat, because WebSockets are not taught. Is that enough for the demo?
+3. **React Router:** the slides only show `Routes` and `Route`. We also need `BrowserRouter`, `Link`, `useParams` and `Navigate`. Worth checking with the teacher.
+4. **Deployment host** for the front end and the API: wait for the deployment session.
+5. **Nice-to-haves** (email when a match is posted, AI photo tagging, campus map, "dropped at security desk" status, stats page): none is planned. The first three need tools the course does not teach, so each needs a decision before anyone starts. They are our answer to "what would you build next" in the presentation.
