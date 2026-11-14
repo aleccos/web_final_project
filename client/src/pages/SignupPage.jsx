@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/client.js';
 import { useAuth } from '../auth/AuthContext.jsx';
+import './AuthPages.css';
 
 const USJ_DOMAIN = '@net.usj.edu.lb';
 
@@ -63,6 +64,7 @@ export default function SignupPage() {
   return (
     <section className="auth-page">
       <h1>Create an account</h1>
+      <p className="auth-intro">Only USJ students and staff can join, so every post comes from campus.</p>
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         <div className="form-field">
           <label htmlFor="name">Full name</label>
@@ -88,7 +90,7 @@ export default function SignupPage() {
           {submitting ? 'Creating your account...' : 'Create account'}
         </button>
       </form>
-      <p>
+      <p className="auth-switch">
         Already have an account? <Link to="/login">Log in</Link>
       </p>
     </section>

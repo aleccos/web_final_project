@@ -1,6 +1,6 @@
 // Remembers who is logged in, for the whole app. Feature 1 Auth (Alex).
 // Any component can read it with:  const { token, user, login, logout } = useAuth();
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 const AuthContext = createContext(null);
 
@@ -35,6 +35,19 @@ export function AuthProvider({ children }) {
     setToken(null);
     setUser(null);
   }
+
+  // apiFetch (api/client.js) sends a "session-expired" event when the API answers 401
+  // to our token. apiFetch is not a component and cannot change this state itself,
+  // so we listen for its event here and log out.
+  useEffect(() => {
+    function handleExpired() {
+      setToken(null);
+      setUser(null);
+    }
+    window.addEventListener('session-expired', handleExpired);
+    // Stop listening when the provider is removed (cleanup, ch20)
+    return () => window.removeEventListener('session-expired', handleExpired);
+  }, []);
 
   return (
     <AuthContext.Provider value={{ token, user, login, logout }}>

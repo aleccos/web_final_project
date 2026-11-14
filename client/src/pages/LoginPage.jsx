@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiFetch } from '../api/client.js';
 import { useAuth } from '../auth/AuthContext.jsx';
+import './AuthPages.css';
 
 // Checks the form before sending it. Returns an object like { email: 'Email is required' }.
 function validate(form) {
@@ -51,6 +52,7 @@ export default function LoginPage() {
   return (
     <section className="auth-page">
       <h1>Log in</h1>
+      <p className="auth-intro">Welcome back. Log in with your USJ email.</p>
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         <div className="form-field">
           <label htmlFor="email">USJ email</label>
@@ -70,7 +72,7 @@ export default function LoginPage() {
           {submitting ? 'Logging in...' : 'Log in'}
         </button>
       </form>
-      <p>
+      <p className="auth-switch">
         No account yet? <Link to="/signup">Create an account</Link>
       </p>
     </section>

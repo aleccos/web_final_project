@@ -1,0 +1,122 @@
+/* Admin panel. Feature 7 Admin panel (Alex). Colors and spacing come from index.css. */
+
+.admin-muted {
+  color: var(--color-muted);
+}
+
+.admin-error {
+  color: var(--color-danger);
+}
+
+/* The status filter: a short dropdown, not the full width */
+.admin-filter {
+  max-width: 16rem;
+  margin-bottom: var(--space-4);
+}
+
+.admin-items {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Phones: each post is a card. The table header and the campus column are hidden. */
+.admin-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.admin-item--header,
+.admin-item-campus {
+  display: none;
+}
+
+/* A main line with a small grey line under it */
+.admin-item-title,
+.admin-item-poster {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-item-title {
+  font-weight: 600;
+}
+
+.admin-item-title small,
+.admin-item-poster small {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+/* On phones the poster and the button go on their own lines */
+.admin-item-poster,
+.admin-item-action {
+  grid-column: 1 / -1;
+}
+
+/* Delete is the dangerous action, so it is outlined in red */
+.admin-item-action button {
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-danger);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-danger);
+}
+
+.admin-item-action button:hover {
+  color: var(--color-surface);
+  background-color: var(--color-danger);
+}
+
+/* ---------- Laptop: the posts become a table ---------- */
+@media (min-width: 768px) {
+  .admin-items {
+    gap: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  /* Five columns: item, posted by, campus, status, button.
+     Each row is its own grid, so every column needs a fixed share,
+     or the header (no button) and the rows would not line up. */
+  .admin-item {
+    grid-template-columns: 2fr 1.6fr 0.6fr 1fr 7rem;
+    border: none;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+  }
+
+  .admin-item:last-child {
+    border-bottom: none;
+  }
+
+  .admin-item--header {
+    display: grid;
+    background-color: var(--color-bg);
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  .admin-item-campus {
+    display: block;
+  }
+
+  .admin-item-poster,
+  .admin-item-action {
+    grid-column: auto;
+  }
+
+  .admin-item-action {
+    justify-self: end;
+  }
+}

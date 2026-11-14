@@ -27,6 +27,15 @@ export async function apiFetch(path, options = {}) {
     return null;
   }
 
+  // 401 while we sent a token: the token expired (after 1 hour) or is not valid any more.
+  // Forget it, and tell AuthProvider (AuthContext.jsx) so the navbar and the pages
+  // see the person as logged out. Pages that need a login then send them to /login.
+  if (res.status === 401 && token) {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    window.dispatchEvent(new Event('session-expired'));
+  }
+
   const data = await res.json();
   if (!res.ok) {
     // Our API always answers errors as { error: 'message' }

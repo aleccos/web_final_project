@@ -1,0 +1,56 @@
+/* The login and signup pages. Feature 1 Auth (Alex).
+   Both pages use these classes. Colors and spacing come from index.css. */
+
+/* A white card in the middle of the page, not wider than a phone screen */
+.auth-page {
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* The short line under the title */
+.auth-intro {
+  color: var(--color-muted);
+}
+
+/* The fields one under the other, with the same space between them */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+}
+
+/* The button fills the card, so it is easy to tap on a phone */
+.auth-form button {
+  width: 100%;
+  padding: var(--space-3);
+}
+
+/* The answer from the server, like "Invalid email or password" */
+.form-error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+}
+
+/* "No account yet? Create an account" */
+.auth-switch {
+  margin: 0;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* Bigger screens: more space above the card */
+@media (min-width: 768px) {
+  .auth-page {
+    margin-top: var(--space-6);
+    padding: var(--space-6);
+  }
+}

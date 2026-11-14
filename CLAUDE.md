@@ -93,6 +93,9 @@ For Alex:
 **2026-11-14 (Alex)**
 
 For everyone:
+- **The admin panel is live at `/admin`.** Server: `GET /api/admin/items` (every item, returned ones too, with the poster's name and email) and `DELETE /api/admin/items/:id` (any item, and its photo), both behind `requireAuth` + `requireAdmin` in `server/routes/admin.js`.
+- **The role is saved at login.** After changing your `role` to `"admin"` in Atlas, log out and log in again, or the app still sees you as a normal user.
+- **An expired or invalid token now logs the person out by itself.** When the API answers 401 to a request that sent a token, `apiFetch` forgets the login and `AuthProvider` sets `user` to `null`. Pages that check `user` (with `<Navigate to="/login" />`) then go to the login page. Nothing to change in your code.
 - **The shared database is live on MongoDB Atlas.** Ask Alex privately for the `MONGODB_URI` line and the `JWT_SECRET`, and put them in `server/.env`. Everyone uses the same database, so you see each other's test accounts and items. Docker or a local MongoDB is not needed.
 - **If the server says `querySrv ECONNREFUSED`,** the short `mongodb+srv://` address does not work on that laptop. Use the long `mongodb://...` form that Alex sent instead.
 - **Cloudinary is gone** (blocked in Lebanon). Photos are saved in MongoDB, see "Photo upload" below. After pulling, run `npm install` in `server/` once, because the `cloudinary` package was removed. Any `CLOUDINARY_...` lines left in your `server/.env` are ignored and can be deleted.
@@ -107,6 +110,8 @@ For Selim:
 - Item pages that need a logged-in user (new item, dashboard) use `<Navigate to="/login" />` when `useAuth().user` is `null`.
 
 For Charbel:
+- **Navbar: add an "Admin" link to `/admin`** shown only when `user.role === 'admin'`.
+- **Claims of a deleted item:** the admin delete removes the item and its photo, not its claims or messages (they do not exist yet). When `Claim` and `Message` are pushed, either make your routes cope with an item that is gone (`populate` gives `null`), or tell Alex to delete them too in `routes/admin.js`.
 - **The navbar still shows "Log in" to everyone.** Switch it to `useAuth()`: "Log in" and "Create an account" when `user` is `null`, otherwise the user's name and a "Log out" button. See "Knowing who is logged in, in React" below. `Navbar.test.jsx` must then wrap the navbar in `<AuthProvider>`.
 - **The `Claim` model waits for Selim's `Item` model.** Build the claim and message screens' layout first if `Item` is not pushed yet.
 - An item's photo is shown with `<img src={import.meta.env.VITE_API_URL + item.photoUrl} alt={item.title} />`, in case a claim screen shows it.
