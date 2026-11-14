@@ -1,0 +1,87 @@
+/* The list of claims on an item. Feature 4 Claims (Charbel). */
+
+/* Heading, messages and cards stacked with space between them */
+.claim-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.claim-list h2,
+.claim-list-empty {
+  margin: 0;
+}
+
+/* Grey text when there is no claim */
+.claim-list-empty {
+  color: var(--color-muted);
+}
+
+/* The list without bullets, one card under the other */
+.claim-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One claim: a white box with a thin border */
+.claim-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* Name on the left, status label on the right */
+.claim-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.claim-card-date,
+.claim-card-answer {
+  margin: 0;
+}
+
+/* The date in small grey text */
+.claim-card-date {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+/* Approve and Reject side by side */
+.claim-card-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* The small colored label: Pending, Approved or Rejected */
+.claim-status {
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.claim-status--pending {
+  color: var(--color-muted);
+  background-color: var(--color-bg);
+}
+
+.claim-status--approved {
+  color: var(--color-success);
+  background-color: var(--color-success-light);
+}
+
+.claim-status--rejected {
+  color: var(--color-danger);
+  background-color: var(--color-danger-light);
+}

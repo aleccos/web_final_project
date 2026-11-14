@@ -1,27 +1,36 @@
 /* Design tokens (colors, spacing, radius) and base styles.
    Owned by Charbel (feature 8, layout and design).
-   Every other CSS file uses these variables instead of raw values. */
+   Every other CSS file uses these variables instead of raw values.
+
+   The look: a campus lost-property desk. Warm paper background, deep ink blue,
+   and one accent, the yellow of a luggage tag, used only in small places. */
 
 /* ---------- Design tokens ---------- */
 :root {
-  /* Main brand color (calm blue) and a darker shade for hover */
-  --color-primary: #1f4e79;
-  --color-primary-dark: #163a5a;
+  /* Main color (deep ink blue), a darker shade for hover, and a light one behind labels */
+  --color-primary: #1d3f63;
+  --color-primary-dark: #132b45;
+  --color-primary-light: #e3eaf2;
 
-  /* Page background, and the white background of cards and boxes */
-  --color-bg: #f6f6f4;
+  /* The accent: the yellow of a luggage tag. Only for small marks, never for text */
+  --color-accent: #e2b13c;
+
+  /* Page background (warm paper), and the white of cards and boxes */
+  --color-bg: #f4f1ea;
   --color-surface: #ffffff;
 
   /* Main text, and grey text for less important details */
-  --color-text: #1d1d1f;
-  --color-muted: #5f6368;
+  --color-text: #1c1f23;
+  --color-muted: #5b5f64;
 
   /* Thin lines around boxes and inputs */
-  --color-border: #d6d6d2;
+  --color-border: #d8d3c8;
 
-  /* Red for errors, green for success messages */
+  /* Red for errors, green for success, with light backgrounds behind status labels */
   --color-danger: #b3261e;
-  --color-success: #2e7d32;
+  --color-danger-light: #fbe9e7;
+  --color-success: #2e6b34;
+  --color-success-light: #e6f1e6;
 
   /* Spacing steps, from small to large */
   --space-1: 0.25rem;
@@ -35,11 +44,16 @@
   --radius-sm: 4px;
   --radius-md: 8px;
 
-  /* The font used everywhere (the system font of the device) */
+  /* Text uses the system font of the device. Headings use Georgia, a serif font
+     every computer already has, so nothing is downloaded */
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
 
   /* The widest the page content can get on a big screen */
   --page-width: 1100px;
+
+  /* Height of inputs and buttons: big enough to tap with a finger */
+  --control-height: 2.75rem;
 }
 
 /* ---------- Base styles ---------- */
@@ -61,17 +75,18 @@ body {
   background-color: var(--color-bg);
 }
 
-/* Headings: tighter lines and no big space above them */
+/* Headings: serif font, tighter lines, no big space above them */
 h1,
 h2,
 h3 {
   margin: 0 0 var(--space-3);
-  line-height: 1.25;
+  font-family: var(--font-heading);
+  line-height: 1.2;
 }
 
 /* Heading sizes for phones */
 h1 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
 }
 
 h2 {
@@ -83,9 +98,10 @@ p {
   margin: 0 0 var(--space-3);
 }
 
-/* Links use the brand color */
+/* Links use the main color, with the underline a little below the text */
 a {
   color: var(--color-primary);
+  text-underline-offset: 0.2em;
 }
 
 /* Links get darker when the mouse is over them */
@@ -111,6 +127,7 @@ input,
 select,
 textarea {
   width: 100%;
+  min-height: var(--control-height);
   padding: var(--space-2) var(--space-3);
   font: inherit;
   color: var(--color-text);
@@ -119,8 +136,21 @@ textarea {
   border-radius: var(--radius-sm);
 }
 
-/* Buttons: filled with the brand color */
+/* Text areas can be made taller by the user, not wider */
+textarea {
+  resize: vertical;
+}
+
+/* The border turns blue while typing in a field */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-primary);
+}
+
+/* Buttons: filled with the main color */
 button {
+  min-height: var(--control-height);
   padding: var(--space-2) var(--space-4);
   font: inherit;
   font-weight: 600;
@@ -134,6 +164,17 @@ button {
 /* Buttons get darker when the mouse is over them */
 button:hover {
   background-color: var(--color-primary-dark);
+}
+
+/* A second, quieter button next to the main one (for example Reject next to Approve) */
+.button--secondary {
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+}
+
+.button--secondary:hover {
+  background-color: var(--color-primary-light);
 }
 
 /* Disabled buttons look faded and do not react */
@@ -152,18 +193,35 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+/* ---------- Forms ---------- */
+
+/* One label, its input and its error, stacked */
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
 /* Error message shown under a form field */
 .field-error {
-  margin-top: var(--space-1);
+  margin: var(--space-1) 0 0;
   color: var(--color-danger);
   font-size: 0.875rem;
+}
+
+/* Error message for the whole form, for example the server's answer */
+.form-error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-danger);
+  background-color: var(--color-danger-light);
+  border-radius: var(--radius-sm);
 }
 
 /* ---------- Bigger screens (tablet and up) ---------- */
 @media (min-width: 768px) {
   /* Bigger headings when there is more room */
   h1 {
-    font-size: 2rem;
+    font-size: 2.25rem;
   }
 
   h2 {

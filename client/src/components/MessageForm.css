@@ -1,0 +1,17 @@
+/* The box to write a message. Feature 5 Messages (Charbel). */
+
+/* Text box, error and button stacked, with a line above to separate it from the messages */
+.message-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Tablet and up: the button keeps its own width, on the right */
+@media (min-width: 768px) {
+  .message-form button {
+    align-self: flex-end;
+  }
+}

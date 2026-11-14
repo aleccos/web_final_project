@@ -59,6 +59,21 @@ Do not add one for a change only its owner cares about (a style fix, a test, a c
 - Delete entries older than 3 weeks when you add yours, so the list stays short.
 - If `git pull` gives a conflict in this section, keep both people's entries, newest date first.
 
+**2026-11-14 (Charbel)**
+
+For Selim:
+- **`ClaimForm` and `ClaimList` are pushed**, with the props you proposed: `<ClaimForm item={item} />` and `<ClaimList itemId={item._id} onChange={reload} />` (`onChange` is optional, it reloads your page after an approve or reject). You can add the imports at your marked spot in `ItemDetailPage.jsx`. They answer an error until the claim routes are pushed (next).
+- **"My claims" keeps your shape:** `GET /api/claims` will send the item under `item`, as `DashboardClaims.jsx` reads it. All claim and message routes are in `docs/wireframes/claims-notes.md`.
+- **The light label colors are in `index.css`:** `--color-primary-light`, `--color-danger-light`, `--color-success-light`. Also new: `.button--secondary` (a quieter button) and `.form-error` (an error for the whole form).
+
+For everyone:
+- **The navbar uses `useAuth()`:** "Log in" and "Create an account" when logged out, the user's name, "My dashboard" and "Log out" when logged in, plus "Admin" when `user.role` is `"admin"`. Links are `NavLink`, so the current page is underlined.
+- **New look in `index.css`, same variable names:** warmer colors, headings in Georgia (`--font-heading`, nothing downloaded), inputs and buttons 44px tall (`--control-height`), one accent `--color-accent` for small marks only. Your pages change color by themselves; no raw hex codes needed. Base `button` has no border; add one in your own class if you need it.
+
+For Alex:
+- **The browser console shows a 404 for `/favicon.ico`** on every page (red line). `client/index.html` has no icon. Could you add one, so the "no red error" check passes?
+- **`/claims/:id` (`ClaimPage.jsx`) is built** with the message list and form. It needs the claim and message routes, which come next.
+
 **2026-11-14 (Selim)**
 
 For everyone:

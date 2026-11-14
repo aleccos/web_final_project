@@ -1,0 +1,46 @@
+/* The claim form under a found item. Feature 4 Claims (Charbel). */
+
+/* A white box with a thin border, its parts stacked with space between them */
+.claim-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* The form itself: field, error and button stacked */
+.claim-form form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* The heading and the help line sit close together */
+.claim-form h2,
+.claim-form-help {
+  margin: 0;
+}
+
+/* Grey help line under the heading */
+.claim-form-help {
+  color: var(--color-muted);
+}
+
+/* The message shown after sending, in green */
+.claim-form-sent {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--color-success);
+  background-color: var(--color-success-light);
+  border-radius: var(--radius-sm);
+}
+
+/* Tablet and up: the button keeps its own width instead of filling the line */
+@media (min-width: 768px) {
+  .claim-form button {
+    align-self: flex-start;
+  }
+}

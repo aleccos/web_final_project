@@ -1,0 +1,27 @@
+/* The claim page with its messages. Feature 5 Messages (Charbel). */
+
+/* Header, messages and form stacked; not too wide so the lines stay easy to read */
+.claim-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 700px;
+}
+
+/* Title, people and the back link close together */
+.claim-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.claim-page-header h1,
+.claim-page-people {
+  margin: 0;
+}
+
+/* Grey line under the title */
+.claim-page-people,
+.claim-page-note {
+  color: var(--color-muted);
+}
