@@ -14,26 +14,48 @@
   width: 100%;
   max-width: var(--page-width);
   margin: 0 auto;
-  padding: var(--space-4);
+  padding: var(--space-5) var(--space-4);
 }
 
-/* The footer: small grey text with a line above it */
+/* The footer: white like the navbar, with a line above it */
 .layout-footer {
-  padding: var(--space-4);
+  background-color: var(--color-surface);
   border-top: 1px solid var(--color-border);
   color: var(--color-muted);
   font-size: 0.875rem;
-  text-align: center;
 }
 
-/* Remove the paragraph's space so the footer stays thin */
+/* The footer content: same width as the page, the two lines stacked on phones */
+.layout-footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+/* Remove the paragraphs' space so the footer stays thin */
 .layout-footer p {
   margin: 0;
 }
 
-/* Tablet and up: more space around the page */
+/* The site name in the footer: serif and darker, like in the navbar */
+.layout-footer-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Tablet and up: more space around the page, the footer on one row */
 @media (min-width: 768px) {
   .layout-main {
     padding: var(--space-6);
+  }
+
+  .layout-footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-6);
   }
 }

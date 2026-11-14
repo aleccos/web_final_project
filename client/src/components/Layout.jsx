@@ -16,7 +16,11 @@ export default function Layout({ children }) {
 
       {/* A short line at the bottom of every page */}
       <footer className="layout-footer">
-        <p>FindIt USJ. Lost and found for the USJ campuses.</p>
+        {/* An inner box so the footer lines up with the page above it */}
+        <div className="layout-footer-inner">
+          <p className="layout-footer-name">FindIt USJ</p>
+          <p>Lost and found for the USJ campuses: CST, CSH and CSM.</p>
+        </div>
       </footer>
     </div>
   );

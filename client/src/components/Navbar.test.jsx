@@ -48,9 +48,20 @@ describe('Navbar', () => {
     expect(screen.getByText('Rita Haddad')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Log in' })).not.toBeInTheDocument();
 
+    // A normal user does not see the admin panel
+    expect(screen.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
+
     await user.click(screen.getByRole('button', { name: 'Log out' }));
 
     expect(localStorage.getItem('token')).toBeNull();
     expect(screen.getByRole('link', { name: 'Log in' })).toBeInTheDocument();
+  });
+
+  it('shows the Admin link only to an admin', () => {
+    localStorage.setItem('token', 'fake-token');
+    localStorage.setItem('user', JSON.stringify({ id: 'u9', name: 'Security desk CST', email: 'security.cst@net.usj.edu.lb', role: 'admin' }));
+    renderNavbar();
+
+    expect(screen.getByRole('link', { name: 'Admin' })).toHaveAttribute('href', '/admin');
   });
 });
