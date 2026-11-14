@@ -10,7 +10,7 @@ Rules and coding style are in `CLAUDE.md`. The exact files each person owns are 
 2. An Express/Node.js back end exposing a RESTful API
 3. A persistent database (MongoDB, PostgreSQL or SQLite). Ours: MongoDB
 4. User authentication: signup, login, and at least one protected route or feature
-5. At least one third-party API integration, or one non-trivial custom feature beyond basic CRUD. Ours: match suggestions and the claim check (and the Cloudinary photo upload is a third-party integration too)
+5. At least one third-party API integration, or one non-trivial custom feature beyond basic CRUD. Ours: match suggestions and the claim check
 6. Responsive design that works on both mobile and desktop
 7. Deployment to a live, public URL, front end and back end both reachable
 8. At least one automated front-end test and one automated back-end test
@@ -74,11 +74,12 @@ The 5-8 minute presentation in Session 24 must cover four things:
 
 **Technical challenges met so far.** Add one line here each time something hard gets solved, so point 3 is easy to prepare:
 
-- (none yet)
+- **Cloudinary is blocked in Lebanon** (2026-11-14). The photo service we planned refused to open an account from here, so we store the photos in our own MongoDB instead. See "Decisions made".
+- **Node could not find the Atlas cluster** (`querySrv ECONNREFUSED`, 2026-11-14). The short `mongodb+srv://` address needs a special DNS lookup that failed on one laptop. The long `mongodb://` form lists the 3 servers directly and works everywhere.
 
 ## Data model
 
-Four MongoDB collections. Every one also gets `createdAt` and `updatedAt` from `{ timestamps: true }`.
+Four MongoDB collections, plus a small `Photo` collection that only holds the item pictures. Every one also gets `createdAt` and `updatedAt` from `{ timestamps: true }`.
 
 **User**
 
@@ -98,7 +99,7 @@ Four MongoDB collections. Every one also gets `createdAt` and `updatedAt` from `
 | title | String | required |
 | category | String | from a fixed list |
 | description | String | |
-| photoUrl | String | address of the photo on Cloudinary, returned by `POST /api/uploads` |
+| photoUrl | String | path of the photo, like `/api/uploads/<photo id>`, returned by `POST /api/uploads` |
 | campus | String | `CST`, `CSH` or `CSM` |
 | location | String | free text: faculty, building, room. For example "ESIB library, 2nd floor" |
 | date | Date | when it was lost or found |
@@ -122,6 +123,14 @@ Four MongoDB collections. Every one also gets `createdAt` and `updatedAt` from `
 | senderId | ObjectId → User | set from the token |
 | text | String | required |
 
+**Photo** (item pictures only, so the item list never loads the image bytes)
+
+| Field | Type | Notes |
+|---|---|---|
+| userId | ObjectId → User | who uploaded it, set from the token |
+| data | Buffer | the image itself, 2 MB at most |
+| contentType | String | for example `image/jpeg` |
+
 ## Features
 
 Each feature owns its files. Nobody edits another feature's files.
@@ -130,7 +139,7 @@ Each feature owns its files. Nobody edits another feature's files.
 |---|---|---|---|---|
 | 0 | Scaffold | `server.js`, `app.js`, `config.js`, `middleware/validate.js`, empty router files | `main.jsx`, `App.jsx`, `api/client.js`, `hooks/useApi.js`, placeholder pages, an empty `index.css` for the layout owner | 12, 13, 16, 17, 18, 20 |
 | 1 | Auth: signup, login, logout | `models/User.js`, `auth/token.js`, `routes/auth.js`, `middleware/requireAuth.js` | `auth/AuthContext.jsx`, `pages/LoginPage.jsx`, `pages/SignupPage.jsx` | 19, 20 |
-| 2 | Items: post with a photo, browse, search, filter, edit, mark returned | `models/Item.js`, `routes/items.js`, `routes/uploads.js` | `pages/ItemsPage.jsx`, `pages/ItemDetailPage.jsx`, `pages/NewItemPage.jsx`, `components/ItemCard.jsx`, `components/ItemForm.jsx`, `components/ItemFilters.jsx` | 14, 15, 17, 18 |
+| 2 | Items: post with a photo, browse, search, filter, edit, mark returned | `models/Item.js`, `models/Photo.js`, `routes/items.js`, `routes/uploads.js` | `pages/ItemsPage.jsx`, `pages/ItemDetailPage.jsx`, `pages/NewItemPage.jsx`, `components/ItemCard.jsx`, `components/ItemForm.jsx`, `components/ItemFilters.jsx` | 14, 15, 17, 18 |
 | 3 | Match suggestions | `routes/matches.js` | `components/MatchList.jsx` | 17, 18 |
 | 4 | Claims: answer the question, approve, reject | `models/Claim.js`, `routes/claims.js` | `components/ClaimForm.jsx`, `components/ClaimList.jsx` | 17, 18, 19, 21 |
 | 5 | Messages after a claim is approved | `models/Message.js`, `routes/messages.js` | `pages/ClaimPage.jsx`, `components/MessageList.jsx`, `components/MessageForm.jsx` | 15, 17, 18 |
@@ -194,13 +203,13 @@ Everyone works on `main`. Because nobody shares files, pulls should merge withou
 
 ### Planned API routes
 
-A first sketch so the front end and back end can be built at the same time. Details may change. Everything except signup and login needs a token.
+A first sketch so the front end and back end can be built at the same time. Details may change. Everything except signup, login, the public item list and `GET /api/uploads/:id` (a photo) needs a token.
 
 | Feature | Routes |
 |---|---|
 | 0 | `GET /api/health` |
 | 1 | `POST /api/auth/signup`, `POST /api/auth/login` |
-| 2 | `GET /api/items` (with `?type`, `?category`, `?campus`, `?search`, date filters), `GET /api/items/:id`, `POST /api/items`, `PATCH /api/items/:id`, `DELETE /api/items/:id`, `POST /api/uploads` (one photo, answers `{ url }`) |
+| 2 | `GET /api/items` (with `?type`, `?category`, `?campus`, `?search`, date filters), `GET /api/items/:id`, `POST /api/items`, `PATCH /api/items/:id`, `DELETE /api/items/:id`, `POST /api/uploads` (one photo, answers `{ url }`), `GET /api/uploads/:id` (sends the photo) |
 | 3 | `GET /api/matches/:itemId` |
 | 4 | `GET /api/claims`, `POST /api/claims`, `PATCH /api/claims/:id` |
 | 5 | `GET /api/messages/:claimId`, `POST /api/messages/:claimId` |
@@ -215,7 +224,7 @@ A first sketch so the front end and back end can be built at the same time. Deta
 | Row-level security | `requireAuth` plus an owner filter in every query | Same goal, done the way ch19 and ch21 teach |
 | PostgreSQL on Supabase | MongoDB Atlas + Mongoose | The database the course teaches (ch18) |
 | Tailwind CSS | Plain CSS | What the course teaches (ch3-6) |
-| Supabase Storage | Cloudinary, through our own Express route | Supabase is out; see "Decisions made" |
+| Supabase Storage | Photos saved in our MongoDB, through our own Express route | Supabase is out, and Cloudinary is blocked in Lebanon; see "Decisions made" |
 | Vercel | Not decided | Deployment is not taught yet |
 
 ## Decisions made
@@ -223,14 +232,15 @@ A first sketch so the front end and back end can be built at the same time. Deta
 - **University email:** signup only accepts addresses ending with `@net.usj.edu.lb`. Checked on the server in the signup route, and in the signup form for a friendly message.
 - **Campus and faculty:** `campus` is one of three fixed values, `CST`, `CSH` or `CSM`, chosen from a dropdown. The faculty, building and room are typed by the user in the free-text `location` field. We do not keep a list of faculties: it would mean a second dropdown that depends on the first, and a long list to maintain, for little gain. Filtering and matching use `campus`; the search box also looks inside `location`.
 
-- **Item photos (decided 2026-11-12):** a real upload, because the photo is a must-have in the proposal. No chapter teaches uploads, and the teacher allows a small step outside the course, so we chose the option that is free, fast, safe and short to read:
-  - The form sends the photo to our API at `POST /api/uploads` (`server/routes/uploads.js`, Selim). Alex connects the router in `app.js` during the scaffold.
-  - The route runs `requireAuth`, then `multer` (file kept in memory, images only, 2 MB at most), then sends the file to Cloudinary and answers `201` with `{ url }`.
-  - The item form then sends the item with `photoUrl` set to that URL. The item zod schema refuses any `photoUrl` that is not on our Cloudinary account.
-  - Two packages, `multer` and `cloudinary`, installed in `server/` during the scaffold. Three values in `server/.env`: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
-  - Alex creates one free Cloudinary account for the team and shares the three values privately. They never go in git.
-  - Why through our API and not straight from the browser: only logged-in users can upload, the size and type limits are in our own code, and the Cloudinary secret never reaches the browser.
-  - Cloudinary can also resize a photo from its URL, which helps the image part of `PERFORMANCE.md` (ch22).
+- **Item photos (decided 2026-11-12, changed 2026-11-14):** a real upload, because the photo is a must-have in the proposal. No chapter teaches uploads, and the teacher allows a small step outside the course. We first chose Cloudinary, but it refuses accounts from Lebanon, so the photos are saved in our own MongoDB:
+  - The form sends the photo to our API at `POST /api/uploads` (`server/routes/uploads.js`, Selim). Alex connected the router in `app.js` during the scaffold.
+  - The route runs `requireAuth`, then `multer` (file kept in memory, images only, 2 MB at most), then saves it in the `Photo` collection and answers `201` with `{ url: '/api/uploads/<photo id>' }`.
+  - `GET /api/uploads/:id` sends the picture back. It is public, because an `<img>` tag cannot send a token. The exact headers are in `CLAUDE.md`, "Photo upload".
+  - The item form then sends the item with `photoUrl` set to that path. The item zod schema refuses any other kind of `photoUrl`.
+  - Only one package, `multer`, already installed. No account and no extra `.env` value.
+  - Atlas free gives 512 MB, room for about 250 photos at the 2 MB maximum. Plenty for the demo.
+  - Why through our API and not straight from the browser: only logged-in users can upload, and the size and type limits are in our own code.
+  - The photo route tells the browser to keep each photo, so it is downloaded only once. This goes in the image part of `PERFORMANCE.md` (ch22).
 - **Admin role (decided 2026-11-14):** a `role` field on User, `user` by default. Nobody can make themselves admin from the website: the signup zod schema does not accept a `role`. A security staff account is made admin by hand, by changing `role` to `admin` in the Atlas Data Explorer. `requireAdmin` (written like `requireAuth`, ch19) answers 403 to anyone else.
 - **Rate limits (ch21):** 300 requests per 15 minutes per IP on the whole API, and 5 failed tries per 15 minutes on `/api/auth` (login and signup). Correct logins do not count, because many students share the campus Wi-Fi and so the same IP address.
 - **Item screens (Selim, 2026-11-13):** the full list is in [`docs/wireframes/items-notes.md`](wireframes/items-notes.md). In short:

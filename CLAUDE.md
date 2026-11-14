@@ -21,7 +21,7 @@ Do these before writing any code:
 3. Make sure both programs can run on this laptop. Do this yourself, the user may forget:
    - Run `npm install` in `server/` and in `client/` if `node_modules/` is missing there, or if the pull changed that folder's `package.json` or `package-lock.json`. This only installs what is already listed, so it is allowed. Adding a new package is still not.
    - If `client/.env.development` is missing, copy it from `client/.env.example`. It holds no secret.
-   - If `server/.env` is missing, or a value in it is empty, do not invent values. Tell the user to copy `server/.env.example` to `server/.env` and ask Alex for the MongoDB and Cloudinary values. Never print, commit or send these values anywhere.
+   - If `server/.env` is missing, or a value in it is empty, do not invent values. Tell the user to copy `server/.env.example` to `server/.env` and ask Alex for the MongoDB value (and the `JWT_SECRET`). Never print, commit or send these values anywhere.
 4. Read `OWNERS.md` and `docs/PLAN.md`.
 5. Only edit files this person owns in `OWNERS.md`. If the task needs a change in someone else's file, stop and tell the user what to ask the owner.
 6. Show a short plan and wait for a yes before writing code.
@@ -76,7 +76,7 @@ What this means for every session:
 | Config | `dotenv`, `cors` | ch17, ch18, ch20 |
 | Validation | `zod` | ch21 |
 | Security | `helmet`, `express-rate-limit` | ch21 |
-| Photo upload | `multer` + `cloudinary` (free Cloudinary account) | Not in the course. Approved by Alex on 2026-11-12 |
+| Photo upload | `multer`, photos saved in MongoDB (no outside service) | Not in the course. Approved by Alex on 2026-11-12, changed to MongoDB on 2026-11-14 (Cloudinary is blocked in Lebanon) |
 | Tests | `vitest`, `supertest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom` | ch22 |
 
 **Not allowed without asking:** TypeScript, Next.js, Supabase Auth, Tailwind, Bootstrap, Sass, axios, Redux, React Query, any form library, nodemon, WebSockets, and anything else not in the table.
@@ -234,10 +234,18 @@ const { user, logout } = useAuth();
 - When the token expires (after 1 hour), the API answers 401 "Your session has expired, please log in again". Show that message like any other error.
 
 ### Photo upload (not in the course, keep it small)
-- The photo goes through our API, never straight from the browser to Cloudinary. The Cloudinary secret stays in `server/.env`.
-- `POST /api/uploads` in `server/routes/uploads.js`: `requireAuth` first, then `multer` keeps the file in memory and refuses anything that is not an image or is larger than 2 MB, then the file is sent to Cloudinary and the route answers `201` with `{ url }`.
-- The item form uploads the photo first, then sends the item with `photoUrl` set to that URL. The item zod schema only accepts a `photoUrl` that starts with our own Cloudinary address.
-- Check the current `multer` and `cloudinary` documentation before writing this code, and comment each step, because the slides do not cover it.
+Photos are saved in our own MongoDB, in a `Photo` collection. There is no Cloudinary: it is blocked in Lebanon. No new package and no extra `.env` value are needed; `multer` is already installed.
+
+- `server/models/Photo.js` (Selim): `userId` (ObjectId, ref User, set from the token), `data` (Buffer, the image bytes), `contentType` (String, for example `image/jpeg`), with `{ timestamps: true }`. A separate collection, so the item list never loads the image bytes.
+- `POST /api/uploads` in `server/routes/uploads.js`: `requireAuth` first, then `multer` with `multer.memoryStorage()` keeps the file in memory and refuses anything that is not an image (`file.mimetype` starts with `image/`) or is larger than 2 MB. Then `Photo.create({ userId: req.userId, data: req.file.buffer, contentType: req.file.mimetype })` and answer `201` with `{ url: '/api/uploads/' + photo._id }`.
+- `GET /api/uploads/:id` sends the picture back. It is **public** (no `requireAuth`): an `<img>` tag cannot send our token, and the item list is public anyway. Answer 404 `{ error }` for an unknown or invalid id. Otherwise set these headers, then `res.send(photo.data)`:
+  - `Content-Type`: `photo.contentType`
+  - `Cross-Origin-Resource-Policy: cross-origin`, because helmet blocks images loaded from another address by default, and the React app (port 5173) is on a different address from the API (port 3000)
+  - `Cache-Control: public, max-age=31536000, immutable`, because a photo never changes, so the browser downloads it only once (helps `PERFORMANCE.md`)
+- `multer` errors (file too big) reach the error handler in `app.js`. Turn them into a clear 400 `{ error }` in the upload route instead of a 500.
+- The item form uploads the photo first, then sends the item with `photoUrl` set to the `url` it got back. The item zod schema only accepts a `photoUrl` like `/api/uploads/<24 hex characters>`.
+- `photoUrl` is a path, not a full address. In React, show it with `<img src={import.meta.env.VITE_API_URL + item.photoUrl} alt={item.title} />`.
+- Check the current `multer` documentation before writing this code, and comment each step, because the slides do not cover it.
 
 ### HTML and CSS (ch1-6)
 - Plain CSS. Colors, spacing and radius are variables on `:root` in `index.css`; no raw hex codes anywhere else.
