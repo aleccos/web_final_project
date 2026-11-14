@@ -65,17 +65,19 @@ For Selim:
 - **Claims work end to end now: please add the imports** at your marked spot in `ItemDetailPage.jsx`: `<ClaimForm item={item} />` for a logged-in visitor on a found item, `<ClaimList itemId={item._id} onChange={reload} />` for its poster (`onChange` is optional, it reloads your page after an approve or reject, because approving sets the item to `claimed`).
 - **"My claims" works:** `GET /api/claims` sends the item under `item`, as `DashboardClaims.jsx` reads it, and `item` is `null` for a deleted item. All claim and message routes are in `docs/wireframes/claims-notes.md`.
 - **The light label colors are in `index.css`:** `--color-primary-light`, `--color-danger-light`, `--color-success-light`. Also new: `.button--secondary` (a quieter button) and `.form-error` (an error for the whole form).
+- **Lighthouse, one fix in `ItemCard.jsx`:** the card title is an `<h3>` right after the page's `<h1>`, which costs accessibility points on `/`. Make it `<h2 className="item-card-title">` (the size is set in `ItemCard.css`, so nothing changes on screen). Details in `PERFORMANCE.md`, problem 2.
 
 For everyone:
 - **The navbar uses `useAuth()`:** "Log in" and "Create an account" when logged out, the user's name, "My dashboard" and "Log out" when logged in, plus "Admin" when `user.role` is `"admin"`. Links are `NavLink`, so the current page is underlined.
 - **New look in `index.css`, same variable names:** warmer colors, headings in Georgia (`--font-heading`, nothing downloaded), inputs and buttons 44px tall (`--control-height`), one accent `--color-accent` for small marks only. Your pages change color by themselves; no raw hex codes needed. Base `button` has no border; add one in your own class if you need it.
 
 For Alex:
-- **The browser console shows a 404 for `/favicon.ico`** on every page (red line). `client/index.html` has no icon. Could you add one, so the "no red error" check passes?
+- **Lighthouse, one fix in `client/public/`:** there is no `robots.txt`, which costs SEO points on every page. Add `client/public/robots.txt` with two lines, `User-agent: *` and `Allow: /`. Details in `PERFORMANCE.md`, problem 1.
 - **Nothing to change in the admin delete:** the claim and message routes cope with a deleted item (`populate` gives `null`, the claim page shows "Item removed"). The claims and messages of a deleted item stay in the database.
 
 For everyone:
 - **Claim and message routes are pushed:** `/api/claims` (POST, GET mine, GET `?itemId=` for the poster, GET `/:id`, PATCH approve or reject) and `/api/messages/:claimId` (GET, POST once approved). The claim page `/claims/:id` works. Shapes and rules in `docs/wireframes/claims-notes.md`.
+- **`PERFORMANCE.md` is written:** first Lighthouse audit of the public pages, all 91 to 100. How to run it again is at the top of the file. Pages behind a login are measured after deployment.
 
 **2026-11-14 (Selim)**
 
