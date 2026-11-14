@@ -71,7 +71,6 @@ For everyone:
 - **New look in `index.css`, same variable names:** warmer colors, headings in Georgia (`--font-heading`, nothing downloaded), inputs and buttons 44px tall (`--control-height`), one accent `--color-accent` for small marks only. Your pages change color by themselves; no raw hex codes needed. Base `button` has no border; add one in your own class if you need it.
 
 For Alex:
-- **`.auth-page` and `.auth-form` are now styled in `index.css`** (a narrow column, the form in a white box), because the login and signup pages have no CSS file. Move them to a `LoginPage.css` if you prefer.
 - **The browser console shows a 404 for `/favicon.ico`** on every page (red line). `client/index.html` has no icon. Could you add one, so the "no red error" check passes?
 - **`/claims/:id` (`ClaimPage.jsx`) is built** with the message list and form. It needs the claim and message routes, which come next.
 

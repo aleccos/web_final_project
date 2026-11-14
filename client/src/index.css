@@ -217,31 +217,6 @@ textarea:focus-visible {
   border-radius: var(--radius-sm);
 }
 
-/* Login and signup pages (Alex's pages use these two classes and have no CSS file of their own):
-   a narrow column in the middle, the form in a white box */
-.auth-page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  max-width: 26rem;
-  margin: 0 auto;
-}
-
-.auth-page h1,
-.auth-page p {
-  margin: 0;
-}
-
-.auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-
 /* ---------- Bigger screens (tablet and up) ---------- */
 @media (min-width: 768px) {
   /* Bigger headings when there is more room */
@@ -251,10 +226,5 @@ textarea:focus-visible {
 
   h2 {
     font-size: 1.5rem;
-  }
-
-  /* More room around the login and signup forms */
-  .auth-page {
-    padding-top: var(--space-6);
   }
 }
