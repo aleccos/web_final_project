@@ -29,10 +29,11 @@ Do these before writing any code:
 
 Before every push:
 
-1. Show `git status` and check that every changed file belongs to this person.
+1. Show `git status` and check that every changed file belongs to this person. The only exception: anyone may add an entry to "Team news" in this file.
 2. Run the tests.
 3. Start both programs and open the page you worked on. Nothing is pushed while there is a red error in a terminal or in the browser console. `main` must always run (see "What the teacher grades").
-4. `git pull`, then commit and push.
+4. Decide if a teammate needs to know about this change (see "Team news" for what counts). If yes, add the entry yourself, without being asked, and tell the user in one line what you added.
+5. `git pull`, then commit and push. The news entry goes in the same commit as the change.
 
 The commit that completes a milestone has a message that starts with `Milestone 1:`, `Milestone 2:` and so on, so the teacher can find it.
 
@@ -40,7 +41,23 @@ Never, unless the user asks for it by name: `git push --force`, `git reset --har
 
 ## Team news
 
-What changed recently, newest first. Alex adds an entry when something changes for the whole team. Explain the entries that concern the user at the start of the session (step 5 above).
+What changed recently, newest first. Every session reads it at the start (step 5 above) and adds to it before pushing (step 4 of "Before every push"), so the next session on any laptop knows what happened.
+
+**Add an entry when your push:**
+- makes something others can now use or were waiting for (a model, a route, a component, a ready-to-use function)
+- changes how something others use works (a route's path, its JSON shape, a prop name, a status code)
+- adds or removes a package, or a value in a `.env` file
+- changes a decision in `docs/PLAN.md`
+- leaves something unfinished that someone else must know about
+
+Do not add one for a change only its owner cares about (a style fix, a test, a comment, a refactor inside your own file).
+
+**How to write it:**
+- Under today's date and your name, like `**2026-11-15 (Selim)**`, at the top of the list. If that heading already exists, add your lines under it.
+- One line per change: what changed, who it concerns, and what they must do. Name the file or route. Point to a longer section of this file instead of repeating it.
+- Use "For everyone:", "For Alex:", "For Selim:", "For Charbel:" when it only concerns some people.
+- Delete entries older than 3 weeks when you add yours, so the list stays short.
+- If `git pull` gives a conflict in this section, keep both people's entries, newest date first.
 
 **2026-11-14 (Alex)**
 

@@ -19,7 +19,7 @@ Server paths are inside `server/`, client paths are inside `client/src/`.
 | Performance report | Charbel | `PERFORMANCE.md` |
 | Wireframes | Selim and Charbel | `docs/wireframes/` |
 | 10 Tests | Each person, for their own features | `server/tests/<feature>.test.js`, `<Component>.test.jsx` next to the component |
-| Docs | Alex | `README.md`, `CLAUDE.md`, `docs/PLAN.md`, `.gitignore`, the `.env.example` files |
+| Docs | Alex | `README.md`, `CLAUDE.md` (except "Team news", where everyone adds entries), `docs/PLAN.md`, `.gitignore`, the `.env.example` files |
 | 11 Deployment | All three, together | not decided yet |
 
 Each page or component also owns the CSS file next to it (for example `ItemsPage.css` belongs to Selim).
