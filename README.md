@@ -37,7 +37,7 @@ Must-haves:
 | Database | MongoDB Atlas + Mongoose |
 | Auth | bcrypt + JSON Web Tokens, written on Express |
 | Validation and security | zod, helmet, express-rate-limit |
-| Photo upload | multer, Cloudinary |
+| Photo upload | multer, photos stored in MongoDB |
 | Tests | Vitest, supertest, React Testing Library |
 
 ## Architecture
@@ -50,23 +50,20 @@ Browser
 React app (client/)   pages, components, forms
    |   JSON requests, with the login token in the Authorization header
 Express API (server/)   routes, validation, auth checks
-   |                 \
-MongoDB Atlas         Cloudinary
-(users, items,        (item photos)
- claims, messages)
+   |
+MongoDB Atlas   users, items, claims, messages, photos
 ```
 
 - **React app.** Shows the pages and sends every request through one function, `apiFetch`. It never talks to the database directly.
 - **Express API.** The only part that reads and writes data. Each resource (auth, items, claims, messages, admin) has its own router. Every request is validated with zod before it reaches the database.
 - **Auth.** At login the API checks the password against its bcrypt hash and returns a JSON Web Token valid for one hour. The React app sends that token with each request, and the `requireAuth` middleware rejects requests without a valid one.
-- **Data.** Four MongoDB collections: User, Item, Claim, Message. Users can only change their own posts and claims.
-- **Photos.** The API receives the photo, checks its type and size, and stores it on Cloudinary. The database keeps only the photo's address.
+- **Data.** Four MongoDB collections: User, Item, Claim, Message (plus Photo for the item pictures). Users can only change their own posts and claims.
+- **Photos.** The API receives the photo, checks its type and size, and saves it in its own `Photo` collection. The item keeps only the photo's path (`/api/uploads/<id>`), so the item list stays light, and the browser caches each photo after the first download.
 
 ## Requirements
 
 - Node.js 20 or later (check with `node -v`)
 - A free MongoDB Atlas database
-- A free Cloudinary account (for item photos)
 
 ## Install and run
 
@@ -91,10 +88,9 @@ Copy `server/.env.example` to `server/.env` and fill in:
 | Name | What it is |
 |---|---|
 | `PORT` | Port for the API (3000) |
-| `MONGODB_URI` | Your MongoDB Atlas connection string |
+| `MONGODB_URI` | Your MongoDB Atlas connection string. If Node answers `querySrv ECONNREFUSED`, use the long `mongodb://` form (Atlas > Connect > Drivers > "Legacy URI String") |
 | `JWT_SECRET` | A long random text. Make one with `node -p "crypto.randomBytes(32).toString('hex')"` |
 | `CLIENT_ORIGIN` | Address of the React app (`http://localhost:5173`, no slash at the end) |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | From the Cloudinary dashboard, under API Keys |
 
 ```
 npm run dev

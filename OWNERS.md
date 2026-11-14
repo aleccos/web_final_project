@@ -10,7 +10,7 @@ Server paths are inside `server/`, client paths are inside `client/src/`.
 | 1 Auth | Alex | `models/User.js`, `auth/token.js`, `routes/auth.js`, `middleware/requireAuth.js`, `auth/AuthContext.jsx`, `pages/LoginPage.jsx`, `pages/SignupPage.jsx` |
 | 7 Admin panel | Alex | `middleware/requireAdmin.js`, `routes/admin.js`, `pages/AdminPage.jsx` |
 | 9 Hardening | Alex | helmet and rate limits in `server/app.js`, `SECURITY.md` |
-| 2 Items | Selim | `models/Item.js`, `routes/items.js`, `routes/uploads.js` (photo upload), `pages/ItemsPage.jsx`, `pages/ItemDetailPage.jsx`, `pages/NewItemPage.jsx`, `components/ItemCard.jsx`, `components/ItemForm.jsx`, `components/ItemFilters.jsx` |
+| 2 Items | Selim | `models/Item.js`, `models/Photo.js`, `routes/items.js`, `routes/uploads.js` (photo upload), `pages/ItemsPage.jsx`, `pages/ItemDetailPage.jsx`, `pages/NewItemPage.jsx`, `components/ItemCard.jsx`, `components/ItemForm.jsx`, `components/ItemFilters.jsx` |
 | 3 Match suggestions | Selim | `routes/matches.js`, `components/MatchList.jsx` |
 | 6 Dashboard | Selim | `pages/DashboardPage.jsx` |
 | 8 Layout and design | Charbel | `client/src/index.css`, `components/Navbar.jsx`, `components/Layout.jsx` |
@@ -19,7 +19,7 @@ Server paths are inside `server/`, client paths are inside `client/src/`.
 | Performance report | Charbel | `PERFORMANCE.md` |
 | Wireframes | Selim and Charbel | `docs/wireframes/` |
 | 10 Tests | Each person, for their own features | `server/tests/<feature>.test.js`, `<Component>.test.jsx` next to the component |
-| Docs | Alex | `README.md`, `CLAUDE.md`, `docs/PLAN.md`, `.gitignore`, the `.env.example` files |
+| Docs | Alex | `README.md`, `CLAUDE.md` (except "Team news", where everyone adds entries), `docs/PLAN.md`, `.gitignore`, the `.env.example` files |
 | 11 Deployment | All three, together | not decided yet |
 
 Each page or component also owns the CSS file next to it (for example `ItemsPage.css` belongs to Selim).

@@ -1,0 +1,38 @@
+/* The item labels. Feature 2 Items (Selim). Colors come from index.css. */
+
+/* The labels side by side */
+.item-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* One label: small capitals in a rounded outline */
+.item-label {
+  padding: 0 var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* One color per meaning */
+.item-label--lost {
+  color: var(--color-danger);
+}
+
+.item-label--found,
+.item-label--claimed {
+  color: var(--color-primary);
+}
+
+.item-label--open {
+  color: var(--color-success);
+}
+
+.item-label--returned {
+  color: var(--color-muted);
+}

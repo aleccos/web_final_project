@@ -1,0 +1,76 @@
+/* One item card. Feature 2 Items (Selim). Colors and spacing come from index.css. */
+
+/* Phones: photo on the left, text on the right */
+.item-card {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* The whole card is a link: a darker border when the mouse is over it */
+.item-card--link:hover {
+  color: var(--color-text);
+  border-color: var(--color-primary);
+}
+
+/* The photo fills its box without being stretched */
+.item-card-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+}
+
+/* No photo: grey box with small text in the middle */
+.item-card-photo--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+/* The text part: label, title and details stacked */
+.item-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.item-card-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.item-card-meta,
+.item-card-date {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+/* Tablet and up: photo on top, text below (the cards sit in a grid) */
+@media (min-width: 768px) {
+  .item-card {
+    grid-template-columns: 1fr;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .item-card-photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+  }
+
+  .item-card-body {
+    padding: 0 var(--space-3) var(--space-3);
+  }
+}

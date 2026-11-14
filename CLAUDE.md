@@ -21,21 +21,80 @@ Do these before writing any code:
 3. Make sure both programs can run on this laptop. Do this yourself, the user may forget:
    - Run `npm install` in `server/` and in `client/` if `node_modules/` is missing there, or if the pull changed that folder's `package.json` or `package-lock.json`. This only installs what is already listed, so it is allowed. Adding a new package is still not.
    - If `client/.env.development` is missing, copy it from `client/.env.example`. It holds no secret.
-   - If `server/.env` is missing, or a value in it is empty, do not invent values. Tell the user to copy `server/.env.example` to `server/.env` and ask Alex for the MongoDB and Cloudinary values. Never print, commit or send these values anywhere.
+   - If `server/.env` is missing, or a value in it is empty, do not invent values. Tell the user to copy `server/.env.example` to `server/.env` and ask Alex for the MongoDB value (and the `JWT_SECRET`). Never print, commit or send these values anywhere.
 4. Read `OWNERS.md` and `docs/PLAN.md`.
-5. Only edit files this person owns in `OWNERS.md`. If the task needs a change in someone else's file, stop and tell the user what to ask the owner.
-6. Show a short plan and wait for a yes before writing code.
+5. Read "Team news" below. Tell the user, in a few simple sentences, every entry that concerns them and that they may not know yet.
+6. Only edit files this person owns in `OWNERS.md`. If the task needs a change in someone else's file, stop and tell the user what to ask the owner.
+7. Show a short plan and wait for a yes before writing code.
 
 Before every push:
 
-1. Show `git status` and check that every changed file belongs to this person.
+1. Show `git status` and check that every changed file belongs to this person. The only exception: anyone may add an entry to "Team news" in this file.
 2. Run the tests.
 3. Start both programs and open the page you worked on. Nothing is pushed while there is a red error in a terminal or in the browser console. `main` must always run (see "What the teacher grades").
-4. `git pull`, then commit and push.
+4. Decide if a teammate needs to know about this change (see "Team news" for what counts). If yes, add the entry yourself, without being asked, and tell the user in one line what you added.
+5. `git pull`, then commit and push. The news entry goes in the same commit as the change.
 
 The commit that completes a milestone has a message that starts with `Milestone 1:`, `Milestone 2:` and so on, so the teacher can find it.
 
 Never, unless the user asks for it by name: `git push --force`, `git reset --hard`, deleting files or branches, or installing a package. When git reports a conflict or an error, explain it in simple words and give the options before fixing anything.
+
+## Team news
+
+What changed recently, newest first. Every session reads it at the start (step 5 above) and adds to it before pushing (step 4 of "Before every push"), so the next session on any laptop knows what happened.
+
+**Add an entry when your push:**
+- makes something others can now use or were waiting for (a model, a route, a component, a ready-to-use function)
+- changes how something others use works (a route's path, its JSON shape, a prop name, a status code)
+- adds or removes a package, or a value in a `.env` file
+- changes a decision in `docs/PLAN.md`
+- leaves something unfinished that someone else must know about
+
+Do not add one for a change only its owner cares about (a style fix, a test, a comment, a refactor inside your own file).
+
+**How to write it:**
+- Under today's date and your name, like `**2026-11-15 (Selim)**`, at the top of the list. If that heading already exists, add your lines under it.
+- One line per change: what changed, who it concerns, and what they must do. Name the file or route. Point to a longer section of this file instead of repeating it.
+- Use "For everyone:", "For Alex:", "For Selim:", "For Charbel:" when it only concerns some people.
+- Delete entries older than 3 weeks when you add yours, so the list stays short.
+- If `git pull` gives a conflict in this section, keep both people's entries, newest date first.
+
+**2026-11-14 (Selim)**
+
+For everyone:
+- **Items, photos, matches and the dashboard are pushed.** Routes: `/api/items` (list with filters, `/mine`, `/:id`, POST, PATCH, DELETE), `/api/uploads` (POST a photo, GET `/:id` sends it), `/api/matches/:itemId`. Details and decisions in `docs/wireframes/items-notes.md`.
+- **The client tests need Node 22.22 or newer** (jsdom 31 requires it). With an older Node, `npm test` in `client/` stops before running any test. Install the current LTS from nodejs.org.
+
+For Charbel:
+- **`server/models/Item.js` is ready:** `import { Item } from '../models/Item.js';`. Statuses are `open`, `claimed`, `returned`; your approve route sets `status: 'claimed'`.
+- **`ItemDetailPage.jsx` has a marked spot** for `<ClaimForm item={item} />` and `<ClaimList itemId={item._id} />`. Tell Selim when they are pushed and he adds the imports.
+- **The dashboard's "My claims" tab already calls `GET /api/claims`** and expects the JSON shape in `items-notes.md`. Until the route exists it shows "Your claims could not be loaded".
+
+For Alex:
+- **`Item` is ready for the admin panel.** When the admin deletes an item, also delete its photo, like `deletePhoto()` in `server/routes/items.js`, or it stays in the `photos` collection.
+- **Please add to Selim's rows in `OWNERS.md`:** `components/itemOptions.js`, `components/ItemLabels.jsx`, `components/DashboardClaims.jsx` (each with its CSS).
+- **Uploads accept JPG, PNG and WebP only**, not every `image/` type: an SVG file can contain code.
+
+**2026-11-14 (Alex)**
+
+For everyone:
+- **The shared database is live on MongoDB Atlas.** Ask Alex privately for the `MONGODB_URI` line and the `JWT_SECRET`, and put them in `server/.env`. Everyone uses the same database, so you see each other's test accounts and items. Docker or a local MongoDB is not needed.
+- **If the server says `querySrv ECONNREFUSED`,** the short `mongodb+srv://` address does not work on that laptop. Use the long `mongodb://...` form that Alex sent instead.
+- **Cloudinary is gone** (blocked in Lebanon). Photos are saved in MongoDB, see "Photo upload" below. After pulling, run `npm install` in `server/` once, because the `cloudinary` package was removed. Any `CLOUDINARY_...` lines left in your `server/.env` are ignored and can be deleted.
+- **Login and signup work end to end.** `requireAuth` (server) and `useAuth` (React) are ready, see the two "ready to use" sections below.
+- **Rate limits are on.** 5 failed login or signup tries in 15 minutes from one computer answers `429 Too many attempts`. While testing, restarting the server resets the counter. The whole API allows 300 requests per 15 minutes.
+- **Bodies are limited to 10kb of JSON.** Too big answers `413`, broken JSON answers `400`, both as `{ error }`. Photos are not affected, because they are sent as a file (FormData), not as JSON.
+- **To make an account admin:** sign up in the app, then in Atlas open Data Explorer, `findit`, `users`, and change `role` to `"admin"`. `requireAdmin` (in `server/middleware/requireAdmin.js`) answers 403 to everyone else.
+
+For Selim:
+- **Your `Item` model is the next thing the team waits for.** Charbel's claims (a Claim points to an Item) and Alex's admin panel (lists and deletes items) both need `server/models/Item.js`. Push it first, before the item routes.
+- **The photo upload is now yours to build with MongoDB.** You own the new `server/models/Photo.js` as well as `routes/uploads.js`. Follow "Photo upload" below exactly; the `photoUrl` stored on an item is a path like `/api/uploads/<id>`, not a full address.
+- Item pages that need a logged-in user (new item, dashboard) use `<Navigate to="/login" />` when `useAuth().user` is `null`.
+
+For Charbel:
+- **The navbar still shows "Log in" to everyone.** Switch it to `useAuth()`: "Log in" and "Create an account" when `user` is `null`, otherwise the user's name and a "Log out" button. See "Knowing who is logged in, in React" below. `Navbar.test.jsx` must then wrap the navbar in `<AuthProvider>`.
+- **The `Claim` model waits for Selim's `Item` model.** Build the claim and message screens' layout first if `Item` is not pushed yet.
+- An item's photo is shown with `<img src={import.meta.env.VITE_API_URL + item.photoUrl} alt={item.title} />`, in case a claim screen shows it.
 
 ## The teacher's rules (given after the proposal)
 
@@ -76,7 +135,7 @@ What this means for every session:
 | Config | `dotenv`, `cors` | ch17, ch18, ch20 |
 | Validation | `zod` | ch21 |
 | Security | `helmet`, `express-rate-limit` | ch21 |
-| Photo upload | `multer` + `cloudinary` (free Cloudinary account) | Not in the course. Approved by Alex on 2026-11-12 |
+| Photo upload | `multer`, photos saved in MongoDB (no outside service) | Not in the course. Approved by Alex on 2026-11-12, changed to MongoDB on 2026-11-14 (Cloudinary is blocked in Lebanon) |
 | Tests | `vitest`, `supertest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom` | ch22 |
 
 **Not allowed without asking:** TypeScript, Next.js, Supabase Auth, Tailwind, Bootstrap, Sass, axios, Redux, React Query, any form library, nodemon, WebSockets, and anything else not in the table.
@@ -234,10 +293,18 @@ const { user, logout } = useAuth();
 - When the token expires (after 1 hour), the API answers 401 "Your session has expired, please log in again". Show that message like any other error.
 
 ### Photo upload (not in the course, keep it small)
-- The photo goes through our API, never straight from the browser to Cloudinary. The Cloudinary secret stays in `server/.env`.
-- `POST /api/uploads` in `server/routes/uploads.js`: `requireAuth` first, then `multer` keeps the file in memory and refuses anything that is not an image or is larger than 2 MB, then the file is sent to Cloudinary and the route answers `201` with `{ url }`.
-- The item form uploads the photo first, then sends the item with `photoUrl` set to that URL. The item zod schema only accepts a `photoUrl` that starts with our own Cloudinary address.
-- Check the current `multer` and `cloudinary` documentation before writing this code, and comment each step, because the slides do not cover it.
+Photos are saved in our own MongoDB, in a `Photo` collection. There is no Cloudinary: it is blocked in Lebanon. No new package and no extra `.env` value are needed; `multer` is already installed.
+
+- `server/models/Photo.js` (Selim): `userId` (ObjectId, ref User, set from the token), `data` (Buffer, the image bytes), `contentType` (String, for example `image/jpeg`), with `{ timestamps: true }`. A separate collection, so the item list never loads the image bytes.
+- `POST /api/uploads` in `server/routes/uploads.js`: `requireAuth` first, then `multer` with `multer.memoryStorage()` keeps the file in memory and refuses anything that is not an image (`file.mimetype` starts with `image/`) or is larger than 2 MB. Then `Photo.create({ userId: req.userId, data: req.file.buffer, contentType: req.file.mimetype })` and answer `201` with `{ url: '/api/uploads/' + photo._id }`.
+- `GET /api/uploads/:id` sends the picture back. It is **public** (no `requireAuth`): an `<img>` tag cannot send our token, and the item list is public anyway. Answer 404 `{ error }` for an unknown or invalid id. Otherwise set these headers, then `res.send(photo.data)`:
+  - `Content-Type`: `photo.contentType`
+  - `Cross-Origin-Resource-Policy: cross-origin`, because helmet blocks images loaded from another address by default, and the React app (port 5173) is on a different address from the API (port 3000)
+  - `Cache-Control: public, max-age=31536000, immutable`, because a photo never changes, so the browser downloads it only once (helps `PERFORMANCE.md`)
+- `multer` errors (file too big) reach the error handler in `app.js`. Turn them into a clear 400 `{ error }` in the upload route instead of a 500.
+- The item form uploads the photo first, then sends the item with `photoUrl` set to the `url` it got back. The item zod schema only accepts a `photoUrl` like `/api/uploads/<24 hex characters>`.
+- `photoUrl` is a path, not a full address. In React, show it with `<img src={import.meta.env.VITE_API_URL + item.photoUrl} alt={item.title} />`.
+- Check the current `multer` documentation before writing this code, and comment each step, because the slides do not cover it.
 
 ### HTML and CSS (ch1-6)
 - Plain CSS. Colors, spacing and radius are variables on `:root` in `index.css`; no raw hex codes anywhere else.

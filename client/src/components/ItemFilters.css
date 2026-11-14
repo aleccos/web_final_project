@@ -1,0 +1,89 @@
+/* The filters above the items list. Feature 2 Items (Selim). Colors and spacing come from index.css. */
+
+/* Phones: everything stacked */
+.item-filters {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* The search box and its button on one row */
+.item-filters-search-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* The All / Lost / Found buttons and "More filters", in a row that can wrap */
+.item-filters-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Round outlined buttons, filled when chosen */
+.item-filters-type,
+.item-filters-more-button {
+  padding: var(--space-1) var(--space-4);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-weight: 400;
+}
+
+.item-filters-type:hover,
+.item-filters-more-button:hover {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.item-filters-type.is-active,
+.item-filters-type.is-active:hover {
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.item-filters-more-button {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* Category, campus and dates: hidden on phones until "More filters" is pressed */
+.item-filters-more {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.item-filters-more.is-open {
+  display: grid;
+}
+
+/* "Clear filters" looks like a link */
+.item-filters-clear {
+  justify-self: start;
+  padding: 0;
+  color: var(--color-primary);
+  background: none;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.item-filters-clear:hover {
+  color: var(--color-primary-dark);
+  background: none;
+}
+
+/* Tablet and up: the other filters are always shown, in one row of four */
+@media (min-width: 768px) {
+  .item-filters-more-button {
+    display: none;
+  }
+
+  .item-filters-more,
+  .item-filters-more.is-open {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
