@@ -3,7 +3,9 @@
 // What shows under the item depends on who is looking:
 //   - the person who posted it: Edit, Mark as returned, Delete,
 //     plus the possible matches on a lost item (MatchList)
-//   - anyone else: only the details (and Charbel's claim form on a found item)
+//     or the claims on a found item (ClaimList, Charbel)
+//   - a logged-in visitor on an open found item: the claim form (ClaimForm, Charbel)
+//   - a visitor who is not logged in: a link to log in and claim it
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useApi } from '../hooks/useApi.js';
@@ -12,6 +14,8 @@ import { apiFetch } from '../api/client.js';
 import ItemLabels from '../components/ItemLabels.jsx';
 import ItemForm from '../components/ItemForm.jsx';
 import MatchList from '../components/MatchList.jsx';
+import ClaimForm from '../components/ClaimForm.jsx';
+import ClaimList from '../components/ClaimList.jsx';
 import { formatDate, photoSrc } from '../components/itemOptions.js';
 import './ItemDetailPage.css';
 
@@ -143,9 +147,14 @@ export default function ItemDetailPage() {
       {/* Feature 3: possible matches, for the poster of a lost item that is not returned yet */}
       {isPoster && !isFound && !isReturned && <MatchList itemId={item._id} />}
 
-      {/* Feature 4 Claims (Charbel) goes here once his components are pushed:
-          - the poster of a found item:       <ClaimList itemId={item._id} />
-          - a logged-in visitor on a found item: <ClaimForm item={item} /> */}
+      {/* Feature 4 Claims (Charbel).
+          The poster of a found item sees the claims and approves or rejects them.
+          onChange={reload}: approving sets the item to "claimed", so the page loads it again. */}
+      {isPoster && isFound && <ClaimList itemId={item._id} onChange={reload} />}
+
+      {/* Someone else, logged in, can claim a found item while it is still open */}
+      {!isPoster && user && isFound && item.status === 'open' && <ClaimForm item={item} />}
+
       {isFound && !isReturned && !user && (
         <p className="item-detail-login">
           Is this yours? <Link to="/login">Log in to claim this item</Link>

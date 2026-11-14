@@ -16,7 +16,7 @@ export default function ItemCard({ item }) {
       )}
       <div className="item-card-body">
         <ItemLabels type={item.type} status={item.status} hideOpen />
-        <h3 className="item-card-title">{item.title}</h3>
+        <h2 className="item-card-title">{item.title}</h2>
         <p className="item-card-meta">
           {item.category} · {item.campus}
         </p>

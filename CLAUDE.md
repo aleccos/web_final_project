@@ -84,11 +84,11 @@ For everyone:
 For everyone:
 - **Items, photos, matches and the dashboard are pushed.** Routes: `/api/items` (list with filters, `/mine`, `/:id`, POST, PATCH, DELETE), `/api/uploads` (POST a photo, GET `/:id` sends it), `/api/matches/:itemId`. Details and decisions in `docs/wireframes/items-notes.md`.
 - **The client tests need Node 22.22 or newer** (jsdom 31 requires it). With an older Node, `npm test` in `client/` stops before running any test. Install the current LTS from nodejs.org.
+- **The whole demo flow works on the shared database:** post a found item with a photo, see it as a match on a lost item, claim, approve, message, mark returned. The test items were deleted afterwards; two test accounts stay (`selim.test.finder@` and `selim.test.owner@net.usj.edu.lb`), with one approved claim and one message on a deleted item.
 
 For Charbel:
 - **`server/models/Item.js` is ready:** `import { Item } from '../models/Item.js';`. Statuses are `open`, `claimed`, `returned`; your approve route sets `status: 'claimed'`.
-- **`ItemDetailPage.jsx` has a marked spot** for `<ClaimForm item={item} />` and `<ClaimList itemId={item._id} />`. Tell Selim when they are pushed and he adds the imports.
-- **The dashboard's "My claims" tab already calls `GET /api/claims`** and expects the JSON shape in `items-notes.md`. Until the route exists it shows "Your claims could not be loaded".
+- **Your claim components are on the item page:** `<ClaimList itemId={item._id} onChange={reload} />` for the poster of a found item, `<ClaimForm item={item} />` for a logged-in visitor while the found item is `open`. The item labels now use your light colors, and the card title is an `<h2>`.
 
 For Alex:
 - **`Item` is ready for the admin panel.** When the admin deletes an item, also delete its photo, like `deletePhoto()` in `server/routes/items.js`, or it stays in the `photos` collection.

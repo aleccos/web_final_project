@@ -7,10 +7,9 @@
   gap: var(--space-1);
 }
 
-/* One label: small capitals in a rounded outline */
+/* One label: small capitals on a light rounded background */
 .item-label {
   padding: 0 var(--space-2);
-  border: 1px solid currentColor;
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 700;
@@ -19,20 +18,25 @@
   letter-spacing: 0.03em;
 }
 
-/* One color per meaning */
+/* One color per meaning: dark text on the light shade of the same color */
 .item-label--lost {
   color: var(--color-danger);
+  background-color: var(--color-danger-light);
 }
 
 .item-label--found,
 .item-label--claimed {
   color: var(--color-primary);
+  background-color: var(--color-primary-light);
 }
 
 .item-label--open {
   color: var(--color-success);
+  background-color: var(--color-success-light);
 }
 
+/* Returned: done, so only a grey outline */
 .item-label--returned {
   color: var(--color-muted);
+  border: 1px solid var(--color-border);
 }
