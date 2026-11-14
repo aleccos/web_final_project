@@ -2,6 +2,18 @@
 
 Written by Selim with the item wireframes (feature 2 Items, 3 Matches, 6 Dashboard). This page lists what the wireframes decide and what I need from Charbel and Alex. Please read your part and answer me before step 2.
 
+## Update, 14 November: items, matches and dashboard are built
+
+The server routes, the four pages and the tests are pushed. What this means for you:
+
+- **Charbel:**
+  - `client/src/pages/ItemDetailPage.jsx` has a marked spot (a comment starting with "Feature 4 Claims") for `<ClaimForm item={item} />` and `<ClaimList itemId={item._id} />`. Tell me when your components are pushed and I will add the two imports, or tell me if your props are different.
+  - The dashboard's "My claims" tab (`client/src/components/DashboardClaims.jsx`) already calls `GET /api/claims` and expects the shape below. Until your route exists it shows "Your claims could not be loaded".
+  - Your claim routes can import the model with `import { Item } from '../models/Item.js';`.
+  - The light label colors are no longer needed: the labels are outlined for now. If you add the tokens later, I will switch to them.
+- **Alex:** three small files of feature 2 and 6 are not in `OWNERS.md` yet. Could you add them to my rows: `components/itemOptions.js` (categories, campuses, date helpers), `components/ItemLabels.jsx` (the LOST, FOUND and status labels) and `components/DashboardClaims.jsx` (the "My claims" tab).
+- **Everyone:** the client tests need Node 22.22 or newer (jsdom 31 requires it). With an older Node, `npm test` in `client/` fails to start. The `engines` field in `client/package.json` still says `>=20`.
+
 ## The wireframes
 
 | File | Screen |
