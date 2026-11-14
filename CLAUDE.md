@@ -98,7 +98,8 @@ For Alex:
 **2026-11-14 (Alex)**
 
 For everyone:
-- **`SECURITY.md` is written** (the ch21 lab report). The attacks in it (another user's id, extra fields like `userId` or `status`, `$ne` in a query, HTML in a text field) are the ones the teacher may try live. Every new route must refuse them the same way: owner in the query, zod on the body, owner from `req.userId`. Charbel: when your claim and message routes are pushed, tell Alex so he re-runs the IDOR attack on them and adds the result.
+- **`SECURITY.md` is written** (the ch21 lab report). The attacks in it (another user's id, extra fields like `userId` or `status`, `$ne` in a query, HTML in a text field) are the ones the teacher may try live. Every new route must refuse them the same way: owner in the query, zod on the body, owner from `req.userId`. The claim and message routes were attacked too and refuse everything (last section of `SECURITY.md`).
+- **The full main flow works on Atlas** (tested by Alex in the browser): post a found item with a photo, claim it, approve, exchange messages, mark as returned. All tests pass: 79 server, 34 client.
 - **The admin panel is live at `/admin`.** Server: `GET /api/admin/items` (every item, returned ones too, with the poster's name and email) and `DELETE /api/admin/items/:id` (any item, and its photo), both behind `requireAuth` + `requireAdmin` in `server/routes/admin.js`.
 - **The role is saved at login.** After changing your `role` to `"admin"` in Atlas, log out and log in again, or the app still sees you as a normal user.
 - **An expired or invalid token now logs the person out by itself.** When the API answers 401 to a request that sent a token, `apiFetch` forgets the login and `AuthProvider` sets `user` to `null`. Pages that check `user` (with `<Navigate to="/login" />`) then go to the login page. Nothing to change in your code.
@@ -110,18 +111,10 @@ For everyone:
 - **Bodies are limited to 10kb of JSON.** Too big answers `413`, broken JSON answers `400`, both as `{ error }`. Photos are not affected, because they are sent as a file (FormData), not as JSON.
 - **To make an account admin:** sign up in the app, then in Atlas open Data Explorer, `findit`, `users`, and change `role` to `"admin"`. `requireAdmin` (in `server/middleware/requireAdmin.js`) answers 403 to everyone else.
 
-For Selim:
-- **Your `Item` model is the next thing the team waits for.** Charbel's claims (a Claim points to an Item) and Alex's admin panel (lists and deletes items) both need `server/models/Item.js`. Push it first, before the item routes.
-- **The photo upload is now yours to build with MongoDB.** You own the new `server/models/Photo.js` as well as `routes/uploads.js`. Follow "Photo upload" below exactly; the `photoUrl` stored on an item is a path like `/api/uploads/<id>`, not a full address.
-- Item pages that need a logged-in user (new item, dashboard) use `<Navigate to="/login" />` when `useAuth().user` is `null`.
-
 For Charbel:
+- **`client/public/robots.txt` is added** (`User-agent: *`, `Allow: /`), Lighthouse problem 1. You can mark it fixed in `PERFORMANCE.md` and re-run the SEO audit.
 - **The favicon is added** (`client/public/favicon.svg`, linked in `client/index.html`): the same luggage tag as the navbar logo. The red `/favicon.ico` 404 is gone. If you change the logo colors in `index.css`, tell Alex, because the icon has its own copy of the two colors.
-- **Navbar: add an "Admin" link to `/admin`** shown only when `user.role === 'admin'`.
-- **Claims of a deleted item:** the admin delete removes the item and its photo, not its claims or messages (they do not exist yet). When `Claim` and `Message` are pushed, either make your routes cope with an item that is gone (`populate` gives `null`), or tell Alex to delete them too in `routes/admin.js`.
-- **The navbar still shows "Log in" to everyone.** Switch it to `useAuth()`: "Log in" and "Create an account" when `user` is `null`, otherwise the user's name and a "Log out" button. See "Knowing who is logged in, in React" below. `Navbar.test.jsx` must then wrap the navbar in `<AuthProvider>`.
-- **The `Claim` model waits for Selim's `Item` model.** Build the claim and message screens' layout first if `Item` is not pushed yet.
-- An item's photo is shown with `<img src={import.meta.env.VITE_API_URL + item.photoUrl} alt={item.title} />`, in case a claim screen shows it.
+- **Small UX point in `ClaimList`:** once an item is claimed or returned, another person's pending claim still shows Approve and Reject. The server refuses the approve (400), so nothing breaks, but hiding the two buttons when the item is no longer `open` would be clearer.
 
 ## The teacher's rules (given after the proposal)
 
