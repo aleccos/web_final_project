@@ -1,0 +1,170 @@
+/* My dashboard. Feature 6 Dashboard (Selim). Colors and spacing come from index.css. */
+
+/* The two tabs, with a line under them */
+.dashboard-tabs {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* A tab looks like text; the chosen one is underlined in the brand color */
+.dashboard-tab {
+  padding: var(--space-2) 0;
+  color: var(--color-muted);
+  background: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+
+.dashboard-tab:hover {
+  color: var(--color-text);
+  background: none;
+}
+
+.dashboard-tab.is-active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.dashboard-summary,
+.dashboard-empty {
+  color: var(--color-muted);
+}
+
+.dashboard-error {
+  color: var(--color-danger);
+}
+
+/* "Post an item" shown as a button, but it is a link to another page */
+.dashboard-button-link {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dashboard-button-link:hover {
+  color: var(--color-surface);
+  background-color: var(--color-primary-dark);
+}
+
+/* ---------- My posts ---------- */
+
+.dashboard-posts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+/* Phones: each post is a card. The table header and the type and campus columns are hidden
+   (the type and the date are written under the title instead). */
+.dashboard-post {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.dashboard-post--header,
+.dashboard-post-type,
+.dashboard-post-campus {
+  display: none;
+}
+
+.dashboard-post-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.dashboard-post-title small,
+.dashboard-post-action small {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+/* On phones the button goes on its own line under the title */
+.dashboard-post-action {
+  grid-column: 1 / -1;
+}
+
+.dashboard-post-action button {
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+}
+
+.dashboard-post-action button:hover {
+  background-color: var(--color-bg);
+}
+
+/* Returned posts are greyed: nothing more to do with them */
+.dashboard-post.is-returned {
+  background-color: var(--color-bg);
+}
+
+.dashboard-post.is-returned a {
+  color: var(--color-muted);
+}
+
+.dashboard-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 400;
+}
+
+.dashboard-checkbox input {
+  width: auto;
+}
+
+/* ---------- Laptop: the posts become a table ---------- */
+@media (min-width: 768px) {
+  .dashboard-posts {
+    gap: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  /* Five columns: item, type, campus, status, button */
+  .dashboard-post {
+    grid-template-columns: 2fr 0.7fr 0.7fr 1fr 1.3fr;
+    border: none;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+  }
+
+  .dashboard-post:last-child {
+    border-bottom: none;
+  }
+
+  .dashboard-post--header {
+    display: grid;
+    background-color: var(--color-bg);
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  .dashboard-post-type,
+  .dashboard-post-campus {
+    display: block;
+  }
+
+  .dashboard-post-action {
+    grid-column: auto;
+    justify-self: end;
+  }
+}

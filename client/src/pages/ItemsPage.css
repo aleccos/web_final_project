@@ -1,0 +1,40 @@
+/* The items list page. Feature 2 Items (Selim). Colors and spacing come from index.css. */
+
+.items-page-count,
+.items-page-empty {
+  color: var(--color-muted);
+}
+
+.items-page-error {
+  color: var(--color-danger);
+}
+
+/* Phones: one card per row. The list has no bullets. */
+.items-page-grid {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each card fills its grid cell, so all cards in a row are the same height */
+.items-page-grid li,
+.items-page-grid .item-card {
+  height: 100%;
+}
+
+/* Tablet: two cards per row */
+@media (min-width: 768px) {
+  .items-page-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+/* Laptop: three cards per row */
+@media (min-width: 960px) {
+  .items-page-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

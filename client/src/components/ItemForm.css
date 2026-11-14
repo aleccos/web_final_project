@@ -1,0 +1,140 @@
+/* The item form. Feature 2 Items (Selim). Colors and spacing come from index.css. */
+
+/* Phones: only the form, the preview is hidden */
+.item-form-layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.item-form {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 640px;
+}
+
+/* Remove the browser's paragraph space inside fields */
+.item-form-field p {
+  margin: var(--space-1) 0 0;
+}
+
+/* Two fields side by side (they stack on phones) */
+.item-form-row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Small grey help text under a field */
+.item-form-hint {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+/* The lost / found choice: no frame around the group itself */
+.item-form-type {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.item-form-type legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: 600;
+}
+
+/* The two choices: two halves of one outlined box */
+.item-form-type-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.item-form-type label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* The chosen half is filled */
+.item-form-type label.is-active {
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+}
+
+/* The real radio buttons are kept small, the whole half is clickable */
+.item-form-type input {
+  width: auto;
+  margin: 0;
+}
+
+/* The file input should not look like a text box */
+.item-form input[type='file'] {
+  padding: var(--space-1) 0;
+  border: none;
+  background: none;
+}
+
+/* Message from the server, shown above the buttons */
+.item-form-error {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+}
+
+.item-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* "Cancel" is an outlined button, less strong than the main one */
+.item-form-cancel {
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+}
+
+.item-form-cancel:hover {
+  color: var(--color-primary-dark);
+  background-color: var(--color-bg);
+}
+
+.item-form-preview {
+  display: none;
+}
+
+.item-form-preview-title {
+  margin-bottom: var(--space-2);
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* Tablet and up: two fields per row */
+@media (min-width: 768px) {
+  .item-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Laptop and up: the form on the left, the preview on the right */
+@media (min-width: 960px) {
+  .item-form-layout {
+    grid-template-columns: minmax(0, 640px) 240px;
+    align-items: start;
+  }
+
+  .item-form-preview {
+    display: block;
+    position: sticky;
+    top: var(--space-4);
+  }
+}
