@@ -11,6 +11,25 @@ describe('GET /api/health', () => {
   });
 });
 
+describe('bad request bodies', () => {
+  it('answers 400 for broken JSON', async () => {
+    const res = await request(app)
+      .post('/api/health')
+      .set('Content-Type', 'application/json')
+      .send('{"name": ');
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'The request body is not valid JSON' });
+  });
+
+  it('answers 413 for a body over 10kb', async () => {
+    const res = await request(app)
+      .post('/api/health')
+      .send({ text: 'a'.repeat(20000) });
+    expect(res.status).toBe(413);
+    expect(res.body).toEqual({ error: 'The request is too large' });
+  });
+});
+
 describe('unknown address', () => {
   it('answers 404 with an error message', async () => {
     const res = await request(app).get('/api/does-not-exist');
