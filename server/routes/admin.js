@@ -5,6 +5,8 @@ import express from 'express';
 import mongoose from 'mongoose';
 import { Item } from '../models/Item.js';
 import { Photo } from '../models/Photo.js';
+import { Claim } from '../models/Claim.js';
+import { Message } from '../models/Message.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
 
@@ -26,7 +28,8 @@ router.get('/items', async (req, res) => {
   res.json(items);
 });
 
-// DELETE /api/admin/items/:id: remove any item (spam, fake or offensive posts).
+// DELETE /api/admin/items/:id: remove any item (spam, fake or offensive posts),
+// with everything that belongs to it: its photo, its claims and their messages.
 // Not filtered by owner like Selim's delete route: staff can remove anyone's post.
 router.delete('/items/:id', async (req, res) => {
   const { id } = req.params;
@@ -47,6 +50,14 @@ router.delete('/items/:id', async (req, res) => {
     const photoId = item.photoUrl.split('/').pop();
     await Photo.deleteOne({ _id: photoId });
   }
+
+  // A spam post's claims and messages are spam too, so they go as well.
+  // Messages point to a claim, not to the item, so first find the item's claims...
+  const claims = await Claim.find({ itemId: item._id });
+  const claimIds = claims.map((claim) => claim._id);
+  // ...then delete the messages of those claims ($in: "any of these ids"), then the claims
+  await Message.deleteMany({ claimId: { $in: claimIds } });
+  await Claim.deleteMany({ itemId: item._id });
 
   // 204: done, nothing to send back
   res.status(204).end();

@@ -7,6 +7,8 @@ import app from '../app.js';
 import { User } from '../models/User.js';
 import { Item } from '../models/Item.js';
 import { Photo } from '../models/Photo.js';
+import { Claim } from '../models/Claim.js';
+import { Message } from '../models/Message.js';
 import { signToken } from '../auth/token.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
@@ -84,14 +86,21 @@ describe('admin routes', () => {
     expect(populate).toHaveBeenCalledWith('userId', 'name email');
   });
 
-  it('deletes any item and its photo', async () => {
+  it('deletes any item with its photo, its claims and their messages', async () => {
     loginAs('admin');
-    vi.spyOn(Item, 'findByIdAndDelete').mockResolvedValue({ photoUrl: `/api/uploads/${PHOTO_ID}` });
+    vi.spyOn(Item, 'findByIdAndDelete').mockResolvedValue({ _id: ITEM_ID, photoUrl: `/api/uploads/${PHOTO_ID}` });
     const deletePhoto = vi.spyOn(Photo, 'deleteOne').mockResolvedValue({ deletedCount: 1 });
+    // The item has two claims
+    vi.spyOn(Claim, 'find').mockResolvedValue([{ _id: 'claim-1' }, { _id: 'claim-2' }]);
+    const deleteMessages = vi.spyOn(Message, 'deleteMany').mockResolvedValue({ deletedCount: 3 });
+    const deleteClaims = vi.spyOn(Claim, 'deleteMany').mockResolvedValue({ deletedCount: 2 });
 
     const res = await request(app).delete(`/api/admin/items/${ITEM_ID}`).set('Authorization', `Bearer ${token}`);
     expect(res.status).toBe(204);
     expect(deletePhoto).toHaveBeenCalledWith({ _id: PHOTO_ID });
+    // The messages of both claims, then the claims of this item
+    expect(deleteMessages).toHaveBeenCalledWith({ claimId: { $in: ['claim-1', 'claim-2'] } });
+    expect(deleteClaims).toHaveBeenCalledWith({ itemId: ITEM_ID });
   });
 
   it('answers 404 when the item is already gone', async () => {
