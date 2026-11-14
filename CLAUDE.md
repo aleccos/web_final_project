@@ -23,8 +23,9 @@ Do these before writing any code:
    - If `client/.env.development` is missing, copy it from `client/.env.example`. It holds no secret.
    - If `server/.env` is missing, or a value in it is empty, do not invent values. Tell the user to copy `server/.env.example` to `server/.env` and ask Alex for the MongoDB value (and the `JWT_SECRET`). Never print, commit or send these values anywhere.
 4. Read `OWNERS.md` and `docs/PLAN.md`.
-5. Only edit files this person owns in `OWNERS.md`. If the task needs a change in someone else's file, stop and tell the user what to ask the owner.
-6. Show a short plan and wait for a yes before writing code.
+5. Read "Team news" below. Tell the user, in a few simple sentences, every entry that concerns them and that they may not know yet.
+6. Only edit files this person owns in `OWNERS.md`. If the task needs a change in someone else's file, stop and tell the user what to ask the owner.
+7. Show a short plan and wait for a yes before writing code.
 
 Before every push:
 
@@ -36,6 +37,31 @@ Before every push:
 The commit that completes a milestone has a message that starts with `Milestone 1:`, `Milestone 2:` and so on, so the teacher can find it.
 
 Never, unless the user asks for it by name: `git push --force`, `git reset --hard`, deleting files or branches, or installing a package. When git reports a conflict or an error, explain it in simple words and give the options before fixing anything.
+
+## Team news
+
+What changed recently, newest first. Alex adds an entry when something changes for the whole team. Explain the entries that concern the user at the start of the session (step 5 above).
+
+**2026-11-14 (Alex)**
+
+For everyone:
+- **The shared database is live on MongoDB Atlas.** Ask Alex privately for the `MONGODB_URI` line and the `JWT_SECRET`, and put them in `server/.env`. Everyone uses the same database, so you see each other's test accounts and items. Docker or a local MongoDB is not needed.
+- **If the server says `querySrv ECONNREFUSED`,** the short `mongodb+srv://` address does not work on that laptop. Use the long `mongodb://...` form that Alex sent instead.
+- **Cloudinary is gone** (blocked in Lebanon). Photos are saved in MongoDB, see "Photo upload" below. After pulling, run `npm install` in `server/` once, because the `cloudinary` package was removed. Any `CLOUDINARY_...` lines left in your `server/.env` are ignored and can be deleted.
+- **Login and signup work end to end.** `requireAuth` (server) and `useAuth` (React) are ready, see the two "ready to use" sections below.
+- **Rate limits are on.** 5 failed login or signup tries in 15 minutes from one computer answers `429 Too many attempts`. While testing, restarting the server resets the counter. The whole API allows 300 requests per 15 minutes.
+- **Bodies are limited to 10kb of JSON.** Too big answers `413`, broken JSON answers `400`, both as `{ error }`. Photos are not affected, because they are sent as a file (FormData), not as JSON.
+- **To make an account admin:** sign up in the app, then in Atlas open Data Explorer, `findit`, `users`, and change `role` to `"admin"`. `requireAdmin` (in `server/middleware/requireAdmin.js`) answers 403 to everyone else.
+
+For Selim:
+- **Your `Item` model is the next thing the team waits for.** Charbel's claims (a Claim points to an Item) and Alex's admin panel (lists and deletes items) both need `server/models/Item.js`. Push it first, before the item routes.
+- **The photo upload is now yours to build with MongoDB.** You own the new `server/models/Photo.js` as well as `routes/uploads.js`. Follow "Photo upload" below exactly; the `photoUrl` stored on an item is a path like `/api/uploads/<id>`, not a full address.
+- Item pages that need a logged-in user (new item, dashboard) use `<Navigate to="/login" />` when `useAuth().user` is `null`.
+
+For Charbel:
+- **The navbar still shows "Log in" to everyone.** Switch it to `useAuth()`: "Log in" and "Create an account" when `user` is `null`, otherwise the user's name and a "Log out" button. See "Knowing who is logged in, in React" below. `Navbar.test.jsx` must then wrap the navbar in `<AuthProvider>`.
+- **The `Claim` model waits for Selim's `Item` model.** Build the claim and message screens' layout first if `Item` is not pushed yet.
+- An item's photo is shown with `<img src={import.meta.env.VITE_API_URL + item.photoUrl} alt={item.title} />`, in case a claim screen shows it.
 
 ## The teacher's rules (given after the proposal)
 
