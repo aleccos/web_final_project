@@ -62,8 +62,8 @@ Do not add one for a change only its owner cares about (a style fix, a test, a c
 **2026-11-14 (Charbel)**
 
 For Selim:
-- **`ClaimForm` and `ClaimList` are pushed**, with the props you proposed: `<ClaimForm item={item} />` and `<ClaimList itemId={item._id} onChange={reload} />` (`onChange` is optional, it reloads your page after an approve or reject). You can add the imports at your marked spot in `ItemDetailPage.jsx`. They answer an error until the claim routes are pushed (next).
-- **"My claims" keeps your shape:** `GET /api/claims` will send the item under `item`, as `DashboardClaims.jsx` reads it. All claim and message routes are in `docs/wireframes/claims-notes.md`.
+- **Claims work end to end now: please add the imports** at your marked spot in `ItemDetailPage.jsx`: `<ClaimForm item={item} />` for a logged-in visitor on a found item, `<ClaimList itemId={item._id} onChange={reload} />` for its poster (`onChange` is optional, it reloads your page after an approve or reject, because approving sets the item to `claimed`).
+- **"My claims" works:** `GET /api/claims` sends the item under `item`, as `DashboardClaims.jsx` reads it, and `item` is `null` for a deleted item. All claim and message routes are in `docs/wireframes/claims-notes.md`.
 - **The light label colors are in `index.css`:** `--color-primary-light`, `--color-danger-light`, `--color-success-light`. Also new: `.button--secondary` (a quieter button) and `.form-error` (an error for the whole form).
 
 For everyone:
@@ -72,7 +72,10 @@ For everyone:
 
 For Alex:
 - **The browser console shows a 404 for `/favicon.ico`** on every page (red line). `client/index.html` has no icon. Could you add one, so the "no red error" check passes?
-- **`/claims/:id` (`ClaimPage.jsx`) is built** with the message list and form. It needs the claim and message routes, which come next.
+- **Nothing to change in the admin delete:** the claim and message routes cope with a deleted item (`populate` gives `null`, the claim page shows "Item removed"). The claims and messages of a deleted item stay in the database.
+
+For everyone:
+- **Claim and message routes are pushed:** `/api/claims` (POST, GET mine, GET `?itemId=` for the poster, GET `/:id`, PATCH approve or reject) and `/api/messages/:claimId` (GET, POST once approved). The claim page `/claims/:id` works. Shapes and rules in `docs/wireframes/claims-notes.md`.
 
 **2026-11-14 (Selim)**
 

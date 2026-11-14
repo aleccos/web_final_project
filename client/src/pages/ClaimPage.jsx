@@ -19,19 +19,29 @@ export default function ClaimPage() {
   }
 
   const claim = claimRequest.data;
-  // itemId comes with the item's title and the finder's name; claimantId with the claimant's name
+  // itemId comes with the item's title and the finder's name; claimantId with the claimant's name.
+  // itemId is null when the item was deleted: the claimant can still read the old messages.
   const item = claim.itemId;
-  const finderName = item.userId.name;
   const claimantName = claim.claimantId.name;
+  const statusText = claim.status === 'approved' ? 'Claim approved' : 'Claim not approved yet';
 
   return (
     <section className="claim-page">
       <div className="claim-page-header">
-        <h1>{item.title}</h1>
-        <p className="claim-page-people">
-          {claim.status === 'approved' ? 'Claim approved' : 'Claim not approved yet'} · {finderName} and {claimantName}
-        </p>
-        <Link to={`/items/${item._id}`}>Back to the item</Link>
+        {item ? (
+          <>
+            <h1>{item.title}</h1>
+            <p className="claim-page-people">
+              {statusText} · {item.userId.name} and {claimantName}
+            </p>
+            <Link to={`/items/${item._id}`}>Back to the item</Link>
+          </>
+        ) : (
+          <>
+            <h1>Item removed</h1>
+            <p className="claim-page-people">This item was deleted, so no new message can be sent.</p>
+          </>
+        )}
       </div>
 
       {/* The messages, with their own loading and error states */}
@@ -41,10 +51,11 @@ export default function ClaimPage() {
       )}
       {messagesRequest.data && <MessageList messages={messagesRequest.data} />}
 
-      {/* Messages can only be sent once the finder approved the claim */}
-      {claim.status === 'approved' ? (
+      {/* Messages can only be sent once the finder approved the claim, and while the item exists */}
+      {item && claim.status === 'approved' && (
         <MessageForm claimId={claim._id} onSent={messagesRequest.reload} />
-      ) : (
+      )}
+      {item && claim.status !== 'approved' && (
         <p className="claim-page-note">You can send messages once the finder approves the claim.</p>
       )}
     </section>
