@@ -1,0 +1,53 @@
+/* The messages of one claim. Feature 5 Messages (Charbel). */
+
+/* Grey text when there is no message yet */
+.message-list-empty {
+  color: var(--color-muted);
+}
+
+/* The list without bullets, one message under the other */
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The other person's message: white box on the left */
+.message {
+  align-self: flex-start;
+  max-width: 85%;
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* My own message: light blue box on the right */
+.message--mine {
+  align-self: flex-end;
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary-light);
+}
+
+/* Name and time in small grey text above the message */
+.message-meta {
+  margin: 0 0 var(--space-1);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+/* The message itself: keeps the line breaks the person typed */
+.message-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* Tablet and up: messages take less of the width */
+@media (min-width: 768px) {
+  .message {
+    max-width: 65%;
+  }
+}

@@ -23,6 +23,11 @@
   --color-danger: #b3261e;
   --color-success: #2e7d32;
 
+  /* Light backgrounds behind status labels (LOST, FOUND, OPEN, Approved...) */
+  --color-primary-light: #e3ecf5;
+  --color-danger-light: #fbe9e7;
+  --color-success-light: #e8f3e9;
+
   /* Spacing steps, from small to large */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -136,6 +141,17 @@ button:hover {
   background-color: var(--color-primary-dark);
 }
 
+/* A second, quieter button next to the main one (for example Reject next to Approve) */
+.button--secondary {
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary);
+}
+
+.button--secondary:hover {
+  background-color: var(--color-primary-light);
+}
+
 /* Disabled buttons look faded and do not react */
 button:disabled {
   opacity: 0.6;
@@ -157,6 +173,14 @@ textarea:focus-visible {
   margin-top: var(--space-1);
   color: var(--color-danger);
   font-size: 0.875rem;
+}
+
+/* Error message for the whole form, for example the server's answer */
+.form-error {
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-danger);
+  background-color: var(--color-danger-light);
+  border-radius: var(--radius-sm);
 }
 
 /* ---------- Bigger screens (tablet and up) ---------- */

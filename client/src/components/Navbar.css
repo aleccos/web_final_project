@@ -42,6 +42,18 @@
   text-decoration: underline;
 }
 
+/* The Log out button looks like the links next to it */
+.navbar-logout {
+  padding: 0;
+  font-weight: 400;
+  background-color: transparent;
+}
+
+/* Keep it transparent when the mouse is over it (buttons get a dark background in index.css) */
+.navbar-logout:hover {
+  background-color: transparent;
+}
+
 /* Tablet and up: everything on one row, brand on the left, links on the right */
 @media (min-width: 768px) {
   .navbar-inner {

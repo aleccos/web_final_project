@@ -1,10 +1,21 @@
 // The bar at the top of every page, with links to the main pages.
 // Feature 8, Charbel.
 // Link changes the page without reloading the whole website.
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext.jsx';
 import './Navbar.css';
 
 export default function Navbar() {
+  // user is null when nobody is logged in
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  // Forget the login, then go back to the list of items
+  function handleLogout() {
+    logout();
+    navigate('/');
+  }
+
   return (
     // header is the top part of the page
     <header className="navbar">
@@ -13,11 +24,20 @@ export default function Navbar() {
         {/* The name of the site, goes back to the list of items */}
         <Link to="/" className="navbar-brand">FindIt USJ</Link>
 
-        {/* The other pages */}
+        {/* The other pages: the last links depend on whether someone is logged in */}
         <div className="navbar-links">
           <Link to="/items/new" className="navbar-link">Post an item</Link>
-          <Link to="/dashboard" className="navbar-link">My dashboard</Link>
-          <Link to="/login" className="navbar-link">Log in</Link>
+          {user ? (
+            <>
+              <Link to="/dashboard" className="navbar-link">My dashboard</Link>
+              {/* A button, not a link, because it does an action instead of opening a page */}
+              <button type="button" className="navbar-link navbar-logout" onClick={handleLogout}>
+                Log out
+              </button>
+            </>
+          ) : (
+            <Link to="/login" className="navbar-link">Log in</Link>
+          )}
         </div>
       </nav>
     </header>
