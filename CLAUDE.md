@@ -59,6 +59,22 @@ Do not add one for a change only its owner cares about (a style fix, a test, a c
 - Delete entries older than 3 weeks when you add yours, so the list stays short.
 - If `git pull` gives a conflict in this section, keep both people's entries, newest date first.
 
+**2026-11-14 (Selim)**
+
+For everyone:
+- **Items, photos, matches and the dashboard are pushed.** Routes: `/api/items` (list with filters, `/mine`, `/:id`, POST, PATCH, DELETE), `/api/uploads` (POST a photo, GET `/:id` sends it), `/api/matches/:itemId`. Details and decisions in `docs/wireframes/items-notes.md`.
+- **The client tests need Node 22.22 or newer** (jsdom 31 requires it). With an older Node, `npm test` in `client/` stops before running any test. Install the current LTS from nodejs.org.
+
+For Charbel:
+- **`server/models/Item.js` is ready:** `import { Item } from '../models/Item.js';`. Statuses are `open`, `claimed`, `returned`; your approve route sets `status: 'claimed'`.
+- **`ItemDetailPage.jsx` has a marked spot** for `<ClaimForm item={item} />` and `<ClaimList itemId={item._id} />`. Tell Selim when they are pushed and he adds the imports.
+- **The dashboard's "My claims" tab already calls `GET /api/claims`** and expects the JSON shape in `items-notes.md`. Until the route exists it shows "Your claims could not be loaded".
+
+For Alex:
+- **`Item` is ready for the admin panel.** When the admin deletes an item, also delete its photo, like `deletePhoto()` in `server/routes/items.js`, or it stays in the `photos` collection.
+- **Please add to Selim's rows in `OWNERS.md`:** `components/itemOptions.js`, `components/ItemLabels.jsx`, `components/DashboardClaims.jsx` (each with its CSS).
+- **Uploads accept JPG, PNG and WebP only**, not every `image/` type: an SVG file can contain code.
+
 **2026-11-14 (Alex)**
 
 For everyone:
