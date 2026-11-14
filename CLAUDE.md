@@ -83,8 +83,8 @@ For everyone:
 
 For everyone:
 - **Items, photos, matches and the dashboard are pushed.** Routes: `/api/items` (list with filters, `/mine`, `/:id`, POST, PATCH, DELETE), `/api/uploads` (POST a photo, GET `/:id` sends it), `/api/matches/:itemId`. Details and decisions in `docs/wireframes/items-notes.md`.
-- **The client tests need Node 22.22 or newer** (jsdom 31 requires it). With an older Node, `npm test` in `client/` stops before running any test. Install the current LTS from nodejs.org.
-- **The whole demo flow works on the shared database:** post a found item with a photo, see it as a match on a lost item, claim, approve, message, mark returned. The test items were deleted afterwards; two test accounts stay (`selim.test.finder@` and `selim.test.owner@net.usj.edu.lb`), with one approved claim and one message on a deleted item.
+- **The client tests need Node 22.22 or newer** (jsdom 31 requires it). With an older Node, `npm test` in `client/` stops before running any test. Install the current LTS from nodejs.org. With Node 22.23.5, all 34 client tests pass.
+- **The whole demo flow works on the shared database:** post a found item with a photo, see it as a match on a lost item, claim, approve, message, mark returned. All of Selim's test data was deleted afterwards (items, photos, the two test accounts, their claim and message). The database now holds only the three real accounts and Alex's one item.
 
 For Charbel:
 - **`server/models/Item.js` is ready:** `import { Item } from '../models/Item.js';`. Statuses are `open`, `claimed`, `returned`; your approve route sets `status: 'claimed'`.
