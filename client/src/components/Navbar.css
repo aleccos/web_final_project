@@ -42,6 +42,11 @@
   text-decoration: underline;
 }
 
+/* The logged-in user's name: grey, because it is not a link */
+.navbar-user {
+  color: var(--color-muted);
+}
+
 /* The Log out button looks like the links next to it */
 .navbar-logout {
   padding: 0;

@@ -30,13 +30,18 @@ export default function Navbar() {
           {user ? (
             <>
               <Link to="/dashboard" className="navbar-link">My dashboard</Link>
+              {/* The name of the person logged in, so they know which account they use */}
+              <span className="navbar-user">{user.name}</span>
               {/* A button, not a link, because it does an action instead of opening a page */}
               <button type="button" className="navbar-link navbar-logout" onClick={handleLogout}>
                 Log out
               </button>
             </>
           ) : (
-            <Link to="/login" className="navbar-link">Log in</Link>
+            <>
+              <Link to="/login" className="navbar-link">Log in</Link>
+              <Link to="/signup" className="navbar-link">Create an account</Link>
+            </>
           )}
         </div>
       </nav>

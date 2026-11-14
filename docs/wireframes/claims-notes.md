@@ -16,7 +16,7 @@ Written by Charbel with the claim and message wireframes (feature 4 Claims, 5 Me
 
    `onChange` is optional. `ClaimList` calls it after an approve or reject, so the item page can call its own `reload()` and show the new status ("claimed"). The item page decides who sees which component, as in your table. The components do not check it again.
 
-2. **"My claims": one small change to your shape.** I use Mongoose `populate`, which keeps the field name `itemId` instead of renaming it `item`. So read `claim.itemId.title` instead of `claim.item.title`. The finder's name is included too, for "found by Rita Haddad":
+2. **"My claims": your shape, agreed.** `GET /api/claims` sends the item under `item`, as `DashboardClaims.jsx` already reads it. `item` is `null` if the item was deleted. The finder's name is included too, for "found by Rita Haddad":
 
    ```json
    [
@@ -25,7 +25,7 @@ Written by Charbel with the claim and message wireframes (feature 4 Claims, 5 Me
        "status": "approved",
        "answer": "USJ Ingenieurs, with a small bottle opener",
        "createdAt": "2026-11-11T09:30:00.000Z",
-       "itemId": {
+       "item": {
          "_id": "6731f0...",
          "title": "Keys with a blue keychain",
          "type": "found",
@@ -38,7 +38,7 @@ Written by Charbel with the claim and message wireframes (feature 4 Claims, 5 Me
 
    An approved claim links to `/claims/:id` ("Open messages").
 
-3. **Approving sets the item to `claimed`: agreed.** `PATCH /api/claims/:id` imports your `Item` model. I start the claim routes as soon as `models/Item.js` is pushed.
+3. **Approving sets the item to `claimed`: agreed.** `PATCH /api/claims/:id` imports your `Item` model.
 
 4. **The three light colors are in `index.css`:** `--color-primary-light`, `--color-danger-light`, `--color-success-light`. There is also a `.button--secondary` class for a quieter button (Reject, Cancel) and a `.form-error` class for an error under a whole form.
 
@@ -49,7 +49,7 @@ Every route needs a token. Errors are `{ error: 'message' }` as everywhere else.
 | Route | Who | Body | Answer |
 |---|---|---|---|
 | `POST /api/claims` | Logged in, not the poster | `{ itemId, answer }` | `201` the new claim. `400` not a found item, or not open. `409` already claimed by you. `404` no such item |
-| `GET /api/claims` | Logged in | none | `200` my claims, newest first, shape above |
+| `GET /api/claims` | Logged in | none | `200` my claims, newest first, with `item` as in the shape above |
 | `GET /api/claims?itemId=...` | The poster of that item | none | `200` the claims on it, newest first, each with `claimantId: { _id, name }`. `404` if the item is not yours |
 | `GET /api/claims/:id` | The claimant or the finder | none | `200` the claim with `itemId: { _id, title, userId: { _id, name } }` and `claimantId: { _id, name }`. `404` for anyone else |
 | `PATCH /api/claims/:id` | The finder | `{ status: 'approved' }` or `{ status: 'rejected' }` | `200` the claim. Approving also sets the item to `claimed`. `400` if the claim was already decided |

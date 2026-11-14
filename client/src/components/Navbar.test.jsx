@@ -29,10 +29,11 @@ describe('Navbar', () => {
     expect(screen.getByRole('link', { name: 'FindIt USJ' })).toHaveAttribute('href', '/');
   });
 
-  it('shows Post an item and Log in to a visitor', () => {
+  it('shows Post an item, Log in and Create an account to a visitor', () => {
     renderNavbar();
     expect(screen.getByRole('link', { name: 'Post an item' })).toHaveAttribute('href', '/items/new');
     expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login');
+    expect(screen.getByRole('link', { name: 'Create an account' })).toHaveAttribute('href', '/signup');
     expect(screen.queryByRole('button', { name: 'Log out' })).not.toBeInTheDocument();
   });
 
@@ -44,6 +45,7 @@ describe('Navbar', () => {
     renderNavbar();
 
     expect(screen.getByRole('link', { name: 'My dashboard' })).toHaveAttribute('href', '/dashboard');
+    expect(screen.getByText('Rita Haddad')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Log in' })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Log out' }));
