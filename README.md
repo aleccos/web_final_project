@@ -59,6 +59,7 @@ MongoDB Atlas   users, items, claims, messages, photos
 - **Auth.** At login the API checks the password against its bcrypt hash and returns a JSON Web Token valid for one hour. The React app sends that token with each request, and the `requireAuth` middleware rejects requests without a valid one.
 - **Data.** Four MongoDB collections: User, Item, Claim, Message (plus Photo for the item pictures). Users can only change their own posts and claims.
 - **Photos.** The API receives the photo, checks its type and size, and saves it in its own `Photo` collection. The item keeps only the photo's path (`/api/uploads/<id>`), so the item list stays light, and the browser caches each photo after the first download.
+- **Security.** helmet headers, rate limits on login and signup, zod on every request body, and an owner check in every query. [`SECURITY.md`](SECURITY.md) shows each attack we tried and the answer the API gave.
 
 ## Requirements
 
@@ -138,5 +139,6 @@ docs/       proposal and project plan
 - `docs/Capstone_Final_Project.pdf`: the teacher's official brief
 - `docs/proposal.pdf`: our approved proposal
 - `docs/PLAN.md`: the features, who works on what, and the open questions
+- `SECURITY.md`: our ch21 security report (seven attacks, before and after)
 - `OWNERS.md`: who owns which files
 - `CLAUDE.md`: the coding rules the team (and Claude) follow

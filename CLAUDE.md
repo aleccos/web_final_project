@@ -78,6 +78,7 @@ For Alex:
 **2026-11-14 (Alex)**
 
 For everyone:
+- **`SECURITY.md` is written** (the ch21 lab report). The attacks in it (another user's id, extra fields like `userId` or `status`, `$ne` in a query, HTML in a text field) are the ones the teacher may try live. Every new route must refuse them the same way: owner in the query, zod on the body, owner from `req.userId`. Charbel: when your claim and message routes are pushed, tell Alex so he re-runs the IDOR attack on them and adds the result.
 - **The admin panel is live at `/admin`.** Server: `GET /api/admin/items` (every item, returned ones too, with the poster's name and email) and `DELETE /api/admin/items/:id` (any item, and its photo), both behind `requireAuth` + `requireAdmin` in `server/routes/admin.js`.
 - **The role is saved at login.** After changing your `role` to `"admin"` in Atlas, log out and log in again, or the app still sees you as a normal user.
 - **An expired or invalid token now logs the person out by itself.** When the API answers 401 to a request that sent a token, `apiFetch` forgets the login and `AuthProvider` sets `user` to `null`. Pages that check `user` (with `<Navigate to="/login" />`) then go to the login page. Nothing to change in your code.
