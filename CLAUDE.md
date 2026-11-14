@@ -111,6 +111,7 @@ For Selim:
 - Item pages that need a logged-in user (new item, dashboard) use `<Navigate to="/login" />` when `useAuth().user` is `null`.
 
 For Charbel:
+- **The favicon is added** (`client/public/favicon.svg`, linked in `client/index.html`): the same luggage tag as the navbar logo. The red `/favicon.ico` 404 is gone. If you change the logo colors in `index.css`, tell Alex, because the icon has its own copy of the two colors.
 - **Navbar: add an "Admin" link to `/admin`** shown only when `user.role === 'admin'`.
 - **Claims of a deleted item:** the admin delete removes the item and its photo, not its claims or messages (they do not exist yet). When `Claim` and `Message` are pushed, either make your routes cope with an item that is gone (`populate` gives `null`), or tell Alex to delete them too in `routes/admin.js`.
 - **The navbar still shows "Log in" to everyone.** Switch it to `useAuth()`: "Log in" and "Create an account" when `user` is `null`, otherwise the user's name and a "Log out" button. See "Knowing who is logged in, in React" below. `Navbar.test.jsx` must then wrap the navbar in `<AuthProvider>`.

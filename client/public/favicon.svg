@@ -1,0 +1,14 @@
+<!-- The icon in the browser tab: the same luggage tag as the navbar logo (Navbar.css).
+     An icon file cannot read the CSS variables, so the two colors are copied from index.css:
+     #e2b13c is the accent color, #1d3f63 is the primary color.
+     (An SVG comment cannot contain two hyphens in a row, so the variable names are not written here.) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <g transform="rotate(-12 16 16)">
+    <!-- The yellow card -->
+    <rect x="8" y="3" width="16" height="26" rx="3" fill="#e2b13c" />
+    <!-- The blue top edge -->
+    <path d="M8 9V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3z" fill="#1d3f63" />
+    <!-- The hole for the string -->
+    <circle cx="16" cy="14" r="2" fill="#1d3f63" />
+  </g>
+</svg>
