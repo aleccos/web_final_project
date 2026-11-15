@@ -51,7 +51,7 @@ Functionality is graded against the feature list in our proposal. Every must-hav
 | Proposal | Session 19 | 1-page proposal | Done | none |
 | M1 | Session 20 | Project scaffold created; wireframes and database schema finalized | Done: scaffold runs with `npm run dev` on both sides, wireframes in `docs/wireframes/`, schema below agreed | 0 |
 | M2 | Session 21 | Core back-end functionality working: authentication plus CRUD routes | Done: auth, items, photos, claims, messages and admin routes work on Atlas, tested with curl and with 79 server tests | server side of 1, 2, 4 |
-| M3 | Session 22 | Front end integrated with the back end; core user-facing features functional | The main flow works end to end in the browser | client side of 1-8, server side of 3, 5, 7 |
+| M3 | Session 22 | Front end integrated with the back end; core user-facing features functional | Done: the main flow works end to end in the browser on Atlas, plus the dashboard, matches and the admin panel; 34 client tests | client side of 1-8, server side of 3, 5, 7 |
 | M4 | Session 23 | Application deployed to a live, publicly accessible URL | Both sides deployed | 9, 10, 11 |
 | Final | Session 24 | Completed, polished project plus a live 5-8 minute presentation and Q&A | Polish, rehearse the demo | all |
 
@@ -60,6 +60,11 @@ M1 is complete: Selim drew the item screens and Charbel the claim and message sc
 M2 is complete (2026-11-14):
 - **Routes:** signup and login (Alex), items, photos and matches (Selim), claims and messages (Charbel), and the admin routes (Alex) all work against the shared Atlas database.
 - **Security:** every route was attacked as in the ch21 lab, and the results are in `SECURITY.md`.
+
+M3 is complete (2026-11-15), before its due date:
+- **The main flow works in the browser:** sign up, post a found item with a photo, see it as a match on a lost post, claim it, approve, exchange messages, mark it returned. Tested on the shared Atlas database.
+- **Every page is connected to the API:** item list with filters, item page, new item form, dashboard (my posts and my claims), claim page with messages, login and signup, admin panel. Logging out happens by itself when the token expires.
+- **Tests:** 79 server and 34 client tests pass. Lighthouse scores are in `PERFORMANCE.md`.
 
 ## Submission and presentation
 

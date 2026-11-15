@@ -6,7 +6,7 @@ Capstone project for the Web Programming course.
 
 **Team:** Alex Semaan, Selim El Fata, Charbel Fannoun
 
-> **Status:** setup only. The `client/` and `server/` code is not written yet, so the run steps below start working once the scaffold is added (feature 0 in `docs/PLAN.md`).
+> **Status:** every feature works end to end (Milestone 3). Next step: deployment.
 
 ## Live app
 
