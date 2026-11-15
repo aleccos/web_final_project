@@ -305,9 +305,13 @@ GET /api/claims, GET /api/messages/<claim>   -> 401 {"error":"Please log in firs
 ## Known limits and what is left
 
 - **The login token is kept in `localStorage`.** As the ch21 slide says, XSS could read it there. That is why section 4 matters: React's escaping and the image-only uploads are what protect it.
-- **HTTPS and HSTS only count once we deploy (milestone 4).**
-  - The host gives HTTPS. Every production address, including `CLIENT_ORIGIN`, must start with `https://`.
-  - We will add `app.set('trust proxy', 1)`, so the rate limits see each visitor's real IP and not the host's proxy.
-  - The production `JWT_SECRET` will be a new one, set in the host's settings and never shared.
+- **Online, on Render (checked 2026-11-15):**
+  - Both addresses use HTTPS, and `http://` answers 301 to the `https://` address. Both send `Strict-Transport-Security`.
+  - The website also sends `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` and a `Referrer-Policy` (set in `render.yaml`, since helmet only covers the API).
+  - CORS answers `Access-Control-Allow-Origin: https://findit-usj.onrender.com` only, whatever site asks.
+  - `app.set('trust proxy', 1)` is on when `NODE_ENV` is `production`, so the rate limits read the visitor's IP from Render's proxy header.
+  - The live `JWT_SECRET` was made by Render (`generateValue`). Nobody on the team has seen it, and tokens from a laptop do not work online.
+  - `MONGODB_URI` was typed in Render's dashboard; it is not in GitHub.
+  - The whole flow (signup, photo, post, claim, approve, messages, admin delete) was run against the live API, then the test accounts were deleted.
 - **The rate limit counts per IP address.** On the shared campus Wi-Fi, 5 wrong passwords from one student would also block the others on that Wi-Fi for 15 minutes. We accept this for a student project. The counter is also kept in memory, so it starts again at 0 when the server restarts.
 - **One database user.** The Atlas user our server uses has full rights on the project. A user limited to the `findit` database would be safer, and we will look at it before the final submission.

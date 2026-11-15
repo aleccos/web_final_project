@@ -6,14 +6,16 @@ Capstone project for the Web Programming course.
 
 **Team:** Alex Semaan, Selim El Fata, Charbel Fannoun
 
-> **Status:** every feature works end to end (Milestone 3). Next step: deployment.
+> **Status:** every feature works end to end and the app is live (Milestone 4).
 
 ## Live app
 
 | Part | Address |
 |---|---|
-| Website (front end) | not deployed yet |
-| API (back end) | not deployed yet |
+| Website (front end) | https://findit-usj.onrender.com |
+| API (back end) | https://findit-usj-api.onrender.com/api/health |
+
+Both run on Render's free plan. The API sleeps after 15 minutes with no visits, so the first page can take up to a minute to load; after that it is fast.
 
 ## Features
 
@@ -39,6 +41,7 @@ Must-haves:
 | Validation and security | zod, helmet, express-rate-limit |
 | Photo upload | multer, photos stored in MongoDB |
 | Tests | Vitest, supertest, React Testing Library |
+| Hosting | Render (API and website), MongoDB Atlas (database) |
 
 ## Architecture
 
@@ -126,12 +129,21 @@ cd ../client
 npm test
 ```
 
+## Deployment
+
+[`render.yaml`](render.yaml) tells Render how to run both parts, and every push to `main` deploys again by itself.
+
+- **API:** a Node web service in `server/`, started with `npm start`. Render checks `/api/health` to know it is running.
+- **Website:** a static site. Render runs `npm run build` in `client/` and serves the `dist/` folder. Every address sends back `index.html`, so React Router can show the right page.
+- **Settings:** `MONGODB_URI` is typed once in Render's dashboard and is never in GitHub. Render makes its own `JWT_SECRET`. `CLIENT_ORIGIN` and `VITE_API_URL` hold the two live addresses.
+
 ## Folders
 
 ```
-client/     React app (Vite)
-server/     Express API
-docs/       proposal and project plan
+client/      React app (Vite)
+server/      Express API
+docs/        proposal and project plan
+render.yaml  how Render runs both parts online
 ```
 
 ## More
