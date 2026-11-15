@@ -1,0 +1,63 @@
+# Render Blueprint: how our two parts run on render.com (feature 11 Deployment).
+# Render reads this file from GitHub and creates both services.
+# Every push to main deploys again by itself, so main must always work.
+
+services:
+  # The Express API (server/)
+  - type: web
+    name: findit-usj-api
+    runtime: node
+    plan: free
+    region: frankfurt # the closest region to Lebanon
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    # Render calls this address to check the API is running
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Turns on the settings that only make sense online (see app.js)
+      - key: NODE_ENV
+        value: production
+      # The database address is a secret: Render asks for it once, it is never in GitHub
+      - key: MONGODB_URI
+        sync: false
+      # Render makes a new long random secret, different from the one on our laptops
+      - key: JWT_SECRET
+        generateValue: true
+      # The address of the website below, allowed by CORS (no slash at the end)
+      - key: CLIENT_ORIGIN
+        value: https://findit-usj.onrender.com
+      # PORT is not set here: Render gives it to the API by itself
+
+  # The React website (client/), built once into plain files
+  - type: web
+    name: findit-usj
+    runtime: static
+    rootDir: client
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Read by Vite at build time: the address of the API above
+      - key: VITE_API_URL
+        value: https://findit-usj-api.onrender.com
+    # React Router handles the pages in the browser, so any address
+    # (like /items/123) must send back index.html instead of a 404
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    # Safe headers for the website too (helmet only covers the API)
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

@@ -157,7 +157,7 @@ Each feature owns its files. Nobody edits another feature's files.
 | 8 | Layout, navbar, design tokens, responsive | none | `components/Navbar.jsx`, `components/Layout.jsx`, their CSS | 3, 4, 5, 6, 13 |
 | 9 | Hardening: helmet, rate limits, `SECURITY.md` | `app.js` (scaffold owner) | none | 21 |
 | 10 | Tests and `PERFORMANCE.md` | `tests/<feature>.test.js` | `<Component>.test.jsx` next to the component | 22 |
-| 11 | Deployment | not decided | not decided | not taught yet |
+| 11 | Deployment on Render | `render.yaml` (repo root), `trust proxy` in `app.js` | none (Render builds it) | not in the slides; see "Decisions made" |
 
 ### How we avoid touching the same files
 
@@ -234,7 +234,7 @@ A first sketch so the front end and back end can be built at the same time. Deta
 | PostgreSQL on Supabase | MongoDB Atlas + Mongoose | The database the course teaches (ch18) |
 | Tailwind CSS | Plain CSS | What the course teaches (ch3-6) |
 | Supabase Storage | Photos saved in our MongoDB, through our own Express route | Supabase is out, and Cloudinary is blocked in Lebanon; see "Decisions made" |
-| Vercel | Not decided | Deployment is not taught yet |
+| Vercel | Render, for both the API and the website | One free account runs both parts; see "Decisions made" |
 
 ## Decisions made
 
@@ -261,11 +261,17 @@ A first sketch so the front end and back end can be built at the same time. Deta
   - Item statuses are `open`, `claimed` and `returned`. Approving a claim sets `claimed`; only the poster sets `returned`.
   - Editing happens on the item page itself, so there is no `/items/:id/edit` route. `GET /api/items/mine` lists the user's own posts.
   - Posting and the dashboard need a login. Mark as returned and Delete ask for confirmation first.
+- **Deployment on Render (decided 2026-11-15):** the slides stop before deployment, so we picked the host ourselves. Render runs both parts from one free account:
+  - `render.yaml` at the root of the repo describes them: the API as a Node "web service" and the React app as a "static site" (Vite builds it into plain files).
+  - Every push to `main` deploys again by itself.
+  - Secrets never go in GitHub: Render asks for `MONGODB_URI` once and makes its own `JWT_SECRET`.
+  - The free API sleeps after 15 minutes with no visits, and the first visit after that takes about a minute. Before the demo, open the website once to wake it up.
+  - The database stays on Atlas. Its access list already allows every address (`0.0.0.0/0`), so Render can reach it.
 
 ## Open questions
 
 1. **Session dates:** the brief gives session numbers (20 to 24) but no dates. Add the real dates to the milestones table once known.
 2. **Messages** are plain requests (send, then reload the list), not live chat, because WebSockets are not taught. Is that enough for the demo?
 3. **React Router:** the slides only show `Routes` and `Route`. We also need `BrowserRouter`, `Link`, `useParams` and `Navigate`. Worth checking with the teacher.
-4. **Deployment host** for the front end and the API: wait for the deployment session.
+4. **Deployment host:** decided, Render (see "Decisions made").
 5. **Nice-to-haves** (email when a match is posted, AI photo tagging, campus map, "dropped at security desk" status, stats page): none is planned. The first three need tools the course does not teach, so each needs a decision before anyone starts. They are our answer to "what would you build next" in the presentation.

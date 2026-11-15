@@ -63,6 +63,7 @@ Do not add one for a change only its owner cares about (a style fix, a test, a c
 
 For everyone:
 - **Milestone 3 is pushed** (all features work end to end). The M3 row in `docs/PLAN.md` says what is done.
+- **Deployment is on Render** (`render.yaml` at the repo root, details in "Decisions made" in `docs/PLAN.md`). **Every push to `main` now goes live by itself**, so run the tests and check the page before you push, as the push checklist says. Nothing changes on your laptop: your `.env` files stay the same.
 - **Alex's account is now admin** on the shared database, for the demo. The "Test" account and its item, claim and messages are someone's test data: whoever made them, delete them when you are done.
 
 **2026-11-14 (Charbel)**

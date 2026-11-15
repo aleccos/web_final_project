@@ -16,6 +16,14 @@ import adminRouter from './routes/admin.js';
 
 const app = express();
 
+// Online, Render sits between the visitor and our API, so every request seems to
+// come from Render. 'trust proxy' tells Express to read the visitor's real IP
+// address from Render's X-Forwarded-For header, so the rate limits count each
+// visitor separately. Only online: on a laptop nobody sits in between.
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 // Safe HTTP headers
 app.use(helmet());
 
