@@ -59,6 +59,17 @@ Do not add one for a change only its owner cares about (a style fix, a test, a c
 - Delete entries older than 3 weeks when you add yours, so the list stays short.
 - If `git pull` gives a conflict in this section, keep both people's entries, newest date first.
 
+**2026-11-26 (Charbel)**
+
+For everyone:
+- **The site now uses the USJ website colors** (`index.css`, same variable names): USJ navy `#031250` for buttons and links, USJ red `#c00000` as the accent, charcoal text, a dark navbar and footer. Headings use the body font, no more Georgia. Four new variables for dark areas: `--color-header`, `--color-footer`, `--color-on-dark`, `--color-on-dark-muted`.
+
+For Alex:
+- **`client/public/favicon.svg` still has the old yellow and blue.** To match the navbar logo, use `#c00000` for the tag and `#031250` for its top edge.
+
+For Selim:
+- **`DashboardPage.jsx` calls `/api/items/mine` before redirecting a logged-out visitor,** which leaves a red 401 in the browser console. Skip the request when `user` is `null`.
+
 **2026-11-15 (Alex)**
 
 For everyone:

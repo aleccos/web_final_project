@@ -1,9 +1,8 @@
 /* The top bar. Feature 8, Charbel. Colors and spacing come from index.css. */
 
-/* White bar with a thin line under it */
+/* Dark charcoal bar, like the header of the USJ website */
 .navbar {
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-header);
 }
 
 /* On phones: the brand on the first row, the links on the row below */
@@ -16,7 +15,7 @@
   padding: var(--space-3) var(--space-4);
 }
 
-/* The site name: serif, bold, no underline. The tag sits on its left */
+/* The site name: bold, no underline. The tag sits on its left */
 .navbar-brand {
   display: flex;
   align-items: center;
@@ -24,17 +23,17 @@
   font-family: var(--font-heading);
   font-size: 1.375rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-on-dark);
   text-decoration: none;
 }
 
-/* The small luggage tag before the name: a yellow card with a blue top edge, slightly tilted */
+/* The small luggage tag before the name: a USJ red card with a white top edge, slightly tilted */
 .navbar-brand::before {
   content: '';
   width: 0.875rem;
   height: 1.25rem;
   background-color: var(--color-accent);
-  border-top: 4px solid var(--color-primary);
+  border-top: 4px solid var(--color-on-dark);
   border-radius: var(--radius-sm);
   transform: rotate(-12deg);
 }
@@ -47,51 +46,53 @@
   gap: var(--space-2) var(--space-4);
 }
 
-/* Each link: dark text, no underline, a hidden line under it */
+/* Each link: light grey text, no underline, a hidden line under it */
 .navbar-link {
   padding: var(--space-1) 0;
-  color: var(--color-text);
+  color: var(--color-on-dark-muted);
   text-decoration: none;
   border-bottom: 3px solid transparent;
 }
 
-/* Mouse over a link: a grey line under it */
+/* Mouse over a link: white text and a grey line under it */
 .navbar-link:hover {
-  color: var(--color-text);
-  border-bottom-color: var(--color-border);
+  color: var(--color-on-dark);
+  border-bottom-color: var(--color-on-dark-muted);
 }
 
-/* The page we are on: a yellow line under it, like a tag. NavLink adds the "active" class */
+/* The page we are on: white text and a USJ red line under it. NavLink adds the "active" class */
 .navbar-link.active {
+  color: var(--color-on-dark);
   border-bottom-color: var(--color-accent);
 }
 
-/* "Create an account" stands out a little: a blue outline instead of the line under it */
+/* "Create an account" stands out a little: a white outline instead of the line under it */
 .navbar-link--outlined {
   padding: var(--space-1) var(--space-3);
-  color: var(--color-primary);
-  border: 1px solid var(--color-primary);
+  color: var(--color-on-dark);
+  border: 1px solid var(--color-on-dark);
   border-radius: var(--radius-sm);
 }
 
+/* Mouse over it, or on its page: filled white with dark text */
 .navbar-link--outlined:hover,
 .navbar-link--outlined.active {
-  color: var(--color-primary);
-  background-color: var(--color-primary-light);
-  border-color: var(--color-primary);
+  color: var(--color-text);
+  background-color: var(--color-on-dark);
+  border-color: var(--color-on-dark);
 }
 
-/* The logged-in user's name: grey, because it is not a link */
+/* The logged-in user's name: light grey, because it is not a link */
 .navbar-user {
-  color: var(--color-muted);
+  color: var(--color-on-dark-muted);
 }
 
-/* The Log out button looks like a link: no background, blue text, underlined */
+/* The Log out button looks like a link: no background, white text, underlined */
 .navbar-logout {
   min-height: 0;
   padding: 0;
   font-weight: 400;
-  color: var(--color-primary);
+  color: var(--color-on-dark);
   background-color: transparent;
   border: none;
   text-decoration: underline;
@@ -100,8 +101,14 @@
 
 /* Keep it transparent when the mouse is over it (buttons get a dark background in index.css) */
 .navbar-logout:hover {
-  color: var(--color-primary-dark);
+  color: var(--color-on-dark-muted);
   background-color: transparent;
+}
+
+/* The keyboard outline is white on the dark bar, so it stays visible */
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline-color: var(--color-on-dark);
 }
 
 /* Tablet and up: everything on one row, brand on the left, links on the right */

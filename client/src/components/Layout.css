@@ -17,11 +17,10 @@
   padding: var(--space-5) var(--space-4);
 }
 
-/* The footer: white like the navbar, with a line above it */
+/* The footer: dark like the footer of the USJ website, with light grey text */
 .layout-footer {
-  background-color: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-  color: var(--color-muted);
+  background-color: var(--color-footer);
+  color: var(--color-on-dark-muted);
   font-size: 0.875rem;
 }
 
@@ -40,11 +39,11 @@
   margin: 0;
 }
 
-/* The site name in the footer: serif and darker, like in the navbar */
+/* The site name in the footer: bold and white, like in the navbar */
 .layout-footer-name {
   font-family: var(--font-heading);
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--color-on-dark);
 }
 
 /* Tablet and up: more space around the page, the footer on one row */

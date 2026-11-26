@@ -2,35 +2,43 @@
    Owned by Charbel (feature 8, layout and design).
    Every other CSS file uses these variables instead of raw values.
 
-   The look: a campus lost-property desk. Warm paper background, deep ink blue,
-   and one accent, the yellow of a luggage tag, used only in small places. */
+   The look: the colors of the USJ website (usj.edu.lb), so the two feel linked.
+   USJ navy (from the logo) for buttons and links, USJ red only for small marks,
+   a dark charcoal navbar and footer, and light grey and white for the page.
+   Every text color passes the WCAG AA contrast check (4.5 or more). */
 
 /* ---------- Design tokens ---------- */
 :root {
-  /* Main color (deep ink blue), a darker shade for hover, and a light one behind labels */
-  --color-primary: #1d3f63;
-  --color-primary-dark: #132b45;
-  --color-primary-light: #e3eaf2;
+  /* Main color (USJ navy), a brighter navy for hover, and a light one behind labels */
+  --color-primary: #031250;
+  --color-primary-dark: #1b3a8c;
+  --color-primary-light: #e6e9f3;
 
-  /* The accent: the yellow of a luggage tag. Only for small marks, never for text */
-  --color-accent: #e2b13c;
+  /* The accent: USJ red. Only for small marks (logo tag, current page line), never for text */
+  --color-accent: #c00000;
 
-  /* Page background (warm paper), and the white of cards and boxes */
-  --color-bg: #f4f1ea;
+  /* Page background (light grey), and the white of cards and boxes */
+  --color-bg: #f8f9fa;
   --color-surface: #ffffff;
 
-  /* Main text, and grey text for less important details */
-  --color-text: #1c1f23;
-  --color-muted: #5b5f64;
+  /* Main text (USJ charcoal), and grey text for less important details */
+  --color-text: #212529;
+  --color-muted: #5f6673;
 
   /* Thin lines around boxes and inputs */
-  --color-border: #d8d3c8;
+  --color-border: #dee2e6;
+
+  /* The dark navbar and footer, like the USJ header and footer, and the text on them */
+  --color-header: #212529;
+  --color-footer: #35393a;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #ced4da;
 
   /* Red for errors, green for success, with light backgrounds behind status labels */
-  --color-danger: #b3261e;
-  --color-danger-light: #fbe9e7;
-  --color-success: #2e6b34;
-  --color-success-light: #e6f1e6;
+  --color-danger: #c0362c;
+  --color-danger-light: #fdecea;
+  --color-success: #1f7a4d;
+  --color-success-light: #e5f4ec;
 
   /* Spacing steps, from small to large */
   --space-1: 0.25rem;
@@ -41,13 +49,12 @@
   --space-6: 2rem;
 
   /* Rounded corners for small parts (inputs) and big parts (cards) */
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
 
-  /* Text uses the system font of the device. Headings use Georgia, a serif font
-     every computer already has, so nothing is downloaded */
+  /* Text and headings use the system font of the device, so nothing is downloaded */
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-heading: var(--font-body);
 
   /* The widest the page content can get on a big screen */
   --page-width: 1100px;
@@ -75,12 +82,14 @@ body {
   background-color: var(--color-bg);
 }
 
-/* Headings: serif font, tighter lines, no big space above them */
+/* Headings: bold, letters a little closer together, tighter lines, no big space above them */
 h1,
 h2,
 h3 {
   margin: 0 0 var(--space-3);
   font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
@@ -104,7 +113,7 @@ a {
   text-underline-offset: 0.2em;
 }
 
-/* Links get darker when the mouse is over them */
+/* Links change shade when the mouse is over them */
 a:hover {
   color: var(--color-primary-dark);
 }
@@ -141,7 +150,7 @@ textarea {
   resize: vertical;
 }
 
-/* The border turns blue while typing in a field */
+/* The border turns navy while typing in a field */
 input:focus,
 select:focus,
 textarea:focus {
@@ -161,7 +170,7 @@ button {
   cursor: pointer;
 }
 
-/* Buttons get darker when the mouse is over them */
+/* Buttons change shade when the mouse is over them */
 button:hover {
   background-color: var(--color-primary-dark);
 }
