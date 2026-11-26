@@ -6,6 +6,7 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from '../auth/AuthContext.jsx';
 import ItemsPage from './ItemsPage.jsx';
 import NewItemPage from './NewItemPage.jsx';
+import DashboardPage from './DashboardPage.jsx';
 
 // Pretend the API answered with this list
 function fakeApi(items) {
@@ -66,5 +67,23 @@ describe('NewItemPage', () => {
       </MemoryRouter>
     );
     expect(screen.getByText('Login page')).toBeInTheDocument();
+  });
+});
+
+describe('DashboardPage', () => {
+  it('sends a visitor who is not logged in to the login page without calling the API', () => {
+    const fetch = fakeApi([]);
+    render(
+      <MemoryRouter initialEntries={['/dashboard']}>
+        <AuthProvider>
+          <Routes>
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/login" element={<p>Login page</p>} />
+          </Routes>
+        </AuthProvider>
+      </MemoryRouter>
+    );
+    expect(screen.getByText('Login page')).toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

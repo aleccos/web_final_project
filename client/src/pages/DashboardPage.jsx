@@ -14,15 +14,22 @@ import './DashboardPage.css';
 
 export default function DashboardPage() {
   const { user } = useAuth();
-  const [tab, setTab] = useState('posts');
-  const [showReturned, setShowReturned] = useState(true);
-  const [actionError, setActionError] = useState('');
-  const posts = useApi('/api/items/mine');
 
   // Nobody logged in: go to the login page instead
   if (!user) {
     return <Navigate to="/login" />;
   }
+
+  // The dashboard is its own component, so it only asks the API when someone is logged in
+  // (otherwise /api/items/mine answers 401 and leaves an error in the console)
+  return <Dashboard />;
+}
+
+function Dashboard() {
+  const [tab, setTab] = useState('posts');
+  const [showReturned, setShowReturned] = useState(true);
+  const [actionError, setActionError] = useState('');
+  const posts = useApi('/api/items/mine');
 
   async function handleMarkReturned(item) {
     if (!window.confirm(`Mark "${item.title}" as returned?`)) return;

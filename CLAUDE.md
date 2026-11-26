@@ -59,6 +59,11 @@ Do not add one for a change only its owner cares about (a style fix, a test, a c
 - Delete entries older than 3 weeks when you add yours, so the list stays short.
 - If `git pull` gives a conflict in this section, keep both people's entries, newest date first.
 
+**2026-11-27 (Selim)**
+
+For Charbel:
+- **The dashboard 401 is fixed:** `DashboardPage.jsx` now sends a logged-out visitor to `/login` before any API call, like `AdminPage.jsx`. A test in `ItemsPage.test.jsx` checks that no request is sent (35 client tests pass).
+
 **2026-11-26 (Charbel)**
 
 For everyone:
